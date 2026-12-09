@@ -92,12 +92,21 @@
     .brand h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.5px; color: var(--accent); }
     .brand span { font-size: 0.75rem; color: var(--muted); display: block; }
 
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
     .year-selector { display: flex; gap: 6px; }
     .year-btn {
       background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
       padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
     }
     .year-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+
+    .cfg-quick-btn {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 11px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .cfg-quick-btn:hover { border-color: var(--accent); }
 
     main { max-width: 1100px; margin: 0 auto; padding: 16px; }
 
@@ -186,10 +195,56 @@
     .theme-option.active { border-color: var(--accent); }
     .theme-swatch { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); flex-shrink: 0; }
 
+    .status-pill {
+      display: inline-block; margin-top: 8px; font-size: 0.78rem; color: var(--success); font-weight: 600;
+    }
+
     #installBanner {
       display: none; background: #1e3a8a; color: #ffffff; border: 1px solid #3b82f6; padding: 12px 16px;
       border-radius: 12px; margin-bottom: 16px; align-items: center; justify-content: space-between; gap: 12px;
     }
+
+    /* Drawer / Menú Configuración Desplegable */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 90;
+    }
+    .drawer-backdrop.open { display: block; }
+
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 100%;
+      max-width: 400px;
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 100;
+      padding: 20px 16px 32px;
+      overflow-y: auto;
+      transition: right 0.24s ease;
+    }
+    .drawer-panel.open { right: 0; }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .drawer-head h2 { font-size: 1.05rem; color: var(--accent); }
+    .close-btn {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      border-radius: 8px; padding: 6px 10px; font-weight: 700; cursor: pointer;
+    }
+    .drawer-section { margin-bottom: 18px; }
+    .drawer-section > label { margin-bottom: 6px; }
   </style>
 </head>
 <body>
@@ -200,14 +255,83 @@
       <h1 data-i18n="appTitle">DÍAS DE CAMPO</h1>
       <span data-i18n="appSubtitle">Control de Liquidación &amp; Bonos · by Fran SaLou</span>
     </div>
-    <div class="year-selector" id="yearSelector">
-      <button type="button" class="year-btn" data-year="2024">2024</button>
-      <button type="button" class="year-btn" data-year="2025">2025</button>
-      <button type="button" class="year-btn active" data-year="2026">2026</button>
-      <button type="button" class="year-btn" data-year="ALL" data-i18n="allYears">Todos</button>
+    <div class="header-actions">
+      <div class="year-selector" id="yearSelector">
+        <button type="button" class="year-btn" data-year="2024">2024</button>
+        <button type="button" class="year-btn" data-year="2025">2025</button>
+        <button type="button" class="year-btn active" data-year="2026">2026</button>
+        <button type="button" class="year-btn" data-year="ALL" data-i18n="allYears">Todos</button>
+      </div>
+      <button type="button" class="cfg-quick-btn" id="openDrawerBtn" onclick="openConfigDrawer()">
+        <span>⚙️</span>
+        <span data-i18n="menuConfigBtn">Configuración</span>
+      </button>
     </div>
   </div>
 </header>
+
+<!-- MENÚ LATERAL / DRAWER DE CONFIGURACIÓN -->
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeConfigDrawer()"></div>
+<aside class="drawer-panel" id="configDrawer" aria-label="Menú Configuración">
+  <div class="drawer-head">
+    <h2 data-i18n="drawerTitle">⚙️ Menú de Configuración</h2>
+    <button type="button" class="close-btn" onclick="closeConfigDrawer()">✕</button>
+  </div>
+
+  <div class="drawer-section">
+    <label data-i18n="lblLanguage">Idioma / Language / Idioma</label>
+    <select id="drawerLang" onchange="syncFromDrawer('lang')">
+      <option value="es">🇦🇷 Español (Argentina)</option>
+      <option value="en">🇺🇸 English</option>
+      <option value="pt">🇧🇷 Português (Brasil)</option>
+    </select>
+  </div>
+
+  <div class="drawer-section">
+    <label data-i18n="lblCurrency">Tipo de Moneda</label>
+    <select id="drawerCurrency" onchange="syncFromDrawer('currency')">
+      <option value="ARS">🇦🇷 Peso Argentino ($ ARS)</option>
+      <option value="USD">🇺🇸 Dólar Estadounidense (US$ USD)</option>
+      <option value="BRL">🇧🇷 Real Brasileño (R$ BRL)</option>
+      <option value="EUR">🇪🇺 Euro (€ EUR)</option>
+    </select>
+  </div>
+
+  <div class="drawer-section" id="drawerFxBox" style="display:none;">
+    <label data-i18n="lblFxRate">Tipo de Cambio (1 unidad de moneda elegida = X ARS)</label>
+    <input type="number" id="drawerFxRate" step="0.01" value="1200" oninput="syncFromDrawer('fxRate')" />
+    <span style="font-size:0.72rem; color:var(--muted); display:block; margin-top:4px;" data-i18n="fxHint">
+      Tus valores base están cargados en ARS. Ingresá la cotización para convertir automáticamente todos los importes.
+    </span>
+  </div>
+
+  <div class="drawer-section">
+    <label data-i18n="lblTheme">Tema Visual</label>
+    <div class="theme-cards" style="grid-template-columns: repeat(2, 1fr);">
+      <div class="theme-option active" data-theme-val="dark" onclick="setTheme('dark')">
+        <span class="theme-swatch" style="background:#0f172a; border-color:#f59e0b;"></span>
+        <span data-i18n="themeDark">Oscuro Pro</span>
+      </div>
+      <div class="theme-option" data-theme-val="light" onclick="setTheme('light')">
+        <span class="theme-swatch" style="background:#f8fafc; border-color:#d97706;"></span>
+        <span data-i18n="themeLight">Claro Día</span>
+      </div>
+      <div class="theme-option" data-theme-val="industrial" onclick="setTheme('industrial')">
+        <span class="theme-swatch" style="background:#18181b; border-color:#eab308;"></span>
+        <span data-i18n="themeIndustrial">Campo / Carbón</span>
+      </div>
+      <div class="theme-option" data-theme-val="emerald" onclick="setTheme('emerald')">
+        <span class="theme-swatch" style="background:#061d18; border-color:#10b981;"></span>
+        <span data-i18n="themeEmerald">Petróleo / Verde</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-group">
+    <button type="button" class="btn" style="width:100%; justify-content:center;" onclick="applyAndCloseDrawer()" data-i18n="btnApplyClose">Aplicar y Cerrar</button>
+    <button type="button" class="btn btn-secondary" style="width:100%; justify-content:center;" onclick="closeConfigDrawer(); switchTab('ajustes');" data-i18n="btnFullSettings">Ir a Respaldos y Datos</button>
+  </div>
+</aside>
 
 <main>
   <div id="bootErrorBox"></div>
@@ -398,6 +522,7 @@
           </div>
         </div>
       </div>
+      <div id="settingsSavedBadge" class="status-pill" style="display:none;" data-i18n="prefsSaved">✓ Preferencias guardadas</div>
     </div>
 
     <div class="card">
@@ -431,6 +556,11 @@ var I18N = {
     appTitle: "DÍAS DE CAMPO",
     appSubtitle: "Control de Liquidación & Bonos · by Fran SaLou",
     allYears: "Todos",
+    menuConfigBtn: "Configuración",
+    drawerTitle: "⚙️ Menú de Configuración",
+    btnApplyClose: "Aplicar y Cerrar",
+    btnFullSettings: "Ir a Respaldos y Datos",
+    prefsSaved: "✓ Preferencias aplicadas y guardadas",
     installText: "📲 <strong>Instalar App:</strong> Agregá Días de Campo a tu pantalla de inicio para usarla sin conexión.",
     installBtn: "Instalar",
     tabLiquidaciones: "📊 Liquidaciones por Mes",
@@ -517,6 +647,11 @@ var I18N = {
     appTitle: "FIELD DAYS",
     appSubtitle: "Payroll & Field Bonus Tracker · by Fran SaLou",
     allYears: "All",
+    menuConfigBtn: "Settings",
+    drawerTitle: "⚙️ Settings Menu",
+    btnApplyClose: "Apply & Close",
+    btnFullSettings: "Go to Backups & Data",
+    prefsSaved: "✓ Preferences applied and saved",
     installText: "📲 <strong>Install App:</strong> Add Field Days to your home screen for offline access.",
     installBtn: "Install",
     tabLiquidaciones: "📊 Monthly Settlements",
@@ -603,6 +738,11 @@ var I18N = {
     appTitle: "DIAS DE CAMPO",
     appSubtitle: "Controle de Liquidação & Bônus · by Fran SaLou",
     allYears: "Todos",
+    menuConfigBtn: "Configuração",
+    drawerTitle: "⚙️ Menu de Configuração",
+    btnApplyClose: "Aplicar e Fechar",
+    btnFullSettings: "Ir para Backups e Dados",
+    prefsSaved: "✓ Preferências aplicadas e salvas",
     installText: "📲 <strong>Instalar App:</strong> Adicione Dias de Campo à tela inicial para usar offline.",
     installBtn: "Instalar",
     tabLiquidaciones: "📊 Liquidações por Mês",
@@ -747,6 +887,7 @@ var settings = {
 };
 
 var selectedYear = "2026";
+var savedBadgeTimer = null;
 
 function t(key) {
   return (I18N[settings.lang] && I18N[settings.lang][key]) || I18N.es[key] || key;
@@ -758,6 +899,16 @@ function saveRecords() {
 
 function saveSettings() {
   try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
+}
+
+function showSavedIndicator() {
+  var badge = document.getElementById("settingsSavedBadge");
+  if (!badge) return;
+  badge.style.display = "inline-block";
+  if (savedBadgeTimer) clearTimeout(savedBadgeTimer);
+  savedBadgeTimer = setTimeout(function() {
+    badge.style.display = "none";
+  }, 2200);
 }
 
 function applyTranslations() {
@@ -790,30 +941,80 @@ function applyTheme() {
   }
 }
 
+function syncAllInputsFromSettings() {
+  var cfgLang = document.getElementById("cfgLang");
+  var cfgCurrency = document.getElementById("cfgCurrency");
+  var cfgFxRate = document.getElementById("cfgFxRate");
+  var fxRateBox = document.getElementById("fxRateBox");
+
+  var drawerLang = document.getElementById("drawerLang");
+  var drawerCurrency = document.getElementById("drawerCurrency");
+  var drawerFxRate = document.getElementById("drawerFxRate");
+  var drawerFxBox = document.getElementById("drawerFxBox");
+
+  if (cfgLang) cfgLang.value = settings.lang;
+  if (cfgCurrency) cfgCurrency.value = settings.currency;
+  if (cfgFxRate) cfgFxRate.value = settings.fxRate;
+  if (fxRateBox) fxRateBox.style.display = settings.currency === "ARS" ? "none" : "block";
+
+  if (drawerLang) drawerLang.value = settings.lang;
+  if (drawerCurrency) drawerCurrency.value = settings.currency;
+  if (drawerFxRate) drawerFxRate.value = settings.fxRate;
+  if (drawerFxBox) drawerFxBox.style.display = settings.currency === "ARS" ? "none" : "block";
+}
+
+function applyAndRefreshAll(notify) {
+  saveSettings();
+  syncAllInputsFromSettings();
+  applyTheme();
+  applyTranslations();
+  renderAll();
+  updateSimulador();
+  if (notify) showSavedIndicator();
+}
+
 function setTheme(themeVal) {
   settings.theme = themeVal;
-  saveSettings();
-  applyTheme();
+  applyAndRefreshAll(true);
 }
 
 function updateSettings() {
   settings.lang = document.getElementById("cfgLang").value;
   settings.currency = document.getElementById("cfgCurrency").value;
   settings.fxRate = Math.max(0.0001, Number(document.getElementById("cfgFxRate").value || 1));
+  applyAndRefreshAll(true);
+}
 
-  document.getElementById("fxRateBox").style.display = settings.currency === "ARS" ? "none" : "block";
+function syncFromDrawer(field) {
+  if (field === "lang") {
+    settings.lang = document.getElementById("drawerLang").value;
+  } else if (field === "currency") {
+    settings.currency = document.getElementById("drawerCurrency").value;
+  } else if (field === "fxRate") {
+    settings.fxRate = Math.max(0.0001, Number(document.getElementById("drawerFxRate").value || 1));
+  }
+  applyAndRefreshAll(true);
+}
 
-  saveSettings();
-  applyTranslations();
-  renderAll();
-  updateSimulador();
+function openConfigDrawer() {
+  syncAllInputsFromSettings();
+  applyTheme();
+  document.getElementById("drawerBackdrop").classList.add("open");
+  document.getElementById("configDrawer").classList.add("open");
+}
+
+function closeConfigDrawer() {
+  document.getElementById("drawerBackdrop").classList.remove("open");
+  document.getElementById("configDrawer").classList.remove("open");
+}
+
+function applyAndCloseDrawer() {
+  applyAndRefreshAll(true);
+  closeConfigDrawer();
 }
 
 function initSettingsUI() {
-  document.getElementById("cfgLang").value = settings.lang;
-  document.getElementById("cfgCurrency").value = settings.currency;
-  document.getElementById("cfgFxRate").value = settings.fxRate;
-  document.getElementById("fxRateBox").style.display = settings.currency === "ARS" ? "none" : "block";
+  syncAllInputsFromSettings();
   applyTheme();
   applyTranslations();
 }
