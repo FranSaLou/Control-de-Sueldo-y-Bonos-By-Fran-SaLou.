@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" id="metaThemeColor" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Días de Campo" />
@@ -100,6 +101,17 @@
 
     main { max-width: 1100px; margin: 0 auto; padding: 16px; }
 
+    #bootErrorBox {
+      display: none;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid var(--danger);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+    }
+
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
     @media (min-width: 768px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
     .kpi-card {
@@ -161,7 +173,7 @@
     }
     .btn:hover { background: var(--accent-hover); }
     .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-danger { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid var(--danger); padding: 4px 8px; font-size: 0.75rem; }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid var(--danger); padding: 4px 8px; font-size: 0.75rem; border-radius: 6px; cursor: pointer; }
 
     .btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
@@ -186,30 +198,32 @@
   <div class="header-top">
     <div class="brand">
       <h1 data-i18n="appTitle">DÍAS DE CAMPO</h1>
-      <span data-i18n="appSubtitle">Control de Liquidación & Bonos · by Fran SaLou</span>
+      <span data-i18n="appSubtitle">Control de Liquidación &amp; Bonos · by Fran SaLou</span>
     </div>
     <div class="year-selector" id="yearSelector">
-      <button class="year-btn" data-year="2024">2024</button>
-      <button class="year-btn" data-year="2025">2025</button>
-      <button class="year-btn active" data-year="2026">2026</button>
-      <button class="year-btn" data-year="ALL" data-i18n="allYears">Todos</button>
+      <button type="button" class="year-btn" data-year="2024">2024</button>
+      <button type="button" class="year-btn" data-year="2025">2025</button>
+      <button type="button" class="year-btn active" data-year="2026">2026</button>
+      <button type="button" class="year-btn" data-year="ALL" data-i18n="allYears">Todos</button>
     </div>
   </div>
 </header>
 
 <main>
+  <div id="bootErrorBox"></div>
+
   <div id="installBanner">
     <span style="font-size:0.85rem;" data-i18n="installText">📲 <strong>Instalar App:</strong> Agregá Días de Campo a tu pantalla de inicio para usarla sin conexión.</span>
-    <button class="btn" id="installBtn" style="padding:7px 12px; font-size:0.8rem;" data-i18n="installBtn">Instalar</button>
+    <button type="button" class="btn" id="installBtn" style="padding:7px 12px; font-size:0.8rem;" data-i18n="installBtn">Instalar</button>
   </div>
 
   <div class="kpi-grid" id="kpiGrid"></div>
 
   <div class="tabs">
-    <button class="tab-btn active" data-tab="liquidaciones" data-i18n="tabLiquidaciones">📊 Liquidaciones por Mes</button>
-    <button class="tab-btn" data-tab="cargar" data-i18n="tabCargar">➕ Cargar Salida</button>
-    <button class="tab-btn" data-tab="simulador" data-i18n="tabSimulador">🧮 Simulador Paritaria</button>
-    <button class="tab-btn" data-tab="ajustes" data-i18n="tabAjustes">⚙️ Ajustes & Datos</button>
+    <button type="button" class="tab-btn active" data-tab="liquidaciones" data-i18n="tabLiquidaciones">📊 Liquidaciones por Mes</button>
+    <button type="button" class="tab-btn" data-tab="cargar" data-i18n="tabCargar">➕ Cargar Salida</button>
+    <button type="button" class="tab-btn" data-tab="simulador" data-i18n="tabSimulador">🧮 Simulador Paritaria</button>
+    <button type="button" class="tab-btn" data-tab="ajustes" data-i18n="tabAjustes">⚙️ Ajustes &amp; Datos</button>
   </div>
 
   <!-- TAB 1: LIQUIDACIONES -->
@@ -392,20 +406,27 @@
         Tus datos se guardan automáticamente en la memoria interna del navegador. Podés descargar una copia en Excel (CSV), compartir el resumen del año por WhatsApp o hacer un respaldo JSON.
       </p>
       <div class="btn-group">
-        <button class="btn" onclick="exportCSV()" data-i18n="btnCsv">📥 Descargar Excel (CSV)</button>
-        <button class="btn btn-secondary" onclick="copyWhatsApp()" data-i18n="btnWa">📲 Copiar Resumen WhatsApp</button>
-        <button class="btn btn-secondary" onclick="exportJSON()" data-i18n="btnJsonExp">💾 Backup JSON</button>
-        <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()" data-i18n="btnJsonImp">📂 Importar JSON</button>
+        <button type="button" class="btn" onclick="exportCSV()" data-i18n="btnCsv">📥 Descargar Excel (CSV)</button>
+        <button type="button" class="btn btn-secondary" onclick="copyWhatsApp()" data-i18n="btnWa">📲 Copiar Resumen WhatsApp</button>
+        <button type="button" class="btn btn-secondary" onclick="exportJSON()" data-i18n="btnJsonExp">💾 Backup JSON</button>
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('importFile').click()" data-i18n="btnJsonImp">📂 Importar JSON</button>
         <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
-        <button class="btn btn-danger" onclick="resetData()" data-i18n="btnReset">🔄 Restaurar Datos Originales</button>
+        <button type="button" class="btn btn-danger" onclick="resetData()" data-i18n="btnReset">🔄 Restaurar Datos Originales</button>
       </div>
     </div>
   </div>
 </main>
 
 <script>
-// ================= DICCIONARIO MULTI-IDIOMA =================
-const I18N = {
+window.addEventListener("error", function(ev) {
+  var box = document.getElementById("bootErrorBox");
+  if (box) {
+    box.style.display = "block";
+    box.textContent = "Error JS: " + (ev.message || "Error inesperado") + (ev.lineno ? " (línea " + ev.lineno + ")" : "");
+  }
+});
+
+var I18N = {
   es: {
     appTitle: "DÍAS DE CAMPO",
     appSubtitle: "Control de Liquidación & Bonos · by Fran SaLou",
@@ -666,16 +687,13 @@ const I18N = {
   }
 };
 
-// ================= DATOS HISTÓRICOS PRECARGADOS (2024 - 2026) =================
-const INITIAL_DATA = [
-  // 2024
+var INITIAL_DATA = [
   { id: 1, year: 2024, mesCobro: "Octubre", cliente: "CGC", ni: "4161", desde: "2024-08-31", hasta: "2024-09-14", sueldo: 1685408.55, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 0, estado: "COBRADO" },
   { id: 2, year: 2024, mesCobro: "Noviembre", cliente: "CGC", ni: "4161", desde: "2024-09-15", hasta: "2024-09-22", sueldo: 1822928.50, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 0, estado: "COBRADO" },
   { id: 3, year: 2024, mesCobro: "Diciembre", cliente: "CGC", ni: "4161", desde: "2024-10-19", hasta: "2024-11-14", sueldo: 1822928.50, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 109292.76, estado: "COBRADO" },
   { id: 4, year: 2024, mesCobro: "Enero", cliente: "CGC", ni: "4161", desde: "2024-11-15", hasta: "2024-11-21", sueldo: 1915213.49, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 0, estado: "COBRADO" },
   { id: 5, year: 2024, mesCobro: "Enero", cliente: "CGC", ni: "4161", desde: "2024-11-25", hasta: "2024-12-14", sueldo: 1915213.49, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 0, estado: "COBRADO" },
 
-  // 2025
   { id: 6, year: 2025, mesCobro: "Febrero", cliente: "CGC", ni: "4161", desde: "2024-12-15", hasta: "2024-12-22", sueldo: 1915213.49, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 0, estado: "COBRADO" },
   { id: 7, year: 2025, mesCobro: "Febrero", cliente: "V.C.", ni: "", desde: "2025-01-07", hasta: "2025-01-12", sueldo: 1915213.49, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 0, estado: "COBRADO" },
   { id: 8, year: 2025, mesCobro: "Marzo", cliente: "CGC", ni: "4161", desde: "2025-01-28", hasta: "2025-01-30", sueldo: 1915213.49, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 0, estado: "COBRADO" },
@@ -694,7 +712,6 @@ const INITIAL_DATA = [
   { id: 21, year: 2025, mesCobro: "Enero", cliente: "Minera", ni: "5018", desde: "2025-11-15", hasta: "2025-11-15", sueldo: 2233725.60, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 0, estado: "COBRADO" },
   { id: 22, year: 2025, mesCobro: "Enero", cliente: "CGC", ni: "4161", desde: "2025-11-22", hasta: "2025-12-03", sueldo: 2233725.60, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 0, estado: "COBRADO" },
 
-  // 2026
   { id: 23, year: 2026, mesCobro: "Febrero", cliente: "Minera", ni: "5018", desde: "2026-01-10", hasta: "2026-01-14", sueldo: 2256062.82, aplicaBono: true, tarifaBono: 130000, diasExcluidos: 1, correccion: 0, estado: "COBRADO" },
   { id: 24, year: 2026, mesCobro: "Marzo", cliente: "Minera", ni: "5018", desde: "2026-01-15", hasta: "2026-02-01", sueldo: 2256062.82, aplicaBono: true, tarifaBono: 130000, diasExcluidos: 1, correccion: 0, estado: "COBRADO" },
   { id: 25, year: 2026, mesCobro: "Abril", cliente: "Tecpetrol", ni: "4995", desde: "2026-02-15", hasta: "2026-02-20", sueldo: 2256062.86, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 0, estado: "PENDIENTE" },
@@ -704,54 +721,73 @@ const INITIAL_DATA = [
   { id: 29, year: 2026, mesCobro: "Abril", cliente: "Pampa Energía", ni: "5138", desde: "2026-03-14", hasta: "2026-03-15", sueldo: 2256062.86, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 0, estado: "PENDIENTE" }
 ];
 
-const STORAGE_KEY = "ddc_fransalou_v1";
-const SETTINGS_KEY = "ddc_fransalou_settings_v1";
+var STORAGE_KEY = "ddc_fransalou_v1";
+var SETTINGS_KEY = "ddc_fransalou_settings_v1";
 
-let records = JSON.parse(localStorage.getItem(STORAGE_KEY)) || INITIAL_DATA;
-let settings = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {
-  lang: "es",
-  theme: "dark",
-  currency: "ARS",
-  fxRate: 1200
+function safeReadJSON(key, fallback) {
+  try {
+    var raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    var parsed = JSON.parse(raw);
+    return parsed || fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+var loadedRecords = safeReadJSON(STORAGE_KEY, INITIAL_DATA);
+var records = Array.isArray(loadedRecords) ? loadedRecords : INITIAL_DATA.slice();
+
+var loadedSettings = safeReadJSON(SETTINGS_KEY, {});
+var settings = {
+  lang: loadedSettings.lang || "es",
+  theme: loadedSettings.theme || "dark",
+  currency: loadedSettings.currency || "ARS",
+  fxRate: Number(loadedSettings.fxRate) > 0 ? Number(loadedSettings.fxRate) : 1200
 };
-let selectedYear = "2026";
+
+var selectedYear = "2026";
 
 function t(key) {
   return (I18N[settings.lang] && I18N[settings.lang][key]) || I18N.es[key] || key;
 }
 
 function saveRecords() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (e) {}
 }
 
 function saveSettings() {
-  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
 }
 
 function applyTranslations() {
   document.documentElement.lang = settings.lang;
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const key = el.getAttribute("data-i18n");
+  var nodes = document.querySelectorAll("[data-i18n]");
+  for (var i = 0; i < nodes.length; i++) {
+    var el = nodes[i];
+    var key = el.getAttribute("data-i18n");
     if (key === "installText") {
       el.innerHTML = t(key);
     } else {
       el.textContent = t(key);
     }
-  });
+  }
 }
 
 function applyTheme() {
   document.documentElement.setAttribute("data-theme", settings.theme);
-  const themeColors = {
+  var themeColors = {
     dark: "#0f172a",
     light: "#ffffff",
     industrial: "#1a1a1a",
     emerald: "#061d18"
   };
-  document.getElementById("metaThemeColor").setAttribute("content", themeColors[settings.theme] || "#0f172a");
-  document.querySelectorAll(".theme-option").forEach(opt => {
-    opt.classList.toggle("active", opt.dataset.themeVal === settings.theme);
-  });
+  var meta = document.getElementById("metaThemeColor");
+  if (meta) meta.setAttribute("content", themeColors[settings.theme] || "#0f172a");
+  var opts = document.querySelectorAll(".theme-option");
+  for (var i = 0; i < opts.length; i++) {
+    opts[i].classList.toggle("active", opts[i].getAttribute("data-theme-val") === settings.theme);
+  }
 }
 
 function setTheme(themeVal) {
@@ -783,180 +819,173 @@ function initSettingsUI() {
 }
 
 function calcDDC(desde, hasta) {
-  const d1 = new Date(desde + "T00:00:00");
-  const d2 = new Date(hasta + "T00:00:00");
-  const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
+  var d1 = new Date(desde + "T00:00:00");
+  var d2 = new Date(hasta + "T00:00:00");
+  if (isNaN(d1.getTime()) || isNaN(d2.getTime())) return 0;
+  var diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
   return diff > 0 ? diff : 0;
 }
 
 function fmtMoney(arsAmount) {
-  const val = settings.currency === "ARS" ? (arsAmount || 0) : (arsAmount || 0) / settings.fxRate;
-  const localeMap = { ARS: "es-AR", USD: "en-US", BRL: "pt-BR", EUR: "de-DE" };
-  return new Intl.NumberFormat(localeMap[settings.currency] || "es-AR", {
-    style: "currency",
-    currency: settings.currency,
-    maximumFractionDigits: 2
-  }).format(val);
+  var base = Number(arsAmount || 0);
+  var val = settings.currency === "ARS" ? base : base / settings.fxRate;
+  var localeMap = { ARS: "es-AR", USD: "en-US", BRL: "pt-BR", EUR: "de-DE" };
+  try {
+    return new Intl.NumberFormat(localeMap[settings.currency] || "es-AR", {
+      style: "currency",
+      currency: settings.currency,
+      maximumFractionDigits: 2
+    }).format(val);
+  } catch (e) {
+    return settings.currency + " " + val.toFixed(2);
+  }
 }
 
 function fmtDate(iso) {
-  if (!iso) return "-";
-  const [y, m, d] = iso.split("-");
-  return `${d}/${m}/${y.slice(2)}`;
+  if (!iso || iso.indexOf("-") === -1) return "-";
+  var parts = iso.split("-");
+  return parts[2] + "/" + parts[1] + "/" + parts[0].slice(2);
 }
 
 function renderAll() {
-  const filtered = selectedYear === "ALL" ? records : records.filter(r => String(r.year) === selectedYear);
+  var filtered = selectedYear === "ALL"
+    ? records
+    : records.filter(function(r) { return String(r.year) === selectedYear; });
 
-  const groups = {};
-  filtered.forEach(r => {
-    const key = `${r.year}-${r.mesCobro}`;
+  var groups = {};
+  var groupOrder = [];
+  filtered.forEach(function(r) {
+    var key = r.year + "-" + r.mesCobro;
     if (!groups[key]) {
       groups[key] = { year: r.year, mesCobro: r.mesCobro, items: [] };
+      groupOrder.push(key);
     }
     groups[key].items.push(r);
   });
 
-  let totalDDC = 0;
-  let totalJornalesBruto = 0;
-  let totalBonosBruto = 0;
-  let totalBolsillo = 0;
+  var totalDDC = 0;
+  var totalJornalesBruto = 0;
+  var totalBonosBruto = 0;
+  var totalBolsillo = 0;
 
-  const container = document.getElementById("tab-liquidaciones");
+  var container = document.getElementById("tab-liquidaciones");
   container.innerHTML = "";
 
-  Object.values(groups).forEach(g => {
-    const sueldoBase = g.items[0].sueldo;
-    const jornalDia = sueldoBase / 30;
-    let mesDDC = 0;
-    let mesBonoBruto = 0;
-    let mesCorreccion = 0;
-    const todoCobrado = g.items.every(i => i.estado === "COBRADO");
+  groupOrder.forEach(function(key) {
+    var g = groups[key];
+    var sueldoBase = Number(g.items[0].sueldo || 0);
+    var jornalDia = sueldoBase / 30;
+    var mesDDC = 0;
+    var mesBonoBruto = 0;
+    var mesCorreccion = 0;
+    var todoCobrado = g.items.every(function(i) { return i.estado === "COBRADO"; });
 
-    let rowsHTML = "";
-    g.items.forEach(item => {
-      const ddc = calcDDC(item.desde, item.hasta);
-      const totalDiaCampo = ddc * (item.sueldo / 30);
-      const bonoItem = item.aplicaBono ? Math.max(0, ddc - item.diasExcluidos) * item.tarifaBono : 0;
+    var rowsHTML = "";
+    g.items.forEach(function(item) {
+      var ddc = calcDDC(item.desde, item.hasta);
+      var totalDiaCampo = ddc * (Number(item.sueldo || 0) / 30);
+      var bonoItem = item.aplicaBono
+        ? Math.max(0, ddc - Number(item.diasExcluidos || 0)) * Number(item.tarifaBono || 0)
+        : 0;
       mesDDC += ddc;
       mesBonoBruto += bonoItem;
       mesCorreccion += Number(item.correccion || 0);
 
-      rowsHTML += `
-        <tr>
-          <td><strong>${item.cliente}</strong><br><span style="color:var(--muted);font-size:0.7rem;">NI: ${item.ni || "-"}</span></td>
-          <td>${fmtDate(item.desde)} → ${fmtDate(item.hasta)}</td>
-          <td class="num"><strong>${ddc}</strong></td>
-          <td class="num">${fmtMoney(totalDiaCampo)}</td>
-          <td class="num">${bonoItem > 0 ? fmtMoney(bonoItem) : "-"}</td>
-          <td class="num">
-            <button class="btn-danger" onclick="deleteRecord(${item.id})" title="Eliminar">✕</button>
-          </td>
-        </tr>
-      `;
+      rowsHTML += "<tr>" +
+        "<td><strong>" + (item.cliente || "") + "</strong><br><span style="color:var(--muted);font-size:0.7rem;">NI: " + (item.ni || "-") + "</span></td>" +
+        "<td>" + fmtDate(item.desde) + " → " + fmtDate(item.hasta) + "</td>" +
+        "<td class="num"><strong>" + ddc + "</strong></td>" +
+        "<td class="num">" + fmtMoney(totalDiaCampo) + "</td>" +
+        "<td class="num">" + (bonoItem > 0 ? fmtMoney(bonoItem) : "-") + "</td>" +
+        "<td class="num"><button type="button" class="btn-danger" onclick="deleteRecord(" + item.id + ")" title="Eliminar">✕</button></td>" +
+        "</tr>";
     });
 
-    const mesTotalCampo = mesDDC * jornalDia;
-    const brutoNormal = sueldoBase + mesTotalCampo;
-    const netoNormal = (brutoNormal * 0.83) + mesCorreccion;
-    const brutoConBda = brutoNormal + mesBonoBruto;
-    const netoConBda = (brutoConBda * 0.83) + mesCorreccion;
+    var mesTotalCampo = mesDDC * jornalDia;
+    var brutoNormal = sueldoBase + mesTotalCampo;
+    var netoNormal = (brutoNormal * 0.83) + mesCorreccion;
+    var brutoConBda = brutoNormal + mesBonoBruto;
+    var netoConBda = (brutoConBda * 0.83) + mesCorreccion;
 
     totalDDC += mesDDC;
     totalJornalesBruto += mesTotalCampo;
     totalBonosBruto += mesBonoBruto;
     totalBolsillo += (mesBonoBruto > 0 ? netoConBda : netoNormal);
 
-    const card = document.createElement("div");
+    var card = document.createElement("div");
     card.className = "card";
-    card.innerHTML = `
-      <div class="card-header">
-        <div>
-          <span class="card-title">${t("payLabel")}: ${g.mesCobro} ${g.year}</span>
-          <span style="font-size:0.75rem; color:var(--muted); display:block;">
-            ${t("baseSalaryShort")}: ${fmtMoney(sueldoBase)} · ${t("dailyRateShort")}: ${fmtMoney(jornalDia)}/${t("dayUnit")}
-          </span>
-        </div>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span class="badge ${todoCobrado ? "badge-cobrado" : "badge-pendiente"}">
-            ${todoCobrado ? t("paidBadge") : t("pendingBadge")}
-          </span>
-          <button class="btn btn-secondary" style="padding:4px 8px; font-size:0.72rem;" onclick="toggleGroupStatus(${g.year}, '${g.mesCobro}')">
-            ${t("toggleStatusBtn")}
-          </button>
-        </div>
-      </div>
-
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>${t("thClient")}</th>
-              <th>${t("thPeriod")}</th>
-              <th class="num">${t("thDdc")}</th>
-              <th class="num">${t("thTotalDdc")}</th>
-              <th class="num">${t("thBda")}</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>${rowsHTML}</tbody>
-        </table>
-      </div>
-
-      <div class="liq-summary">
-        <div class="liq-item">
-          <span>${t("sumTotalDays")}</span>
-          <strong>${mesDDC} ${t("daysUnit")}</strong>
-        </div>
-        <div class="liq-item">
-          <span>${t("sumTotalBruto")}</span>
-          <strong>${fmtMoney(mesTotalCampo)}</strong>
-        </div>
-        <div class="liq-item">
-          <span>${t("sumPocketNormal")} (-17%)</span>
-          <strong style="color:var(--info);">${fmtMoney(netoNormal)}</strong>
-        </div>
-        <div class="liq-item">
-          <span>${t("sumPocketBda")} (-17%)</span>
-          <strong style="color:var(--success);">${mesBonoBruto > 0 ? fmtMoney(netoConBda) : "N/A"}</strong>
-        </div>
-      </div>
-    `;
+    card.innerHTML =
+      "<div class="card-header">" +
+        "<div>" +
+          "<span class="card-title">" + t("payLabel") + ": " + g.mesCobro + " " + g.year + "</span>" +
+          "<span style="font-size:0.75rem; color:var(--muted); display:block;">" +
+            t("baseSalaryShort") + ": " + fmtMoney(sueldoBase) + " · " + t("dailyRateShort") + ": " + fmtMoney(jornalDia) + "/" + t("dayUnit") +
+          "</span>" +
+        "</div>" +
+        "<div style="display:flex; align-items:center; gap:8px;">" +
+          "<span class="badge " + (todoCobrado ? "badge-cobrado" : "badge-pendiente") + "">" +
+            (todoCobrado ? t("paidBadge") : t("pendingBadge")) +
+          "</span>" +
+          "<button type="button" class="btn btn-secondary" style="padding:4px 8px; font-size:0.72rem;" onclick="toggleGroupStatus(" + g.year + ", '" + g.mesCobro + "')">" +
+            t("toggleStatusBtn") +
+          "</button>" +
+        "</div>" +
+      "</div>" +
+      "<div style="overflow-x:auto;">" +
+        "<table>" +
+          "<thead>" +
+            "<tr>" +
+              "<th>" + t("thClient") + "</th>" +
+              "<th>" + t("thPeriod") + "</th>" +
+              "<th class="num">" + t("thDdc") + "</th>" +
+              "<th class="num">" + t("thTotalDdc") + "</th>" +
+              "<th class="num">" + t("thBda") + "</th>" +
+              "<th></th>" +
+            "</tr>" +
+          "</thead>" +
+          "<tbody>" + rowsHTML + "</tbody>" +
+        "</table>" +
+      "</div>" +
+      "<div class="liq-summary">" +
+        "<div class="liq-item"><span>" + t("sumTotalDays") + "</span><strong>" + mesDDC + " " + t("daysUnit") + "</strong></div>" +
+        "<div class="liq-item"><span>" + t("sumTotalBruto") + "</span><strong>" + fmtMoney(mesTotalCampo) + "</strong></div>" +
+        "<div class="liq-item"><span>" + t("sumPocketNormal") + " (-17%)</span><strong style="color:var(--info);">" + fmtMoney(netoNormal) + "</strong></div>" +
+        "<div class="liq-item"><span>" + t("sumPocketBda") + " (-17%)</span><strong style="color:var(--success);">" + (mesBonoBruto > 0 ? fmtMoney(netoConBda) : "N/A") + "</strong></div>" +
+      "</div>";
     container.appendChild(card);
   });
 
   if (filtered.length === 0) {
-    container.innerHTML = `<div class="card"><p style="color:var(--muted);">${t("noRecords")} ${selectedYear}.</p></div>`;
+    container.innerHTML = "<div class="card"><p style="color:var(--muted);">" + t("noRecords") + " " + selectedYear + ".</p></div>";
   }
 
-  const yearLabel = selectedYear === "ALL" ? t("allYears") : selectedYear;
-  document.getElementById("kpiGrid").innerHTML = `
-    <div class="kpi-card">
-      <div class="label">${t("kpiDays")} (${yearLabel})</div>
-      <div class="value">${totalDDC} ${t("daysUnit")}</div>
-      <div class="sub">${filtered.length} ${t("kpiOps")}</div>
-    </div>
-    <div class="kpi-card">
-      <div class="label">${t("kpiDdcBruto")}</div>
-      <div class="value">${fmtMoney(totalJornalesBruto)}</div>
-      <div class="sub">${t("kpiDdcSub")}</div>
-    </div>
-    <div class="kpi-card">
-      <div class="label">${t("kpiBdaBruto")}</div>
-      <div class="value">${fmtMoney(totalBonosBruto)}</div>
-      <div class="sub">${t("kpiBdaSub")}</div>
-    </div>
-    <div class="kpi-card">
-      <div class="label">${t("kpiPocket")}</div>
-      <div class="value" style="color:var(--success);">${fmtMoney(totalBolsillo)}</div>
-      <div class="sub">${t("kpiPocketSub")}</div>
-    </div>
-  `;
+  var yearLabel = selectedYear === "ALL" ? t("allYears") : selectedYear;
+  document.getElementById("kpiGrid").innerHTML =
+    "<div class="kpi-card">" +
+      "<div class="label">" + t("kpiDays") + " (" + yearLabel + ")</div>" +
+      "<div class="value">" + totalDDC + " " + t("daysUnit") + "</div>" +
+      "<div class="sub">" + filtered.length + " " + t("kpiOps") + "</div>" +
+    "</div>" +
+    "<div class="kpi-card">" +
+      "<div class="label">" + t("kpiDdcBruto") + "</div>" +
+      "<div class="value">" + fmtMoney(totalJornalesBruto) + "</div>" +
+      "<div class="sub">" + t("kpiDdcSub") + "</div>" +
+    "</div>" +
+    "<div class="kpi-card">" +
+      "<div class="label">" + t("kpiBdaBruto") + "</div>" +
+      "<div class="value">" + fmtMoney(totalBonosBruto) + "</div>" +
+      "<div class="sub">" + t("kpiBdaSub") + "</div>" +
+    "</div>" +
+    "<div class="kpi-card">" +
+      "<div class="label">" + t("kpiPocket") + "</div>" +
+      "<div class="value" style="color:var(--success);">" + fmtMoney(totalBolsillo) + "</div>" +
+      "<div class="sub">" + t("kpiPocketSub") + "</div>" +
+    "</div>";
 }
 
-document.getElementById("salidaForm").addEventListener("submit", e => {
+document.getElementById("salidaForm").addEventListener("submit", function(e) {
   e.preventDefault();
-  const nuevo = {
+  var nuevo = {
     id: Date.now(),
     year: Number(document.getElementById("fYear").value),
     mesCobro: document.getElementById("fMesCobro").value,
@@ -982,97 +1011,110 @@ document.getElementById("salidaForm").addEventListener("submit", e => {
 
 function deleteRecord(id) {
   if (!confirm(t("confirmDelete"))) return;
-  records = records.filter(r => r.id !== id);
+  records = records.filter(function(r) { return r.id !== id; });
   saveRecords();
   renderAll();
 }
 
 function toggleGroupStatus(year, mesCobro) {
-  const target = records.filter(r => r.year === year && r.mesCobro === mesCobro);
-  const nextState = target.every(r => r.estado === "COBRADO") ? "PENDIENTE" : "COBRADO";
-  target.forEach(r => r.estado = nextState);
+  var target = records.filter(function(r) { return r.year === year && r.mesCobro === mesCobro; });
+  var nextState = target.every(function(r) { return r.estado === "COBRADO"; }) ? "PENDIENTE" : "COBRADO";
+  target.forEach(function(r) { r.estado = nextState; });
   saveRecords();
   renderAll();
 }
 
 function updateSimulador() {
-  const sueldoBase = Number(document.getElementById("simSueldo").value || 0);
-  const aumento = Number(document.getElementById("simAumento").value || 0);
-  const dias = Number(document.getElementById("simDias").value || 0);
-  const tarifa = Number(document.getElementById("simBonoTarifa").value || 0);
-  const excl = Number(document.getElementById("simBonoExcl").value || 0);
-  const desc = Number(document.getElementById("simDesc").value || 17) / 100;
+  var sueldoBase = Number(document.getElementById("simSueldo").value || 0);
+  var aumento = Number(document.getElementById("simAumento").value || 0);
+  var dias = Number(document.getElementById("simDias").value || 0);
+  var tarifa = Number(document.getElementById("simBonoTarifa").value || 0);
+  var excl = Number(document.getElementById("simBonoExcl").value || 0);
+  var desc = Number(document.getElementById("simDesc").value || 17) / 100;
 
-  const sueldoAjustado = sueldoBase * (1 + aumento / 100);
-  const jornal = sueldoAjustado / 30;
-  const totalDDC = jornal * dias;
-  const totalBono = Math.max(0, dias - excl) * tarifa;
+  var sueldoAjustado = sueldoBase * (1 + aumento / 100);
+  var jornal = sueldoAjustado / 30;
+  var totalDDC = jornal * dias;
+  var totalBono = Math.max(0, dias - excl) * tarifa;
 
-  const netoNormal = (sueldoAjustado + totalDDC) * (1 - desc);
-  const netoBda = (sueldoAjustado + totalDDC + totalBono) * (1 - desc);
+  var netoNormal = (sueldoAjustado + totalDDC) * (1 - desc);
+  var netoBda = (sueldoAjustado + totalDDC + totalBono) * (1 - desc);
 
-  document.getElementById("simResult").innerHTML = `
-    <div class="liq-item"><span>${t("simResSalary")}</span><strong>${fmtMoney(sueldoAjustado)}</strong></div>
-    <div class="liq-item"><span>${t("simResDaily")}</span><strong>${fmtMoney(jornal)}</strong></div>
-    <div class="liq-item"><span>${t("simResNormal")}</span><strong style="color:var(--info);">${fmtMoney(netoNormal)}</strong></div>
-    <div class="liq-item"><span>${t("simResBda")}</span><strong style="color:var(--success);">${fmtMoney(netoBda)}</strong></div>
-  `;
+  document.getElementById("simResult").innerHTML =
+    "<div class="liq-item"><span>" + t("simResSalary") + "</span><strong>" + fmtMoney(sueldoAjustado) + "</strong></div>" +
+    "<div class="liq-item"><span>" + t("simResDaily") + "</span><strong>" + fmtMoney(jornal) + "</strong></div>" +
+    "<div class="liq-item"><span>" + t("simResNormal") + "</span><strong style="color:var(--info);">" + fmtMoney(netoNormal) + "</strong></div>" +
+    "<div class="liq-item"><span>" + t("simResBda") + "</span><strong style="color:var(--success);">" + fmtMoney(netoBda) + "</strong></div>";
 }
-["simSueldo", "simAumento", "simDias", "simBonoTarifa", "simBonoExcl", "simDesc"].forEach(id => {
+
+["simSueldo", "simAumento", "simDias", "simBonoTarifa", "simBonoExcl", "simDesc"].forEach(function(id) {
   document.getElementById(id).addEventListener("input", updateSimulador);
 });
 
 function exportCSV() {
-  const headers = ["Año", "MesCobro", "Cliente", "NI", "Desde", "Hasta", "DDC", "SueldoBase_ARS", "Jornal_ARS", "TotalDDC_ARS", "BonoBDA_ARS", "Estado"];
-  const rows = records.map(r => {
-    const ddc = calcDDC(r.desde, r.hasta);
-    const jornal = (r.sueldo / 30).toFixed(2);
-    const totalDDC = (ddc * (r.sueldo / 30)).toFixed(2);
-    const bono = r.aplicaBono ? Math.max(0, ddc - r.diasExcluidos) * r.tarifaBono : 0;
+  var headers = ["Año", "MesCobro", "Cliente", "NI", "Desde", "Hasta", "DDC", "SueldoBase_ARS", "Jornal_ARS", "TotalDDC_ARS", "BonoBDA_ARS", "Estado"];
+  var rows = records.map(function(r) {
+    var ddc = calcDDC(r.desde, r.hasta);
+    var jornal = (Number(r.sueldo || 0) / 30).toFixed(2);
+    var totalDDC = (ddc * (Number(r.sueldo || 0) / 30)).toFixed(2);
+    var bono = r.aplicaBono ? Math.max(0, ddc - Number(r.diasExcluidos || 0)) * Number(r.tarifaBono || 0) : 0;
     return [r.year, r.mesCobro, r.cliente, r.ni, r.desde, r.hasta, ddc, r.sueldo, jornal, totalDDC, bono, r.estado].join(";");
   });
-  const blob = new Blob(["\uFEFF" + [headers.join(";"), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
-  const a = document.createElement("a");
+  var csvContent = "﻿" + [headers.join(";")].concat(rows).join("
+");
+  var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+  var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `DIAS_DE_CAMPO_${selectedYear}.csv`;
+  a.download = "DIAS_DE_CAMPO_" + selectedYear + ".csv";
   a.click();
 }
 
 function copyWhatsApp() {
-  const filtered = selectedYear === "ALL" ? records : records.filter(r => String(r.year) === selectedYear);
-  let totalDias = 0;
-  let lines = [`*${t("appTitle")} (${selectedYear})*`];
-  filtered.forEach(r => {
-    const ddc = calcDDC(r.desde, r.hasta);
+  var filtered = selectedYear === "ALL"
+    ? records
+    : records.filter(function(r) { return String(r.year) === selectedYear; });
+  var totalDias = 0;
+  var lines = ["*" + t("appTitle") + " (" + selectedYear + ")*"];
+  filtered.forEach(function(r) {
+    var ddc = calcDDC(r.desde, r.hasta);
     totalDias += ddc;
-    lines.push(`• ${r.mesCobro}: ${r.cliente} (${fmtDate(r.desde)}-${fmtDate(r.hasta)}) -> *${ddc} DDC* [${r.estado}]`);
+    lines.push("• " + r.mesCobro + ": " + r.cliente + " (" + fmtDate(r.desde) + "-" + fmtDate(r.hasta) + ") -> *" + ddc + " DDC* [" + r.estado + "]");
   });
-  lines.push(`\n*TOTAL: ${totalDias} ${t("daysUnit")}*`);
-  navigator.clipboard.writeText(lines.join("\n"));
-  alert(t("waCopied"));
+  lines.push("
+*TOTAL: " + totalDias + " " + t("daysUnit") + "*");
+  var text = lines.join("
+");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() { alert(t("waCopied")); }).catch(function() { prompt("Copiar:", text); });
+  } else {
+    prompt("Copiar:", text);
+  }
 }
 
 function exportJSON() {
-  const blob = new Blob([JSON.stringify({ records, settings }, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
+  var blob = new Blob([JSON.stringify({ records: records, settings: settings }, null, 2)], { type: "application/json" });
+  var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `backup_dias_de_campo.json`;
+  a.download = "backup_dias_de_campo.json";
   a.click();
 }
 
 function importJSON(event) {
-  const file = event.target.files[0];
+  var file = event.target.files[0];
   if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
+  var reader = new FileReader();
+  reader.onload = function(e) {
     try {
-      const parsed = JSON.parse(e.target.result);
+      var parsed = JSON.parse(e.target.result);
       if (Array.isArray(parsed)) {
         records = parsed;
       } else if (parsed && Array.isArray(parsed.records)) {
         records = parsed.records;
         if (parsed.settings) {
-          settings = { ...settings, ...parsed.settings };
+          settings.lang = parsed.settings.lang || settings.lang;
+          settings.theme = parsed.settings.theme || settings.theme;
+          settings.currency = parsed.settings.currency || settings.currency;
+          settings.fxRate = Number(parsed.settings.fxRate) > 0 ? Number(parsed.settings.fxRate) : settings.fxRate;
           saveSettings();
           initSettingsUI();
         }
@@ -1089,52 +1131,63 @@ function importJSON(event) {
 
 function resetData() {
   if (!confirm(t("confirmReset"))) return;
-  records = [...INITIAL_DATA];
+  records = INITIAL_DATA.slice();
   saveRecords();
   renderAll();
 }
 
 function updateYearButtons() {
-  document.querySelectorAll(".year-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.year === selectedYear);
-  });
+  var btns = document.querySelectorAll(".year-btn");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].classList.toggle("active", btns[i].getAttribute("data-year") === selectedYear);
+  }
 }
 
-document.querySelectorAll(".year-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    selectedYear = btn.dataset.year;
+var yearBtns = document.querySelectorAll(".year-btn");
+for (var y = 0; y < yearBtns.length; y++) {
+  yearBtns[y].addEventListener("click", function() {
+    selectedYear = this.getAttribute("data-year");
     updateYearButtons();
     renderAll();
   });
-});
-
-function switchTab(tabId) {
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
-  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tabId}`));
 }
 
-document.querySelectorAll(".tab-btn").forEach(btn => {
-  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-});
+function switchTab(tabId) {
+  var tabBtns = document.querySelectorAll(".tab-btn");
+  for (var i = 0; i < tabBtns.length; i++) {
+    tabBtns[i].classList.toggle("active", tabBtns[i].getAttribute("data-tab") === tabId);
+  }
+  var panels = document.querySelectorAll(".panel");
+  for (var j = 0; j < panels.length; j++) {
+    panels[j].classList.toggle("active", panels[j].id === "tab-" + tabId);
+  }
+}
 
-// ================= REGISTRO PWA OFFLINE =================
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+var tabButtons = document.querySelectorAll(".tab-btn");
+for (var tb = 0; tb < tabButtons.length; tb++) {
+  tabButtons[tb].addEventListener("click", function() {
+    switchTab(this.getAttribute("data-tab"));
   });
 }
 
-let deferredPrompt;
-window.addEventListener("beforeinstallprompt", e => {
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./sw.js").catch(function() {});
+  });
+}
+
+var deferredPrompt;
+window.addEventListener("beforeinstallprompt", function(e) {
   e.preventDefault();
   deferredPrompt = e;
-  const banner = document.getElementById("installBanner");
+  var banner = document.getElementById("installBanner");
   banner.style.display = "flex";
-  document.getElementById("installBtn").onclick = async () => {
+  document.getElementById("installBtn").onclick = function() {
     banner.style.display = "none";
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
-    deferredPrompt = null;
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function() { deferredPrompt = null; });
+    }
   };
 });
 
