@@ -1,4 +1,4 @@
-const CACHE_NAME = "ddc-fransalou-v4";
+const CACHE_NAME = "ddc-fransalou-v4-1";
 const ASSETS = [
   "./",
   "./index.html",

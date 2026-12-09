@@ -1,8 +1,8 @@
-# DÍAS DE CAMPO · by Fran SaLou (v4)
+# DÍAS DE CAMPO · by Fran SaLou (v4.1)
 
 Aplicación web progresiva (PWA) 100% offline para el control de días de campo, jornales, bonos BDA y simulación de liquidaciones.
 
-## Novedades de la v4
-- Botón **Configuración** en el encabezado que abre un menú desplegable rápido con **Idioma**, **Moneda** (con tipo de cambio cuando no es ARS) y **Tema Visual**.
-- Sincronización en tiempo real entre el menú desplegable y la pestaña **Ajustes & Datos**, con guardado persistente en `localStorage` y actualización inmediata de importes, KPIs, tablas, simulador y textos.
-- Service Worker (`ddc-fransalou-v4`) actualizado para evitar cachés anteriores.
+## Correcciones en v4.1
+- Se corrigió un error de sintaxis en las comillas del template JS que rompía el script antes de registrar los eventos y abrir el menú desplegable.
+- Se reemplazó `right: -420px` por `transform: translateX(100%)` y `visibility` en el panel lateral para evitar desbordes horizontales en móvil.
+- Se actualizó el Service Worker a `ddc-fransalou-v4-1`.
