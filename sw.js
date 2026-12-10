@@ -1,4 +1,4 @@
-const CACHE_NAME = "ddc-fransalou-v4-5";
+const CACHE_NAME = "ddc-fransalou-v4-6";
 const ASSETS = [
   "./",
   "./index.html",
@@ -24,6 +24,21 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+
+  // Network-first for navigation / HTML so updates apply immediately without freezing
+  if (event.request.mode === "navigate" || event.request.url.endsWith("index.html")) {
+    event.respondWith(
+      fetch(event.request)
+        .then((res) => {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+          return res;
+        })
+        .catch(() => caches.match(event.request).then((c) => c || caches.match("./index.html")))
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
