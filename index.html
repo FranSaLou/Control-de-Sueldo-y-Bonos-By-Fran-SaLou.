@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" id="metaThemeColor" />
-  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Días de Campo" />
@@ -13,113 +12,43 @@
   <link rel="apple-touch-icon" href="./icon.svg" />
   <title>DÍAS DE CAMPO · by Fran SaLou</title>
   <style>
-    :root, [data-theme="dark"] {
+    :root {
       --bg: #0b1120;
       --surface: #1e293b;
       --surface-2: #0f172a;
-      --header-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       --border: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #f59e0b;
       --accent-hover: #d97706;
-      --accent-text: #0f172a;
       --success: #10b981;
       --info: #38bdf8;
       --danger: #ef4444;
     }
 
-    [data-theme="light"] {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --header-bg: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #d97706;
-      --accent-hover: #b45309;
-      --accent-text: #ffffff;
-      --success: #059669;
-      --info: #0284c7;
-      --danger: #dc2626;
-    }
-
-    [data-theme="industrial"] {
-      --bg: #121212;
-      --surface: #1e1e1e;
-      --surface-2: #161616;
-      --header-bg: linear-gradient(135deg, #1a1a1a 0%, #262626 100%);
-      --border: #383838;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #eab308;
-      --accent-hover: #ca8a04;
-      --accent-text: #121212;
-      --success: #22c55e;
-      --info: #60a5fa;
-      --danger: #f87171;
-    }
-
-    [data-theme="emerald"] {
-      --bg: #041511;
-      --surface: #0a2922;
-      --surface-2: #061d18;
-      --header-bg: linear-gradient(135deg, #061d18 0%, #0d362d 100%);
-      --border: #134e4a;
-      --text: #ecfdf5;
-      --muted: #6ee7b7;
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --accent-text: #041511;
-      --success: #34d399;
-      --info: #38bdf8;
-      --danger: #fb7185;
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 84px; line-height: 1.45; transition: background 0.2s, color 0.2s; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 84px; line-height: 1.45; }
 
     header {
-      background: var(--header-bg);
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
+      padding: 16px;
       position: sticky;
       top: 0;
       z-index: 50;
     }
-    .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: 0 auto; gap: 10px; flex-wrap: wrap; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: 0 auto; }
     .brand h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.5px; color: var(--accent); }
     .brand span { font-size: 0.75rem; color: var(--muted); display: block; }
 
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    .year-selector { display: flex; gap: 6px; flex-wrap: wrap; }
+    .year-selector { display: flex; gap: 6px; }
     .year-btn {
       background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
-      padding: 6px 11px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+      padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
     }
-    .year-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
-
-    .cfg-quick-btn {
-      background: var(--surface-2); border: 1px solid var(--accent); color: var(--accent);
-      padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px;
-    }
-    .cfg-quick-btn:hover { background: var(--accent); color: var(--accent-text); }
+    .year-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
 
     main { max-width: 1100px; margin: 0 auto; padding: 16px; }
-
-    #bootErrorBox {
-      display: none;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid var(--danger);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      font-size: 0.82rem;
-    }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
     @media (min-width: 768px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -127,7 +56,7 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
     }
     .kpi-card .label { font-size: 0.72rem; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-    .kpi-card .value { font-size: 1.15rem; font-weight: 800; margin-top: 4px; color: var(--text); }
+    .kpi-card .value { font-size: 1.2rem; font-weight: 800; margin-top: 4px; color: var(--text); }
     .kpi-card .sub { font-size: 0.72rem; color: var(--success); margin-top: 2px; }
 
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 4px; }
@@ -150,13 +79,12 @@
     .badge {
       padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
     }
-    .badge-cobrado { background: rgba(16, 185, 129, 0.18); color: var(--success); border: 1px solid var(--success); }
-    .badge-pendiente { background: rgba(245, 158, 11, 0.18); color: var(--accent); border: 1px solid var(--accent); }
+    .badge-cobrado { background: rgba(16, 185, 129, 0.2); color: var(--success); border: 1px solid var(--success); }
+    .badge-pendiente { background: rgba(245, 158, 11, 0.2); color: var(--accent); border: 1px solid var(--accent); }
 
     .liq-summary {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
       background: var(--surface-2); padding: 12px; border-radius: 10px; margin-top: 10px; font-size: 0.82rem;
-      border: 1px solid var(--border);
     }
     @media (min-width: 768px) { .liq-summary { grid-template-columns: repeat(4, 1fr); } }
     .liq-item span { display: block; color: var(--muted); font-size: 0.72rem; }
@@ -177,80 +105,19 @@
     input:focus, select:focus { outline: none; border-color: var(--accent); }
 
     .btn {
-      background: var(--accent); color: var(--accent-text); border: none; padding: 11px 16px;
+      background: var(--accent); color: #0f172a; border: none; padding: 11px 16px;
       border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
     }
     .btn:hover { background: var(--accent-hover); }
     .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-danger { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid var(--danger); padding: 4px 8px; font-size: 0.75rem; border-radius: 6px; cursor: pointer; }
+    .btn-danger { background: rgba(239, 68, 68, 0.2); color: var(--danger); border: 1px solid var(--danger); padding: 4px 8px; font-size: 0.75rem; }
 
     .btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
-    .theme-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 4px; }
-    @media (min-width: 600px) { .theme-cards { grid-template-columns: repeat(4, 1fr); } }
-    .theme-option {
-      border: 2px solid var(--border); border-radius: 10px; padding: 10px; cursor: pointer;
-      display: flex; align-items: center; gap: 8px; background: var(--surface-2); font-size: 0.82rem; font-weight: 600;
-    }
-    .theme-option.active { border-color: var(--accent); }
-    .theme-swatch { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); flex-shrink: 0; }
-
-    .status-pill {
-      display: inline-block; margin-top: 8px; font-size: 0.78rem; color: var(--success); font-weight: 600;
-    }
-
     #installBanner {
-      display: none; background: #1e3a8a; color: #ffffff; border: 1px solid #3b82f6; padding: 12px 16px;
+      display: none; background: #1e3a8a; border: 1px solid #3b82f6; padding: 12px 16px;
       border-radius: 12px; margin-bottom: 16px; align-items: center; justify-content: space-between; gap: 12px;
     }
-
-    /* Menú Desplegable de Configuración (Anclado y sin riesgo de quedar fuera de pantalla) */
-    .drawer-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      z-index: 120;
-    }
-    .drawer-backdrop.open { display: block; }
-
-    .drawer-panel {
-      display: none;
-      position: fixed;
-      top: 66px;
-      right: 12px;
-      left: 12px;
-      margin-left: auto;
-      width: auto;
-      max-width: 420px;
-      max-height: calc(100vh - 82px);
-      background: var(--surface);
-      border: 1px solid var(--accent);
-      border-radius: 14px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-      z-index: 130;
-      padding: 16px;
-      overflow-y: auto;
-    }
-    .drawer-panel.open {
-      display: block;
-    }
-
-    .drawer-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-    .drawer-head h2 { font-size: 1rem; color: var(--accent); }
-    .close-btn {
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-      border-radius: 8px; padding: 5px 10px; font-weight: 700; cursor: pointer;
-    }
-    .drawer-section { margin-bottom: 14px; }
-    .drawer-section > label { margin-bottom: 5px; }
   </style>
 </head>
 <body>
@@ -258,102 +125,31 @@
 <header>
   <div class="header-top">
     <div class="brand">
-      <h1 data-i18n="appTitle">DÍAS DE CAMPO</h1>
-      <span data-i18n="appSubtitle">Control de Liquidación &amp; Bonos · by Fran SaLou</span>
+      <h1>DÍAS DE CAMPO</h1>
+      <span>Control de Liquidación & Bonos · by Fran SaLou</span>
     </div>
-    <div class="header-actions">
-      <div class="year-selector" id="yearSelector">
-        <button type="button" class="year-btn" data-year="2024">2024</button>
-        <button type="button" class="year-btn" data-year="2025">2025</button>
-        <button type="button" class="year-btn active" data-year="2026">2026</button>
-        <button type="button" class="year-btn" data-year="ALL" data-i18n="allYears">Todos</button>
-      </div>
-      <button type="button" class="cfg-quick-btn" id="openDrawerBtn" onclick="toggleConfigMenu(event)">
-        <span>⚙️</span>
-        <span data-i18n="menuConfigBtn">Configuración</span>
-      </button>
+    <div class="year-selector" id="yearSelector">
+      <button class="year-btn" data-year="2024">2024</button>
+      <button class="year-btn" data-year="2025">2025</button>
+      <button class="year-btn active" data-year="2026">2026</button>
+      <button class="year-btn" data-year="ALL">Todos</button>
     </div>
   </div>
 </header>
 
-<!-- MENÚ LATERAL / DRAWER DE CONFIGURACIÓN -->
-<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeConfigDrawer()"></div>
-<aside class="drawer-panel" id="configDrawer" aria-label="Menú Configuración">
-  <div class="drawer-head">
-    <h2 data-i18n="drawerTitle">⚙️ Menú de Configuración</h2>
-    <button type="button" class="close-btn" onclick="closeConfigDrawer()">✕</button>
-  </div>
-
-  <div class="drawer-section">
-    <label data-i18n="lblLanguage">Idioma</label>
-    <select id="drawerLang" onchange="syncFromDrawer('lang')">
-      <option value="es">🇦🇷 Español (Argentina)</option>
-      <option value="en">🇺🇸 English</option>
-      <option value="pt">🇧🇷 Português (Brasil)</option>
-    </select>
-  </div>
-
-  <div class="drawer-section">
-    <label data-i18n="lblCurrency">Tipo de Moneda</label>
-    <select id="drawerCurrency" onchange="syncFromDrawer('currency')">
-      <option value="ARS">🇦🇷 Peso Argentino ($ ARS)</option>
-      <option value="USD">🇺🇸 Dólar Estadounidense (US$ USD)</option>
-      <option value="BRL">🇧🇷 Real Brasileño (R$ BRL)</option>
-      <option value="EUR">🇪🇺 Euro (€ EUR)</option>
-    </select>
-  </div>
-
-  <div class="drawer-section" id="drawerFxBox" style="display:none;">
-    <label data-i18n="lblFxRate">Tipo de Cambio (1 unidad de moneda elegida = X ARS)</label>
-    <input type="number" id="drawerFxRate" step="0.01" value="1200" oninput="syncFromDrawer('fxRate')" />
-    <span style="font-size:0.72rem; color:var(--muted); display:block; margin-top:4px;" data-i18n="fxHint">
-      Tus valores base están cargados en ARS. Ingresá la cotización para convertir automáticamente todos los importes.
-    </span>
-  </div>
-
-  <div class="drawer-section">
-    <label data-i18n="lblTheme">Tema Visual</label>
-    <div class="theme-cards" style="grid-template-columns: repeat(2, 1fr);">
-      <div class="theme-option active" data-theme-val="dark" onclick="setTheme('dark')">
-        <span class="theme-swatch" style="background:#0f172a; border-color:#f59e0b;"></span>
-        <span data-i18n="themeDark">Oscuro Pro</span>
-      </div>
-      <div class="theme-option" data-theme-val="light" onclick="setTheme('light')">
-        <span class="theme-swatch" style="background:#f8fafc; border-color:#d97706;"></span>
-        <span data-i18n="themeLight">Claro Día</span>
-      </div>
-      <div class="theme-option" data-theme-val="industrial" onclick="setTheme('industrial')">
-        <span class="theme-swatch" style="background:#18181b; border-color:#eab308;"></span>
-        <span data-i18n="themeIndustrial">Campo / Carbón</span>
-      </div>
-      <div class="theme-option" data-theme-val="emerald" onclick="setTheme('emerald')">
-        <span class="theme-swatch" style="background:#061d18; border-color:#10b981;"></span>
-        <span data-i18n="themeEmerald">Petróleo / Verde</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="btn-group">
-    <button type="button" class="btn" style="width:100%; justify-content:center;" onclick="applyAndCloseDrawer()" data-i18n="btnApplyClose">Aplicar y Cerrar</button>
-    <button type="button" class="btn btn-secondary" style="width:100%; justify-content:center;" onclick="closeConfigDrawer(); switchTab('ajustes');" data-i18n="btnFullSettings">Ir a Respaldos y Datos</button>
-  </div>
-</aside>
-
 <main>
-  <div id="bootErrorBox"></div>
-
   <div id="installBanner">
-    <span style="font-size:0.85rem;" data-i18n="installText">📲 <strong>Instalar App:</strong> Agregá Días de Campo a tu pantalla de inicio para usarla sin conexión.</span>
-    <button type="button" class="btn" id="installBtn" style="padding:7px 12px; font-size:0.8rem;" data-i18n="installBtn">Instalar</button>
+    <span style="font-size:0.85rem;">📲 <strong>Instalar App:</strong> Agregá Días de Campo a tu pantalla de inicio para usarla sin conexión.</span>
+    <button class="btn" id="installBtn" style="padding:7px 12px; font-size:0.8rem;">Instalar</button>
   </div>
 
   <div class="kpi-grid" id="kpiGrid"></div>
 
   <div class="tabs">
-    <button type="button" class="tab-btn active" data-tab="liquidaciones" data-i18n="tabLiquidaciones">📊 Liquidaciones por Mes</button>
-    <button type="button" class="tab-btn" data-tab="cargar" data-i18n="tabCargar">➕ Cargar Salida</button>
-    <button type="button" class="tab-btn" data-tab="simulador" data-i18n="tabSimulador">🧮 Simulador Paritaria</button>
-    <button type="button" class="tab-btn" data-tab="ajustes" data-i18n="tabAjustes">⚙️ Ajustes &amp; Datos</button>
+    <button class="tab-btn active" data-tab="liquidaciones">📊 Liquidaciones por Mes</button>
+    <button class="tab-btn" data-tab="cargar">➕ Cargar Salida</button>
+    <button class="tab-btn" data-tab="simulador">🧮 Simulador Paritaria</button>
+    <button class="tab-btn" data-tab="datos">💾 Exportar / Respaldo</button>
   </div>
 
   <!-- TAB 1: LIQUIDACIONES -->
@@ -362,10 +158,10 @@
   <!-- TAB 2: CARGAR SALIDA -->
   <div id="tab-cargar" class="panel">
     <div class="card">
-      <div class="card-header"><span class="card-title" data-i18n="newTripTitle">Nueva Salida de Campo</span></div>
+      <div class="card-header"><span class="card-title">Nueva Salida de Campo</span></div>
       <form id="salidaForm" class="form-grid">
         <div>
-          <label data-i18n="lblYear">Año de Liquidación</label>
+          <label>Año de Liquidación</label>
           <select id="fYear" required>
             <option value="2026" selected>2026</option>
             <option value="2027">2027</option>
@@ -374,7 +170,7 @@
           </select>
         </div>
         <div>
-          <label data-i18n="lblPayMonth">Mes en que se cobra</label>
+          <label>Mes en que se cobra</label>
           <select id="fMesCobro" required>
             <option value="Enero">Enero</option>
             <option value="Febrero">Febrero</option>
@@ -391,53 +187,53 @@
           </select>
         </div>
         <div>
-          <label data-i18n="lblClient">Cliente / Operadora</label>
+          <label>Cliente / Operadora</label>
           <input type="text" id="fCliente" placeholder="Ej: Minera, Tecpetrol, CGC..." required />
         </div>
         <div>
-          <label data-i18n="lblNI">N.I. / Orden de Trabajo</label>
+          <label>N.I. / Orden de Trabajo</label>
           <input type="text" id="fNI" placeholder="Ej: 5018" />
         </div>
         <div>
-          <label data-i18n="lblFrom">Fecha Desde</label>
+          <label>Fecha Desde</label>
           <input type="date" id="fDesde" required />
         </div>
         <div>
-          <label data-i18n="lblTo">Fecha Hasta</label>
+          <label>Fecha Hasta</label>
           <input type="date" id="fHasta" required />
         </div>
         <div>
-          <label data-i18n="lblBaseSalary">Sueldo Base Mensual</label>
+          <label>Sueldo Base Mensual ($)</label>
           <input type="number" step="0.01" id="fSueldo" value="2256062.86" required />
         </div>
         <div>
-          <label data-i18n="lblApplyBonus">¿Aplica Bono Especial / BDA?</label>
+          <label>¿Aplica Bono Especial / BDA?</label>
           <select id="fAplicaBono">
-            <option value="NO" data-i18n="optNoBonus">No (Solo Jornal DDC)</option>
-            <option value="SI" data-i18n="optYesBonus">Sí (Jornal DDC + Bono BDA)</option>
+            <option value="NO">No (Solo Jornal DDC)</option>
+            <option value="SI">Sí (Jornal DDC + Bono BDA)</option>
           </select>
         </div>
         <div>
-          <label data-i18n="lblBonusRate">Tarifa Bono BDA por día</label>
+          <label>Tarifa Bono BDA por día ($)</label>
           <input type="number" step="1" id="fTarifaBono" value="130000" />
         </div>
         <div>
-          <label data-i18n="lblExclDays">Días excluidos del Bono (ej: 1 o 2 días)</label>
+          <label>Días excluidos del Bono (ej: 1 o 2 días)</label>
           <input type="number" step="1" id="fDiasExcluidos" value="1" />
         </div>
         <div>
-          <label data-i18n="lblCorrection">Corrección / Ajuste neto</label>
+          <label>Corrección / Ajuste neto ($)</label>
           <input type="number" step="0.01" id="fCorreccion" value="0" />
         </div>
         <div>
-          <label data-i18n="lblStatus">Estado</label>
+          <label>Estado</label>
           <select id="fEstado">
-            <option value="PENDIENTE" data-i18n="statusPending">Pendiente de cobro</option>
-            <option value="COBRADO" data-i18n="statusPaid">Cobrado</option>
+            <option value="PENDIENTE">Pendiente de cobro</option>
+            <option value="COBRADO">Cobrado</option>
           </select>
         </div>
         <div style="grid-column: 1 / -1;">
-          <button type="submit" class="btn" data-i18n="btnSaveTrip">Guardar Salida de Campo</button>
+          <button type="submit" class="btn">Guardar Salida de Campo</button>
         </div>
       </form>
     </div>
@@ -446,30 +242,30 @@
   <!-- TAB 3: SIMULADOR -->
   <div id="tab-simulador" class="panel">
     <div class="card">
-      <div class="card-header"><span class="card-title" data-i18n="simTitle">Simulador de Salida y Paritaria</span></div>
+      <div class="card-header"><span class="card-title">Simulador de Salida y Paritaria</span></div>
       <div class="form-grid">
         <div>
-          <label data-i18n="simCurrentSalary">Sueldo Base Actual</label>
+          <label>Sueldo Base Actual ($)</label>
           <input type="number" id="simSueldo" value="2256062.86" />
         </div>
         <div>
-          <label data-i18n="simIncrease">Aumento Paritario (%)</label>
+          <label>Aumento Paritario (%)</label>
           <input type="number" id="simAumento" value="0" step="0.5" />
         </div>
         <div>
-          <label data-i18n="simDays">Días de Campo (DDC)</label>
+          <label>Días de Campo (DDC)</label>
           <input type="number" id="simDias" value="15" />
         </div>
         <div>
-          <label data-i18n="simBonusRate">Tarifa Bono BDA (/día)</label>
+          <label>Tarifa Bono BDA ($/día)</label>
           <input type="number" id="simBonoTarifa" value="130000" />
         </div>
         <div>
-          <label data-i18n="simExclDays">Días excluidos Bono BDA</label>
+          <label>Días excluidos Bono BDA</label>
           <input type="number" id="simBonoExcl" value="1" />
         </div>
         <div>
-          <label data-i18n="simDeductions">Descuentos de Ley (%)</label>
+          <label>Descuentos de Ley (%)</label>
           <input type="number" id="simDesc" value="17" />
         </div>
       </div>
@@ -477,369 +273,35 @@
     </div>
   </div>
 
-  <!-- TAB 4: AJUSTES & DATOS -->
-  <div id="tab-ajustes" class="panel">
+  <!-- TAB 4: EXPORTAR / RESPALDO -->
+  <div id="tab-datos" class="panel">
     <div class="card">
-      <div class="card-header"><span class="card-title" data-i18n="settingsTitle">Preferencias de la Aplicación</span></div>
-      <div class="form-grid">
-        <div>
-          <label data-i18n="lblLanguage">Idioma</label>
-          <select id="cfgLang" onchange="updateSettings()">
-            <option value="es">🇦🇷 Español (Argentina)</option>
-            <option value="en">🇺🇸 English</option>
-            <option value="pt">🇧🇷 Português (Brasil)</option>
-          </select>
-        </div>
-        <div>
-          <label data-i18n="lblCurrency">Tipo de Moneda</label>
-          <select id="cfgCurrency" onchange="updateSettings()">
-            <option value="ARS">🇦🇷 Peso Argentino ($ ARS)</option>
-            <option value="USD">🇺🇸 Dólar Estadounidense (US$ USD)</option>
-            <option value="BRL">🇧🇷 Real Brasileño (R$ BRL)</option>
-            <option value="EUR">🇪🇺 Euro (€ EUR)</option>
-          </select>
-        </div>
-        <div id="fxRateBox" style="display:none; grid-column: 1 / -1;">
-          <label data-i18n="lblFxRate">Tipo de Cambio (1 unidad de moneda elegida = X ARS)</label>
-          <input type="number" id="cfgFxRate" step="0.01" value="1200" oninput="updateSettings()" />
-          <span style="font-size:0.72rem; color:var(--muted); display:block; margin-top:4px;" data-i18n="fxHint">
-            Tus valores base están cargados en ARS. Ingresá la cotización para convertir automáticamente todos los importes.
-          </span>
-        </div>
-        <div style="grid-column: 1 / -1;">
-          <label data-i18n="lblTheme">Tema Visual</label>
-          <div class="theme-cards" id="themeSelector">
-            <div class="theme-option active" data-theme-val="dark" onclick="setTheme('dark')">
-              <span class="theme-swatch" style="background:#0f172a; border-color:#f59e0b;"></span>
-              <span data-i18n="themeDark">Oscuro Pro</span>
-            </div>
-            <div class="theme-option" data-theme-val="light" onclick="setTheme('light')">
-              <span class="theme-swatch" style="background:#f8fafc; border-color:#d97706;"></span>
-              <span data-i18n="themeLight">Claro Día</span>
-            </div>
-            <div class="theme-option" data-theme-val="industrial" onclick="setTheme('industrial')">
-              <span class="theme-swatch" style="background:#18181b; border-color:#eab308;"></span>
-              <span data-i18n="themeIndustrial">Campo / Carbón</span>
-            </div>
-            <div class="theme-option" data-theme-val="emerald" onclick="setTheme('emerald')">
-              <span class="theme-swatch" style="background:#061d18; border-color:#10b981;"></span>
-              <span data-i18n="themeEmerald">Petróleo / Verde</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div id="settingsSavedBadge" class="status-pill" style="display:none;" data-i18n="prefsSaved">✓ Preferencias guardadas</div>
-    </div>
-
-    <div class="card">
-      <div class="card-header"><span class="card-title" data-i18n="backupTitle">Exportación y Respaldo Local</span></div>
-      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;" data-i18n="backupDesc">
+      <div class="card-header"><span class="card-title">Exportación y Respaldo Local</span></div>
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">
         Tus datos se guardan automáticamente en la memoria interna del navegador. Podés descargar una copia en Excel (CSV), compartir el resumen del año por WhatsApp o hacer un respaldo JSON.
       </p>
       <div class="btn-group">
-        <button type="button" class="btn" onclick="exportCSV()" data-i18n="btnCsv">📥 Descargar Excel (CSV)</button>
-        <button type="button" class="btn btn-secondary" onclick="copyWhatsApp()" data-i18n="btnWa">📲 Copiar Resumen WhatsApp</button>
-        <button type="button" class="btn btn-secondary" onclick="exportJSON()" data-i18n="btnJsonExp">💾 Backup JSON</button>
-        <button type="button" class="btn btn-secondary" onclick="document.getElementById('importFile').click()" data-i18n="btnJsonImp">📂 Importar JSON</button>
+        <button class="btn" onclick="exportCSV()">📥 Descargar Excel (CSV)</button>
+        <button class="btn btn-secondary" onclick="copyWhatsApp()">📲 Copiar Resumen WhatsApp</button>
+        <button class="btn btn-secondary" onclick="exportJSON()">💾 Backup JSON</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">📂 Importar JSON</button>
         <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
-        <button type="button" class="btn btn-danger" onclick="resetData()" data-i18n="btnReset">🔄 Restaurar Datos Originales</button>
+        <button class="btn btn-danger" onclick="resetData()">🔄 Restaurar Datos Originales</button>
       </div>
     </div>
   </div>
 </main>
 
 <script>
-window.addEventListener("error", function(ev) {
-  var box = document.getElementById("bootErrorBox");
-  if (box) {
-    box.style.display = "block";
-    box.textContent = "Error JS: " + (ev.message || "Error inesperado") + (ev.lineno ? " (línea " + ev.lineno + ")" : "");
-  }
-});
-
-var I18N = {
-  es: {
-    appTitle: "DÍAS DE CAMPO",
-    appSubtitle: "Control de Liquidación & Bonos · by Fran SaLou",
-    allYears: "Todos",
-    menuConfigBtn: "Configuración",
-    drawerTitle: "⚙️ Menú de Configuración",
-    btnApplyClose: "Aplicar y Cerrar",
-    btnFullSettings: "Ir a Respaldos y Datos",
-    prefsSaved: "✓ Preferencias aplicadas y guardadas",
-    installText: "📲 <strong>Instalar App:</strong> Agregá Días de Campo a tu pantalla de inicio para usarla sin conexión.",
-    installBtn: "Instalar",
-    tabLiquidaciones: "📊 Liquidaciones por Mes",
-    tabCargar: "➕ Cargar Salida",
-    tabSimulador: "🧮 Simulador Paritaria",
-    tabAjustes: "⚙️ Ajustes & Datos",
-    newTripTitle: "Nueva Salida de Campo",
-    lblYear: "Año de Liquidación",
-    lblPayMonth: "Mes en que se cobra",
-    lblClient: "Cliente / Operadora",
-    lblNI: "N.I. / Orden de Trabajo",
-    lblFrom: "Fecha Desde",
-    lblTo: "Fecha Hasta",
-    lblBaseSalary: "Sueldo Base Mensual (en ARS)",
-    lblApplyBonus: "¿Aplica Bono Especial / BDA?",
-    optNoBonus: "No (Solo Jornal DDC)",
-    optYesBonus: "Sí (Jornal DDC + Bono BDA)",
-    lblBonusRate: "Tarifa Bono BDA por día (en ARS)",
-    lblExclDays: "Días excluidos del Bono (ej: 1 o 2 días)",
-    lblCorrection: "Corrección / Ajuste neto (en ARS)",
-    lblStatus: "Estado",
-    statusPending: "Pendiente de cobro",
-    statusPaid: "Cobrado",
-    btnSaveTrip: "Guardar Salida de Campo",
-    simTitle: "Simulador de Salida y Paritaria",
-    simCurrentSalary: "Sueldo Base Actual (ARS)",
-    simIncrease: "Aumento Paritario (%)",
-    simDays: "Días de Campo (DDC)",
-    simBonusRate: "Tarifa Bono BDA (/día en ARS)",
-    simExclDays: "Días excluidos Bono BDA",
-    simDeductions: "Descuentos de Ley (%)",
-    settingsTitle: "Preferencias de la Aplicación",
-    lblLanguage: "Idioma",
-    lblCurrency: "Tipo de Moneda",
-    lblFxRate: "Tipo de Cambio (1 unidad de moneda elegida = X ARS)",
-    fxHint: "Tus valores base están cargados en ARS. Ingresá la cotización para convertir automáticamente todos los importes.",
-    lblTheme: "Tema Visual",
-    themeDark: "Oscuro Pro",
-    themeLight: "Claro Día",
-    themeIndustrial: "Campo / Carbón",
-    themeEmerald: "Petróleo / Verde",
-    backupTitle: "Exportación y Respaldo Local",
-    backupDesc: "Tus datos se guardan automáticamente en la memoria interna del navegador. Podés descargar una copia en Excel (CSV), compartir el resumen del año por WhatsApp o hacer un respaldo JSON.",
-    btnCsv: "📥 Descargar Excel (CSV)",
-    btnWa: "📲 Copiar Resumen WhatsApp",
-    btnJsonExp: "💾 Backup JSON",
-    btnJsonImp: "📂 Importar JSON",
-    btnReset: "🔄 Restaurar Datos Originales",
-    kpiDays: "Días de Campo",
-    kpiOps: "operaciones",
-    kpiDdcBruto: "Acumulado DDC Bruto",
-    kpiDdcSub: "Adicional por días",
-    kpiBdaBruto: "Acumulado Bonos BDA",
-    kpiBdaSub: "Plus especial",
-    kpiPocket: "Total A Bolsillo Est.",
-    kpiPocketSub: "Neto post-descuentos",
-    payLabel: "Cobro",
-    baseSalaryShort: "Sueldo Base",
-    dailyRateShort: "Jornal",
-    dayUnit: "día",
-    daysUnit: "días",
-    paidBadge: "Cobrado",
-    pendingBadge: "Pendiente",
-    toggleStatusBtn: "Cambiar Estado",
-    thClient: "Cliente",
-    thPeriod: "Período",
-    thDdc: "DDC",
-    thTotalDdc: "Total DDC",
-    thBda: "Bono BDA",
-    sumTotalDays: "Total Días Campo",
-    sumTotalBruto: "Total DDC (Bruto)",
-    sumPocketNormal: "A Bolsillo Normal",
-    sumPocketBda: "A Bolsillo c/ BDA",
-    simResSalary: "Sueldo c/ Paritaria",
-    simResDaily: "Valor Jornal / Día",
-    simResNormal: "A Bolsillo Normal",
-    simResBda: "A Bolsillo c/ BDA",
-    noRecords: "No hay salidas cargadas para",
-    confirmDelete: "¿Eliminar este registro de campo?",
-    confirmReset: "¿Restaurar los datos originales del Excel? Se borrarán los cambios manuales.",
-    waCopied: "Resumen copiado al portapapeles listo para pegar en WhatsApp."
-  },
-  en: {
-    appTitle: "FIELD DAYS",
-    appSubtitle: "Payroll & Field Bonus Tracker · by Fran SaLou",
-    allYears: "All",
-    menuConfigBtn: "Settings",
-    drawerTitle: "⚙️ Settings Menu",
-    btnApplyClose: "Apply & Close",
-    btnFullSettings: "Go to Backups & Data",
-    prefsSaved: "✓ Preferences applied and saved",
-    installText: "📲 <strong>Install App:</strong> Add Field Days to your home screen for offline access.",
-    installBtn: "Install",
-    tabLiquidaciones: "📊 Monthly Settlements",
-    tabCargar: "➕ Log Field Trip",
-    tabSimulador: "🧮 Salary Simulator",
-    tabAjustes: "⚙️ Settings & Data",
-    newTripTitle: "New Field Operation",
-    lblYear: "Settlement Year",
-    lblPayMonth: "Payment Month",
-    lblClient: "Client / Operator",
-    lblNI: "Work Order / N.I.",
-    lblFrom: "Start Date",
-    lblTo: "End Date",
-    lblBaseSalary: "Monthly Base Salary (in ARS)",
-    lblApplyBonus: "Apply Special Bonus / BDA?",
-    optNoBonus: "No (Daily Field Rate Only)",
-    optYesBonus: "Yes (Field Rate + BDA Bonus)",
-    lblBonusRate: "Daily BDA Bonus Rate (in ARS)",
-    lblExclDays: "Excluded Bonus Days (e.g. 1 or 2 days)",
-    lblCorrection: "Net Adjustment / Correction (in ARS)",
-    lblStatus: "Status",
-    statusPending: "Pending Payment",
-    statusPaid: "Paid",
-    btnSaveTrip: "Save Field Operation",
-    simTitle: "Trip & Salary Increase Simulator",
-    simCurrentSalary: "Current Base Salary (ARS)",
-    simIncrease: "Salary Increase (%)",
-    simDays: "Field Days (DDC)",
-    simBonusRate: "BDA Bonus Rate (/day in ARS)",
-    simExclDays: "Excluded BDA Days",
-    simDeductions: "Tax & Deductions (%)",
-    settingsTitle: "Application Preferences",
-    lblLanguage: "Language",
-    lblCurrency: "Currency",
-    lblFxRate: "Exchange Rate (1 selected currency unit = X ARS)",
-    fxHint: "Base records are stored in ARS. Enter the exchange rate to convert all amounts automatically.",
-    lblTheme: "Visual Theme",
-    themeDark: "Dark Pro",
-    themeLight: "Day Light",
-    themeIndustrial: "Field / Carbon",
-    themeEmerald: "Oil / Emerald",
-    backupTitle: "Export & Local Backup",
-    backupDesc: "Your data is automatically saved in local browser storage. Download an Excel (CSV) copy, share a WhatsApp summary, or create a JSON backup.",
-    btnCsv: "📥 Download Excel (CSV)",
-    btnWa: "📲 Copy WhatsApp Summary",
-    btnJsonExp: "💾 Backup JSON",
-    btnJsonImp: "📂 Import JSON",
-    btnReset: "🔄 Restore Original Data",
-    kpiDays: "Field Days",
-    kpiOps: "operations",
-    kpiDdcBruto: "Gross Field Allowance",
-    kpiDdcSub: "Daily field extra",
-    kpiBdaBruto: "Gross BDA Bonuses",
-    kpiBdaSub: "Special bonus",
-    kpiPocket: "Est. Net Take-Home",
-    kpiPocketSub: "Net after deductions",
-    payLabel: "Payout",
-    baseSalaryShort: "Base Salary",
-    dailyRateShort: "Daily Rate",
-    dayUnit: "day",
-    daysUnit: "days",
-    paidBadge: "Paid",
-    pendingBadge: "Pending",
-    toggleStatusBtn: "Toggle Status",
-    thClient: "Client",
-    thPeriod: "Period",
-    thDdc: "Days",
-    thTotalDdc: "Field Total",
-    thBda: "BDA Bonus",
-    sumTotalDays: "Total Field Days",
-    sumTotalBruto: "Field Allowance (Gross)",
-    sumPocketNormal: "Net Take-Home (Std)",
-    sumPocketBda: "Net Take-Home (w/ BDA)",
-    simResSalary: "Adjusted Base Salary",
-    simResDaily: "Daily Rate",
-    simResNormal: "Net Take-Home (Std)",
-    simResBda: "Net Take-Home (w/ BDA)",
-    noRecords: "No field trips recorded for",
-    confirmDelete: "Delete this field record?",
-    confirmReset: "Restore original spreadsheet data? Manual edits will be lost.",
-    waCopied: "Summary copied to clipboard, ready to paste in WhatsApp."
-  },
-  pt: {
-    appTitle: "DIAS DE CAMPO",
-    appSubtitle: "Controle de Liquidação & Bônus · by Fran SaLou",
-    allYears: "Todos",
-    menuConfigBtn: "Configuração",
-    drawerTitle: "⚙️ Menu de Configuração",
-    btnApplyClose: "Aplicar e Fechar",
-    btnFullSettings: "Ir para Backups e Dados",
-    prefsSaved: "✓ Preferências aplicadas e salvas",
-    installText: "📲 <strong>Instalar App:</strong> Adicione Dias de Campo à tela inicial para usar offline.",
-    installBtn: "Instalar",
-    tabLiquidaciones: "📊 Liquidações por Mês",
-    tabCargar: "➕ Lançar Saída",
-    tabSimulador: "🧮 Simulador Reajuste",
-    tabAjustes: "⚙️ Ajustes & Dados",
-    newTripTitle: "Nova Saída de Campo",
-    lblYear: "Ano de Liquidação",
-    lblPayMonth: "Mês de Pagamento",
-    lblClient: "Cliente / Operadora",
-    lblNI: "O.S. / N.I.",
-    lblFrom: "Data Início",
-    lblTo: "Data Fim",
-    lblBaseSalary: "Salário Base Mensal (em ARS)",
-    lblApplyBonus: "Aplica Bônus Especial / BDA?",
-    optNoBonus: "Não (Apenas Diária DDC)",
-    optYesBonus: "Sim (Diária DDC + Bônus BDA)",
-    lblBonusRate: "Valor Bônus BDA por dia (em ARS)",
-    lblExclDays: "Dias excluídos do Bônus (ex: 1 ou 2 dias)",
-    lblCorrection: "Correção / Ajuste líquido (em ARS)",
-    lblStatus: "Status",
-    statusPending: "Pendente",
-    statusPaid: "Pago",
-    btnSaveTrip: "Salvar Saída de Campo",
-    simTitle: "Simulador de Saída e Reajuste",
-    simCurrentSalary: "Salário Base Atual (ARS)",
-    simIncrease: "Reajuste Salarial (%)",
-    simDays: "Dias de Campo (DDC)",
-    simBonusRate: "Valor Bônus BDA (/dia em ARS)",
-    simExclDays: "Dias excluídos Bônus BDA",
-    simDeductions: "Descontos em Folha (%)",
-    settingsTitle: "Preferências do Aplicativo",
-    lblLanguage: "Idioma",
-    lblCurrency: "Tipo de Moeda",
-    lblFxRate: "Taxa de Câmbio (1 unidade da moeda escolhida = X ARS)",
-    fxHint: "Os valores base estão em ARS. Informe a cotação para converter automaticamente todos os valores.",
-    lblTheme: "Tema Visual",
-    themeDark: "Escuro Pro",
-    themeLight: "Claro Dia",
-    themeIndustrial: "Campo / Carvão",
-    themeEmerald: "Petróleo / Verde",
-    backupTitle: "Exportação e Backup Local",
-    backupDesc: "Seus dados são salvos automaticamente no navegador. Baixe uma cópia em Excel (CSV), compartilhe no WhatsApp ou faça backup JSON.",
-    btnCsv: "📥 Baixar Excel (CSV)",
-    btnWa: "📲 Copiar Resumo WhatsApp",
-    btnJsonExp: "💾 Backup JSON",
-    btnJsonImp: "📂 Importar JSON",
-    btnReset: "🔄 Restaurar Dados Originais",
-    kpiDays: "Dias de Campo",
-    kpiOps: "operações",
-    kpiDdcBruto: "Acumulado DDC Bruto",
-    kpiDdcSub: "Adicional por dias",
-    kpiBdaBruto: "Acumulado Bônus BDA",
-    kpiBdaSub: "Adicional especial",
-    kpiPocket: "Total Líquido Est.",
-    kpiPocketSub: "Líquido pós-descontos",
-    payLabel: "Pagamento",
-    baseSalaryShort: "Salário Base",
-    dailyRateShort: "Diária",
-    dayUnit: "dia",
-    daysUnit: "dias",
-    paidBadge: "Pago",
-    pendingBadge: "Pendente",
-    toggleStatusBtn: "Alterar Status",
-    thClient: "Cliente",
-    thPeriod: "Período",
-    thDdc: "DDC",
-    thTotalDdc: "Total DDC",
-    thBda: "Bônus BDA",
-    sumTotalDays: "Total Dias Campo",
-    sumTotalBruto: "Total DDC (Bruto)",
-    sumPocketNormal: "Líquido Normal",
-    sumPocketBda: "Líquido c/ BDA",
-    simResSalary: "Salário c/ Reajuste",
-    simResDaily: "Valor Diária",
-    simResNormal: "Líquido Normal",
-    simResBda: "Líquido c/ BDA",
-    noRecords: "Nenhuma saída registrada para",
-    confirmDelete: "Excluir este registro de campo?",
-    confirmReset: "Restaurar os dados originais da planilha? As alterações manuais serão perdidas.",
-    waCopied: "Resumo copiado para a área de transferência."
-  }
-};
-
-var INITIAL_DATA = [
+const INITIAL_DATA = [
+  // 2024
   { id: 1, year: 2024, mesCobro: "Octubre", cliente: "CGC", ni: "4161", desde: "2024-08-31", hasta: "2024-09-14", sueldo: 1685408.55, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 0, estado: "COBRADO" },
   { id: 2, year: 2024, mesCobro: "Noviembre", cliente: "CGC", ni: "4161", desde: "2024-09-15", hasta: "2024-09-22", sueldo: 1822928.50, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 0, estado: "COBRADO" },
   { id: 3, year: 2024, mesCobro: "Diciembre", cliente: "CGC", ni: "4161", desde: "2024-10-19", hasta: "2024-11-14", sueldo: 1822928.50, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 109292.76, estado: "COBRADO" },
   { id: 4, year: 2024, mesCobro: "Enero", cliente: "CGC", ni: "4161", desde: "2024-11-15", hasta: "2024-11-21", sueldo: 1915213.49, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 0, estado: "COBRADO" },
   { id: 5, year: 2024, mesCobro: "Enero", cliente: "CGC", ni: "4161", desde: "2024-11-25", hasta: "2024-12-14", sueldo: 1915213.49, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 0, estado: "COBRADO" },
 
+  // 2025
   { id: 6, year: 2025, mesCobro: "Febrero", cliente: "CGC", ni: "4161", desde: "2024-12-15", hasta: "2024-12-22", sueldo: 1915213.49, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 0, estado: "COBRADO" },
   { id: 7, year: 2025, mesCobro: "Febrero", cliente: "V.C.", ni: "", desde: "2025-01-07", hasta: "2025-01-12", sueldo: 1915213.49, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 0, estado: "COBRADO" },
   { id: 8, year: 2025, mesCobro: "Marzo", cliente: "CGC", ni: "4161", desde: "2025-01-28", hasta: "2025-01-30", sueldo: 1915213.49, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 0, estado: "COBRADO" },
@@ -858,6 +320,7 @@ var INITIAL_DATA = [
   { id: 21, year: 2025, mesCobro: "Enero", cliente: "Minera", ni: "5018", desde: "2025-11-15", hasta: "2025-11-15", sueldo: 2233725.60, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 0, estado: "COBRADO" },
   { id: 22, year: 2025, mesCobro: "Enero", cliente: "CGC", ni: "4161", desde: "2025-11-22", hasta: "2025-12-03", sueldo: 2233725.60, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 0, estado: "COBRADO" },
 
+  // 2026
   { id: 23, year: 2026, mesCobro: "Febrero", cliente: "Minera", ni: "5018", desde: "2026-01-10", hasta: "2026-01-14", sueldo: 2256062.82, aplicaBono: true, tarifaBono: 130000, diasExcluidos: 1, correccion: 0, estado: "COBRADO" },
   { id: 24, year: 2026, mesCobro: "Marzo", cliente: "Minera", ni: "5018", desde: "2026-01-15", hasta: "2026-02-01", sueldo: 2256062.82, aplicaBono: true, tarifaBono: 130000, diasExcluidos: 1, correccion: 0, estado: "COBRADO" },
   { id: 25, year: 2026, mesCobro: "Abril", cliente: "Tecpetrol", ni: "4995", desde: "2026-02-15", hasta: "2026-02-20", sueldo: 2256062.86, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 0, estado: "PENDIENTE" },
@@ -867,358 +330,182 @@ var INITIAL_DATA = [
   { id: 29, year: 2026, mesCobro: "Abril", cliente: "Pampa Energía", ni: "5138", desde: "2026-03-14", hasta: "2026-03-15", sueldo: 2256062.86, aplicaBono: false, tarifaBono: 0, diasExcluidos: 0, correccion: 0, estado: "PENDIENTE" }
 ];
 
-var STORAGE_KEY = "ddc_fransalou_v1";
-var SETTINGS_KEY = "ddc_fransalou_settings_v1";
-
-function safeReadJSON(key, fallback) {
-  try {
-    var raw = localStorage.getItem(key);
-    if (!raw) return fallback;
-    var parsed = JSON.parse(raw);
-    return parsed || fallback;
-  } catch (e) {
-    return fallback;
-  }
-}
-
-var loadedRecords = safeReadJSON(STORAGE_KEY, INITIAL_DATA);
-var records = Array.isArray(loadedRecords) ? loadedRecords : INITIAL_DATA.slice();
-
-var loadedSettings = safeReadJSON(SETTINGS_KEY, {});
-var settings = {
-  lang: loadedSettings.lang || "es",
-  theme: loadedSettings.theme || "dark",
-  currency: loadedSettings.currency || "ARS",
-  fxRate: Number(loadedSettings.fxRate) > 0 ? Number(loadedSettings.fxRate) : 1200
-};
-
-var selectedYear = "2026";
-var savedBadgeTimer = null;
-
-function t(key) {
-  return (I18N[settings.lang] && I18N[settings.lang][key]) || I18N.es[key] || key;
-}
+const STORAGE_KEY = "ddc_fransalou_v1";
+let records = JSON.parse(localStorage.getItem(STORAGE_KEY)) || INITIAL_DATA;
+let selectedYear = "2026";
 
 function saveRecords() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (e) {}
-}
-
-function saveSettings() {
-  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
-}
-
-function showSavedIndicator() {
-  var badge = document.getElementById("settingsSavedBadge");
-  if (!badge) return;
-  badge.style.display = "inline-block";
-  if (savedBadgeTimer) clearTimeout(savedBadgeTimer);
-  savedBadgeTimer = setTimeout(function() {
-    badge.style.display = "none";
-  }, 2200);
-}
-
-function applyTranslations() {
-  document.documentElement.lang = settings.lang;
-  var nodes = document.querySelectorAll("[data-i18n]");
-  for (var i = 0; i < nodes.length; i++) {
-    var el = nodes[i];
-    var key = el.getAttribute("data-i18n");
-    if (key === "installText") {
-      el.innerHTML = t(key);
-    } else {
-      el.textContent = t(key);
-    }
-  }
-}
-
-function applyTheme() {
-  document.documentElement.setAttribute("data-theme", settings.theme);
-  var themeColors = {
-    dark: "#0f172a",
-    light: "#ffffff",
-    industrial: "#1a1a1a",
-    emerald: "#061d18"
-  };
-  var meta = document.getElementById("metaThemeColor");
-  if (meta) meta.setAttribute("content", themeColors[settings.theme] || "#0f172a");
-  var opts = document.querySelectorAll(".theme-option");
-  for (var i = 0; i < opts.length; i++) {
-    opts[i].classList.toggle("active", opts[i].getAttribute("data-theme-val") === settings.theme);
-  }
-}
-
-function syncAllInputsFromSettings() {
-  var cfgLang = document.getElementById("cfgLang");
-  var cfgCurrency = document.getElementById("cfgCurrency");
-  var cfgFxRate = document.getElementById("cfgFxRate");
-  var fxRateBox = document.getElementById("fxRateBox");
-
-  var drawerLang = document.getElementById("drawerLang");
-  var drawerCurrency = document.getElementById("drawerCurrency");
-  var drawerFxRate = document.getElementById("drawerFxRate");
-  var drawerFxBox = document.getElementById("drawerFxBox");
-
-  if (cfgLang) cfgLang.value = settings.lang;
-  if (cfgCurrency) cfgCurrency.value = settings.currency;
-  if (cfgFxRate) cfgFxRate.value = settings.fxRate;
-  if (fxRateBox) fxRateBox.style.display = settings.currency === "ARS" ? "none" : "block";
-
-  if (drawerLang) drawerLang.value = settings.lang;
-  if (drawerCurrency) drawerCurrency.value = settings.currency;
-  if (drawerFxRate) drawerFxRate.value = settings.fxRate;
-  if (drawerFxBox) drawerFxBox.style.display = settings.currency === "ARS" ? "none" : "block";
-}
-
-function applyAndRefreshAll(notify) {
-  saveSettings();
-  syncAllInputsFromSettings();
-  applyTheme();
-  applyTranslations();
-  renderAll();
-  updateSimulador();
-  if (notify) showSavedIndicator();
-}
-
-function setTheme(themeVal) {
-  settings.theme = themeVal;
-  applyAndRefreshAll(true);
-}
-
-function updateSettings() {
-  settings.lang = document.getElementById("cfgLang").value;
-  settings.currency = document.getElementById("cfgCurrency").value;
-  settings.fxRate = Math.max(0.0001, Number(document.getElementById("cfgFxRate").value || 1));
-  applyAndRefreshAll(true);
-}
-
-function syncFromDrawer(field) {
-  if (field === "lang") {
-    settings.lang = document.getElementById("drawerLang").value;
-  } else if (field === "currency") {
-    settings.currency = document.getElementById("drawerCurrency").value;
-  } else if (field === "fxRate") {
-    settings.fxRate = Math.max(0.0001, Number(document.getElementById("drawerFxRate").value || 1));
-  }
-  applyAndRefreshAll(true);
-}
-
-function openConfigDrawer() {
-  syncAllInputsFromSettings();
-  applyTheme();
-  var backdrop = document.getElementById("drawerBackdrop");
-  var drawer = document.getElementById("configDrawer");
-  if (backdrop) {
-    backdrop.classList.add("open");
-    backdrop.style.display = "block";
-  }
-  if (drawer) {
-    drawer.classList.add("open");
-    drawer.style.display = "block";
-  }
-}
-
-function closeConfigDrawer() {
-  var backdrop = document.getElementById("drawerBackdrop");
-  var drawer = document.getElementById("configDrawer");
-  if (backdrop) {
-    backdrop.classList.remove("open");
-    backdrop.style.display = "none";
-  }
-  if (drawer) {
-    drawer.classList.remove("open");
-    drawer.style.display = "none";
-  }
-}
-
-function toggleConfigMenu(ev) {
-  if (ev) ev.stopPropagation();
-  var drawer = document.getElementById("configDrawer");
-  if (drawer && drawer.classList.contains("open")) {
-    closeConfigDrawer();
-  } else {
-    openConfigDrawer();
-  }
-}
-
-function applyAndCloseDrawer() {
-  applyAndRefreshAll(true);
-  closeConfigDrawer();
-}
-
-function initSettingsUI() {
-  syncAllInputsFromSettings();
-  applyTheme();
-  applyTranslations();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
 }
 
 function calcDDC(desde, hasta) {
-  var d1 = new Date(desde + "T00:00:00");
-  var d2 = new Date(hasta + "T00:00:00");
-  if (isNaN(d1.getTime()) || isNaN(d2.getTime())) return 0;
-  var diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
+  const d1 = new Date(desde + "T00:00:00");
+  const d2 = new Date(hasta + "T00:00:00");
+  const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
   return diff > 0 ? diff : 0;
 }
 
-function fmtMoney(arsAmount) {
-  var base = Number(arsAmount || 0);
-  var val = settings.currency === "ARS" ? base : base / settings.fxRate;
-  var localeMap = { ARS: "es-AR", USD: "en-US", BRL: "pt-BR", EUR: "de-DE" };
-  try {
-    return new Intl.NumberFormat(localeMap[settings.currency] || "es-AR", {
-      style: "currency",
-      currency: settings.currency,
-      maximumFractionDigits: 2
-    }).format(val);
-  } catch (e) {
-    return settings.currency + " " + val.toFixed(2);
-  }
+function fmtMoney(n) {
+  return new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 2 }).format(n || 0);
 }
 
 function fmtDate(iso) {
-  if (!iso || iso.indexOf("-") === -1) return "-";
-  var parts = iso.split("-");
-  return parts[2] + "/" + parts[1] + "/" + parts[0].slice(2);
+  if (!iso) return "-";
+  const [y, m, d] = iso.split("-");
+  return `${d}/${m}/${y.slice(2)}`;
 }
 
 function renderAll() {
-  var filtered = selectedYear === "ALL"
-    ? records
-    : records.filter(function(r) { return String(r.year) === selectedYear; });
+  const filtered = selectedYear === "ALL" ? records : records.filter(r => String(r.year) === selectedYear);
 
-  var groups = {};
-  var groupOrder = [];
-  filtered.forEach(function(r) {
-    var key = r.year + "-" + r.mesCobro;
+  const groups = {};
+  filtered.forEach(r => {
+    const key = `${r.year}-${r.mesCobro}`;
     if (!groups[key]) {
       groups[key] = { year: r.year, mesCobro: r.mesCobro, items: [] };
-      groupOrder.push(key);
     }
     groups[key].items.push(r);
   });
 
-  var totalDDC = 0;
-  var totalJornalesBruto = 0;
-  var totalBonosBruto = 0;
-  var totalBolsillo = 0;
+  let totalDDC = 0;
+  let totalJornalesBruto = 0;
+  let totalBonosBruto = 0;
+  let totalBolsillo = 0;
 
-  var container = document.getElementById("tab-liquidaciones");
+  const container = document.getElementById("tab-liquidaciones");
   container.innerHTML = "";
 
-  groupOrder.forEach(function(key) {
-    var g = groups[key];
-    var sueldoBase = Number(g.items[0].sueldo || 0);
-    var jornalDia = sueldoBase / 30;
-    var mesDDC = 0;
-    var mesBonoBruto = 0;
-    var mesCorreccion = 0;
-    var todoCobrado = g.items.every(function(i) { return i.estado === "COBRADO"; });
+  Object.values(groups).forEach(g => {
+    const sueldoBase = g.items[0].sueldo;
+    const jornalDia = sueldoBase / 30;
+    let mesDDC = 0;
+    let mesBonoBruto = 0;
+    let mesCorreccion = 0;
+    const todoCobrado = g.items.every(i => i.estado === "COBRADO");
 
-    var rowsHTML = "";
-    g.items.forEach(function(item) {
-      var ddc = calcDDC(item.desde, item.hasta);
-      var totalDiaCampo = ddc * (Number(item.sueldo || 0) / 30);
-      var bonoItem = item.aplicaBono
-        ? Math.max(0, ddc - Number(item.diasExcluidos || 0)) * Number(item.tarifaBono || 0)
-        : 0;
+    let rowsHTML = "";
+    g.items.forEach(item => {
+      const ddc = calcDDC(item.desde, item.hasta);
+      const totalDiaCampo = ddc * (item.sueldo / 30);
+      const bonoItem = item.aplicaBono ? Math.max(0, ddc - item.diasExcluidos) * item.tarifaBono : 0;
       mesDDC += ddc;
       mesBonoBruto += bonoItem;
       mesCorreccion += Number(item.correccion || 0);
 
-      rowsHTML += "<tr>" +
-        "<td><strong>" + (item.cliente || "") + "</strong><br><span style=\"color:var(--muted);font-size:0.7rem;\">NI: " + (item.ni || "-") + "</span></td>" +
-        "<td>" + fmtDate(item.desde) + " → " + fmtDate(item.hasta) + "</td>" +
-        "<td class=\"num\"><strong>" + ddc + "</strong></td>" +
-        "<td class=\"num\">" + fmtMoney(totalDiaCampo) + "</td>" +
-        "<td class=\"num\">" + (bonoItem > 0 ? fmtMoney(bonoItem) : "-") + "</td>" +
-        "<td class=\"num\"><button type=\"button\" class=\"btn-danger\" onclick=\"deleteRecord(" + item.id + ")\" title=\"Eliminar\">✕</button></td>" +
-        "</tr>";
+      rowsHTML += `
+        <tr>
+          <td><strong>${item.cliente}</strong><br><span style="color:var(--muted);font-size:0.7rem;">NI: ${item.ni || "-"}</span></td>
+          <td>${fmtDate(item.desde)} al ${fmtDate(item.hasta)}</td>
+          <td class="num"><strong>${ddc}</strong></td>
+          <td class="num">${fmtMoney(totalDiaCampo)}</td>
+          <td class="num">${bonoItem > 0 ? fmtMoney(bonoItem) : "-"}</td>
+          <td class="num">
+            <button class="btn-danger" onclick="deleteRecord(${item.id})" title="Eliminar">✕</button>
+          </td>
+        </tr>
+      `;
     });
 
-    var mesTotalCampo = mesDDC * jornalDia;
-    var brutoNormal = sueldoBase + mesTotalCampo;
-    var netoNormal = (brutoNormal * 0.83) + mesCorreccion;
-    var brutoConBda = brutoNormal + mesBonoBruto;
-    var netoConBda = (brutoConBda * 0.83) + mesCorreccion;
+    const mesTotalCampo = mesDDC * jornalDia;
+    const brutoNormal = sueldoBase + mesTotalCampo;
+    const netoNormal = (brutoNormal * 0.83) + mesCorreccion;
+    const brutoConBda = brutoNormal + mesBonoBruto;
+    const netoConBda = (brutoConBda * 0.83) + mesCorreccion;
 
     totalDDC += mesDDC;
     totalJornalesBruto += mesTotalCampo;
     totalBonosBruto += mesBonoBruto;
     totalBolsillo += (mesBonoBruto > 0 ? netoConBda : netoNormal);
 
-    var card = document.createElement("div");
+    const card = document.createElement("div");
     card.className = "card";
-    card.innerHTML =
-      "<div class=\"card-header\">" +
-        "<div>" +
-          "<span class=\"card-title\">" + t("payLabel") + ": " + g.mesCobro + " " + g.year + "</span>" +
-          "<span style=\"font-size:0.75rem; color:var(--muted); display:block;\">" +
-            t("baseSalaryShort") + ": " + fmtMoney(sueldoBase) + " · " + t("dailyRateShort") + ": " + fmtMoney(jornalDia) + "/" + t("dayUnit") +
-          "</span>" +
-        "</div>" +
-        "<div style=\"display:flex; align-items:center; gap:8px;\">" +
-          "<span class=\"badge " + (todoCobrado ? "badge-cobrado" : "badge-pendiente") + "\">" +
-            (todoCobrado ? t("paidBadge") : t("pendingBadge")) +
-          "</span>" +
-          "<button type=\"button\" class=\"btn btn-secondary\" style=\"padding:4px 8px; font-size:0.72rem;\" onclick=\"toggleGroupStatus(" + g.year + ", '" + g.mesCobro + "')\">" +
-            t("toggleStatusBtn") +
-          "</button>" +
-        "</div>" +
-      "</div>" +
-      "<div style=\"overflow-x:auto;\">" +
-        "<table>" +
-          "<thead>" +
-            "<tr>" +
-              "<th>" + t("thClient") + "</th>" +
-              "<th>" + t("thPeriod") + "</th>" +
-              "<th class=\"num\">" + t("thDdc") + "</th>" +
-              "<th class=\"num\">" + t("thTotalDdc") + "</th>" +
-              "<th class=\"num\">" + t("thBda") + "</th>" +
-              "<th></th>" +
-            "</tr>" +
-          "</thead>" +
-          "<tbody>" + rowsHTML + "</tbody>" +
-        "</table>" +
-      "</div>" +
-      "<div class=\"liq-summary\">" +
-        "<div class=\"liq-item\"><span>" + t("sumTotalDays") + "</span><strong>" + mesDDC + " " + t("daysUnit") + "</strong></div>" +
-        "<div class=\"liq-item\"><span>" + t("sumTotalBruto") + "</span><strong>" + fmtMoney(mesTotalCampo) + "</strong></div>" +
-        "<div class=\"liq-item\"><span>" + t("sumPocketNormal") + " (-17%)</span><strong style=\"color:var(--info);\">" + fmtMoney(netoNormal) + "</strong></div>" +
-        "<div class=\"liq-item\"><span>" + t("sumPocketBda") + " (-17%)</span><strong style=\"color:var(--success);\">" + (mesBonoBruto > 0 ? fmtMoney(netoConBda) : "N/A") + "</strong></div>" +
-      "</div>";
+    card.innerHTML = `
+      <div class="card-header">
+        <div>
+          <span class="card-title">Cobro: ${g.mesCobro} ${g.year}</span>
+          <span style="font-size:0.75rem; color:var(--muted); display:block;">
+            Sueldo Base: ${fmtMoney(sueldoBase)} · Jornal: ${fmtMoney(jornalDia)}/día
+          </span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="badge ${todoCobrado ? "badge-cobrado" : "badge-pendiente"}">
+            ${todoCobrado ? "Cobrado" : "Pendiente"}
+          </span>
+          <button class="btn btn-secondary" style="padding:4px 8px; font-size:0.72rem;" onclick="toggleGroupStatus(${g.year}, '${g.mesCobro}')">
+            Cambiar Estado
+          </button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Período</th>
+              <th class="num">DDC</th>
+              <th class="num">Total DDC</th>
+              <th class="num">Bono BDA</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>${rowsHTML}</tbody>
+        </table>
+      </div>
+
+      <div class="liq-summary">
+        <div class="liq-item">
+          <span>Total Días Campo</span>
+          <strong>${mesDDC} días</strong>
+        </div>
+        <div class="liq-item">
+          <span>Total DDC (Bruto)</span>
+          <strong>${fmtMoney(mesTotalCampo)}</strong>
+        </div>
+        <div class="liq-item">
+          <span>A Bolsillo Normal (-17%)</span>
+          <strong style="color:var(--info);">${fmtMoney(netoNormal)}</strong>
+        </div>
+        <div class="liq-item">
+          <span>A Bolsillo c/ BDA (-17%)</span>
+          <strong style="color:var(--success);">${mesBonoBruto > 0 ? fmtMoney(netoConBda) : "N/A"}</strong>
+        </div>
+      </div>
+    `;
     container.appendChild(card);
   });
 
   if (filtered.length === 0) {
-    container.innerHTML = "<div class=\"card\"><p style=\"color:var(--muted);\">" + t("noRecords") + " " + selectedYear + ".</p></div>";
+    container.innerHTML = `<div class="card"><p style="color:var(--muted);">No hay salidas cargadas para ${selectedYear}.</p></div>`;
   }
 
-  var yearLabel = selectedYear === "ALL" ? t("allYears") : selectedYear;
-  document.getElementById("kpiGrid").innerHTML =
-    "<div class=\"kpi-card\">" +
-      "<div class=\"label\">" + t("kpiDays") + " (" + yearLabel + ")</div>" +
-      "<div class=\"value\">" + totalDDC + " " + t("daysUnit") + "</div>" +
-      "<div class=\"sub\">" + filtered.length + " " + t("kpiOps") + "</div>" +
-    "</div>" +
-    "<div class=\"kpi-card\">" +
-      "<div class=\"label\">" + t("kpiDdcBruto") + "</div>" +
-      "<div class=\"value\">" + fmtMoney(totalJornalesBruto) + "</div>" +
-      "<div class=\"sub\">" + t("kpiDdcSub") + "</div>" +
-    "</div>" +
-    "<div class=\"kpi-card\">" +
-      "<div class=\"label\">" + t("kpiBdaBruto") + "</div>" +
-      "<div class=\"value\">" + fmtMoney(totalBonosBruto) + "</div>" +
-      "<div class=\"sub\">" + t("kpiBdaSub") + "</div>" +
-    "</div>" +
-    "<div class=\"kpi-card\">" +
-      "<div class=\"label\">" + t("kpiPocket") + "</div>" +
-      "<div class=\"value\" style=\"color:var(--success);\">" + fmtMoney(totalBolsillo) + "</div>" +
-      "<div class=\"sub\">" + t("kpiPocketSub") + "</div>" +
-    "</div>";
+  document.getElementById("kpiGrid").innerHTML = `
+    <div class="kpi-card">
+      <div class="label">Días de Campo (${selectedYear})</div>
+      <div class="value">${totalDDC} días</div>
+      <div class="sub">${filtered.length} operaciones</div>
+    </div>
+    <div class="kpi-card">
+      <div class="label">Acumulado DDC Bruto</div>
+      <div class="value">${fmtMoney(totalJornalesBruto)}</div>
+      <div class="sub">Adicional por días</div>
+    </div>
+    <div class="kpi-card">
+      <div class="label">Acumulado Bonos BDA</div>
+      <div class="value">${fmtMoney(totalBonosBruto)}</div>
+      <div class="sub">Plus especial</div>
+    </div>
+    <div class="kpi-card">
+      <div class="label">Total A Bolsillo Est.</div>
+      <div class="value" style="color:var(--success);">${fmtMoney(totalBolsillo)}</div>
+      <div class="sub">Neto post-descuentos</div>
+    </div>
+  `;
 }
 
-document.getElementById("salidaForm").addEventListener("submit", function(e) {
+document.getElementById("salidaForm").addEventListener("submit", e => {
   e.preventDefault();
-  var nuevo = {
+  const nuevo = {
     id: Date.now(),
     year: Number(document.getElementById("fYear").value),
     mesCobro: document.getElementById("fMesCobro").value,
@@ -1243,185 +530,156 @@ document.getElementById("salidaForm").addEventListener("submit", function(e) {
 });
 
 function deleteRecord(id) {
-  if (!confirm(t("confirmDelete"))) return;
-  records = records.filter(function(r) { return r.id !== id; });
+  if (!confirm("¿Eliminar este registro de campo?")) return;
+  records = records.filter(r => r.id !== id);
   saveRecords();
   renderAll();
 }
 
 function toggleGroupStatus(year, mesCobro) {
-  var target = records.filter(function(r) { return r.year === year && r.mesCobro === mesCobro; });
-  var nextState = target.every(function(r) { return r.estado === "COBRADO"; }) ? "PENDIENTE" : "COBRADO";
-  target.forEach(function(r) { r.estado = nextState; });
+  const target = records.filter(r => r.year === year && r.mesCobro === mesCobro);
+  const nextState = target.every(r => r.estado === "COBRADO") ? "PENDIENTE" : "COBRADO";
+  target.forEach(r => r.estado = nextState);
   saveRecords();
   renderAll();
 }
 
 function updateSimulador() {
-  var sueldoBase = Number(document.getElementById("simSueldo").value || 0);
-  var aumento = Number(document.getElementById("simAumento").value || 0);
-  var dias = Number(document.getElementById("simDias").value || 0);
-  var tarifa = Number(document.getElementById("simBonoTarifa").value || 0);
-  var excl = Number(document.getElementById("simBonoExcl").value || 0);
-  var desc = Number(document.getElementById("simDesc").value || 17) / 100;
+  const sueldoBase = Number(document.getElementById("simSueldo").value || 0);
+  const aumento = Number(document.getElementById("simAumento").value || 0);
+  const dias = Number(document.getElementById("simDias").value || 0);
+  const tarifa = Number(document.getElementById("simBonoTarifa").value || 0);
+  const excl = Number(document.getElementById("simBonoExcl").value || 0);
+  const desc = Number(document.getElementById("simDesc").value || 17) / 100;
 
-  var sueldoAjustado = sueldoBase * (1 + aumento / 100);
-  var jornal = sueldoAjustado / 30;
-  var totalDDC = jornal * dias;
-  var totalBono = Math.max(0, dias - excl) * tarifa;
+  const sueldoAjustado = sueldoBase * (1 + aumento / 100);
+  const jornal = sueldoAjustado / 30;
+  const totalDDC = jornal * dias;
+  const totalBono = Math.max(0, dias - excl) * tarifa;
 
-  var netoNormal = (sueldoAjustado + totalDDC) * (1 - desc);
-  var netoBda = (sueldoAjustado + totalDDC + totalBono) * (1 - desc);
+  const netoNormal = (sueldoAjustado + totalDDC) * (1 - desc);
+  const netoBda = (sueldoAjustado + totalDDC + totalBono) * (1 - desc);
 
-  document.getElementById("simResult").innerHTML =
-    "<div class=\"liq-item\"><span>" + t("simResSalary") + "</span><strong>" + fmtMoney(sueldoAjustado) + "</strong></div>" +
-    "<div class=\"liq-item\"><span>" + t("simResDaily") + "</span><strong>" + fmtMoney(jornal) + "</strong></div>" +
-    "<div class=\"liq-item\"><span>" + t("simResNormal") + "</span><strong style=\"color:var(--info);\">" + fmtMoney(netoNormal) + "</strong></div>" +
-    "<div class=\"liq-item\"><span>" + t("simResBda") + "</span><strong style=\"color:var(--success);\">" + fmtMoney(netoBda) + "</strong></div>";
+  document.getElementById("simResult").innerHTML = `
+    <div class="liq-item"><span>Sueldo c/ Paritaria</span><strong>${fmtMoney(sueldoAjustado)}</strong></div>
+    <div class="liq-item"><span>Valor Jornal / Día</span><strong>${fmtMoney(jornal)}</strong></div>
+    <div class="liq-item"><span>A Bolsillo Normal</span><strong style="color:var(--info);">${fmtMoney(netoNormal)}</strong></div>
+    <div class="liq-item"><span>A Bolsillo c/ BDA</span><strong style="color:var(--success);">${fmtMoney(netoBda)}</strong></div>
+  `;
 }
-
-["simSueldo", "simAumento", "simDias", "simBonoTarifa", "simBonoExcl", "simDesc"].forEach(function(id) {
+["simSueldo", "simAumento", "simDias", "simBonoTarifa", "simBonoExcl", "simDesc"].forEach(id => {
   document.getElementById(id).addEventListener("input", updateSimulador);
 });
 
 function exportCSV() {
-  var headers = ["Año", "MesCobro", "Cliente", "NI", "Desde", "Hasta", "DDC", "SueldoBase_ARS", "Jornal_ARS", "TotalDDC_ARS", "BonoBDA_ARS", "Estado"];
-  var rows = records.map(function(r) {
-    var ddc = calcDDC(r.desde, r.hasta);
-    var jornal = (Number(r.sueldo || 0) / 30).toFixed(2);
-    var totalDDC = (ddc * (Number(r.sueldo || 0) / 30)).toFixed(2);
-    var bono = r.aplicaBono ? Math.max(0, ddc - Number(r.diasExcluidos || 0)) * Number(r.tarifaBono || 0) : 0;
+  const headers = ["Año", "MesCobro", "Cliente", "NI", "Desde", "Hasta", "DDC", "SueldoBase", "Jornal", "TotalDDC", "BonoBDA", "Estado"];
+  const rows = records.map(r => {
+    const ddc = calcDDC(r.desde, r.hasta);
+    const jornal = (r.sueldo / 30).toFixed(2);
+    const totalDDC = (ddc * (r.sueldo / 30)).toFixed(2);
+    const bono = r.aplicaBono ? Math.max(0, ddc - r.diasExcluidos) * r.tarifaBono : 0;
     return [r.year, r.mesCobro, r.cliente, r.ni, r.desde, r.hasta, ddc, r.sueldo, jornal, totalDDC, bono, r.estado].join(";");
   });
-  var csvContent = "\uFEFF" + [headers.join(";")].concat(rows).join("\n");
-  var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-  var a = document.createElement("a");
+  const blob = new Blob(["\uFEFF" + [headers.join(";"), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "DIAS_DE_CAMPO_" + selectedYear + ".csv";
+  a.download = `DIAS_DE_CAMPO_${selectedYear}.csv`;
   a.click();
 }
 
 function copyWhatsApp() {
-  var filtered = selectedYear === "ALL"
-    ? records
-    : records.filter(function(r) { return String(r.year) === selectedYear; });
-  var totalDias = 0;
-  var lines = ["*" + t("appTitle") + " (" + selectedYear + ")*"];
-  filtered.forEach(function(r) {
-    var ddc = calcDDC(r.desde, r.hasta);
+  const filtered = selectedYear === "ALL" ? records : records.filter(r => String(r.year) === selectedYear);
+  let totalDias = 0;
+  let lines = [`*RESUMEN DÍAS DE CAMPO (${selectedYear})*`];
+  filtered.forEach(r => {
+    const ddc = calcDDC(r.desde, r.hasta);
     totalDias += ddc;
-    lines.push("• " + r.mesCobro + ": " + r.cliente + " (" + fmtDate(r.desde) + "-" + fmtDate(r.hasta) + ") -> *" + ddc + " DDC* [" + r.estado + "]");
+    lines.push(`• ${r.mesCobro}: ${r.cliente} (${fmtDate(r.desde)}-${fmtDate(r.hasta)}) -> *${ddc} DDC* [${r.estado}]`);
   });
-  lines.push("\n*TOTAL: " + totalDias + " " + t("daysUnit") + "*");
-  var text = lines.join("\n");
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(function() { alert(t("waCopied")); }).catch(function() { prompt("Copiar:", text); });
-  } else {
-    prompt("Copiar:", text);
-  }
+  lines.push(`\n*TOTAL: ${totalDias} Días de Campo*`);
+  navigator.clipboard.writeText(lines.join("\n"));
+  alert("Resumen copiado al portapapeles listo para pegar en WhatsApp.");
 }
 
 function exportJSON() {
-  var blob = new Blob([JSON.stringify({ records: records, settings: settings }, null, 2)], { type: "application/json" });
-  var a = document.createElement("a");
+  const blob = new Blob([JSON.stringify(records, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "backup_dias_de_campo.json";
+  a.download = `backup_dias_de_campo.json`;
   a.click();
 }
 
 function importJSON(event) {
-  var file = event.target.files[0];
+  const file = event.target.files[0];
   if (!file) return;
-  var reader = new FileReader();
-  reader.onload = function(e) {
+  const reader = new FileReader();
+  reader.onload = e => {
     try {
-      var parsed = JSON.parse(e.target.result);
+      const parsed = JSON.parse(e.target.result);
       if (Array.isArray(parsed)) {
         records = parsed;
-      } else if (parsed && Array.isArray(parsed.records)) {
-        records = parsed.records;
-        if (parsed.settings) {
-          settings.lang = parsed.settings.lang || settings.lang;
-          settings.theme = parsed.settings.theme || settings.theme;
-          settings.currency = parsed.settings.currency || settings.currency;
-          settings.fxRate = Number(parsed.settings.fxRate) > 0 ? Number(parsed.settings.fxRate) : settings.fxRate;
-          saveSettings();
-          initSettingsUI();
-        }
+        saveRecords();
+        renderAll();
+        alert("Respaldo restaurado correctamente.");
       }
-      saveRecords();
-      renderAll();
-      alert("OK");
     } catch (err) {
-      alert("JSON inválido");
+      alert("El archivo JSON no es válido.");
     }
   };
   reader.readAsText(file);
 }
 
 function resetData() {
-  if (!confirm(t("confirmReset"))) return;
-  records = INITIAL_DATA.slice();
+  if (!confirm("¿Restaurar los datos originales del Excel? Se borrarán los cambios manuales.")) return;
+  records = [...INITIAL_DATA];
   saveRecords();
   renderAll();
 }
 
 function updateYearButtons() {
-  var btns = document.querySelectorAll(".year-btn");
-  for (var i = 0; i < btns.length; i++) {
-    btns[i].classList.toggle("active", btns[i].getAttribute("data-year") === selectedYear);
-  }
+  document.querySelectorAll(".year-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.year === selectedYear);
+  });
 }
 
-var yearBtns = document.querySelectorAll(".year-btn");
-for (var y = 0; y < yearBtns.length; y++) {
-  yearBtns[y].addEventListener("click", function() {
-    selectedYear = this.getAttribute("data-year");
+document.querySelectorAll(".year-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    selectedYear = btn.dataset.year;
     updateYearButtons();
     renderAll();
   });
-}
+});
 
 function switchTab(tabId) {
-  var tabBtns = document.querySelectorAll(".tab-btn");
-  for (var i = 0; i < tabBtns.length; i++) {
-    tabBtns[i].classList.toggle("active", tabBtns[i].getAttribute("data-tab") === tabId);
-  }
-  var panels = document.querySelectorAll(".panel");
-  for (var j = 0; j < panels.length; j++) {
-    panels[j].classList.toggle("active", panels[j].id === "tab-" + tabId);
-  }
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tabId}`));
 }
 
-var tabButtons = document.querySelectorAll(".tab-btn");
-for (var tb = 0; tb < tabButtons.length; tb++) {
-  tabButtons[tb].addEventListener("click", function() {
-    switchTab(this.getAttribute("data-tab"));
-  });
-}
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
 
+// ================= REGISTRO PWA OFFLINE =================
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function() {
-    navigator.serviceWorker.register("./sw.js").catch(function() {});
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
   });
 }
 
-var deferredPrompt;
-window.addEventListener("beforeinstallprompt", function(e) {
+let deferredPrompt;
+window.addEventListener("beforeinstallprompt", e => {
   e.preventDefault();
   deferredPrompt = e;
-  var banner = document.getElementById("installBanner");
+  const banner = document.getElementById("installBanner");
   banner.style.display = "flex";
-  document.getElementById("installBtn").onclick = function() {
+  document.getElementById("installBtn").onclick = async () => {
     banner.style.display = "none";
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      deferredPrompt.userChoice.then(function() { deferredPrompt = null; });
-    }
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
   };
 });
 
-initSettingsUI();
 renderAll();
 updateSimulador();
 </script>
