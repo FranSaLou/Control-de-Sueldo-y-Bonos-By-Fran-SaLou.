@@ -1,14 +1,8 @@
-# DÍAS DE CAMPO · by Fran SaLou
+# DÍAS DE CAMPO · by Fran SaLou (v4.5)
 
 Aplicación web progresiva (PWA) 100% offline para el control de días de campo, jornales, bonos BDA y simulación de liquidaciones.
 
-## Contenido del paquete
-- `index.html`: Aplicación principal con tus datos históricos 2024-2026 precargados.
-- `manifest.json`: Configuración de instalación nativa en Android / iOS / Desktop.
-- `sw.js`: Service Worker para almacenamiento en caché y funcionamiento sin conexión.
-- `icon.svg`: Ícono vectorial de la aplicación.
-
-## Cómo subirlo e instalarlo
-1. Creá un repositorio nuevo en GitHub (por ejemplo `dias-de-campo`) y subí los 4 archivos sueltos en la raíz (`index.html`, `manifest.json`, `sw.js`, `icon.svg`).
-2. Activá **GitHub Pages** en *Settings → Pages → Branch: main / root*.
-3. Abrí el enlace generado en **Chrome** desde tu celular y tocá **"Instalar aplicación"** en el banner superior o desde el menú `⋮`.
+## Novedades en v4.5
+- Se reemplazaron los botones fijos de años en el encabezado por un menú desplegable (`2024` a `2035`) junto al botón rápido **Todos**.
+- Sincronización automática entre el año elegido arriba y el formulario **Cargar Salida**.
+- Caché del Service Worker actualizada a `ddc-fransalou-v4-5`.
