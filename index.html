@@ -89,8 +89,10 @@
       z-index: 50;
     }
     .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: 0 auto; gap: 10px; flex-wrap: wrap; }
-    .brand h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.5px; color: var(--accent); }
-    .brand span { font-size: 0.75rem; color: var(--muted); display: block; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon { width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0; }
+    .brand h1 { font-size: 1.12rem; font-weight: 800; letter-spacing: 0.5px; color: var(--accent); }
+    .brand span { font-size: 0.74rem; color: var(--muted); display: block; }
 
     .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
@@ -192,11 +194,11 @@
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 600px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
     label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
-    input, select {
+    input, select, textarea {
       width: 100%; background: var(--surface-2); border: 1px solid var(--border);
       color: var(--text); padding: 10px; border-radius: 8px; font-size: 0.9rem;
     }
-    input:focus, select:focus { outline: none; border-color: var(--accent); }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
 
     .btn {
       background: var(--accent); color: var(--accent-text); border: none; padding: 11px 16px;
@@ -205,6 +207,7 @@
     .btn:hover { background: var(--accent-hover); }
     .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
     .btn-danger { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid var(--danger); padding: 4px 8px; font-size: 0.75rem; border-radius: 6px; cursor: pointer; }
+    .btn-sm { padding: 4px 8px; font-size: 0.72rem; border-radius: 6px; }
 
     .btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
@@ -221,12 +224,51 @@
       display: inline-block; margin-top: 8px; font-size: 0.78rem; color: var(--success); font-weight: 600;
     }
 
+    .live-preview-box {
+      background: var(--surface-2);
+      border: 1px dashed var(--accent);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    /* Toast discreto en pantalla */
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+      font-size: 0.84rem;
+      font-weight: 600;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s, transform 0.22s;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     #installBanner {
       display: none; background: #1e3a8a; color: #ffffff; border: 1px solid #3b82f6; padding: 12px 16px;
       border-radius: 12px; margin-bottom: 16px; align-items: center; justify-content: space-between; gap: 12px;
     }
 
-    /* Menú Desplegable de Configuración (Anclado y sin riesgo de quedar fuera de pantalla) */
+    /* Menú Desplegable de Configuración */
     .drawer-backdrop {
       display: none;
       position: fixed;
@@ -280,8 +322,11 @@
 <header>
   <div class="header-top">
     <div class="brand">
-      <h1 data-i18n="appTitle">DÍAS DE CAMPO</h1>
-      <span data-i18n="appSubtitle">Control de Liquidación &amp; Bonos · by Fran SaLou</span>
+      <img src="./icon.svg" alt="Icono Días de Campo" class="brand-icon" />
+      <div>
+        <h1 data-i18n="appTitle">DÍAS DE CAMPO</h1>
+        <span data-i18n="appSubtitle">Control de Liquidación, Bonos &amp; Comisiones · by Fran SaLou</span>
+      </div>
     </div>
     <div class="header-actions">
       <div class="year-selector" id="yearSelector">
@@ -338,7 +383,7 @@
 
   <div class="drawer-section" id="drawerFxBox" style="display:none;">
     <label data-i18n="lblFxRate">Tipo de Cambio (1 unidad de moneda elegida = X ARS)</label>
-    <input type="number" id="drawerFxRate" step="0.01" value="1200" oninput="syncFromDrawer('fxRate')" />
+    <input type="number" id="drawerFxRate" step="0.01" min="0.01" value="1200" oninput="syncFromDrawer('fxRate')" />
     <span style="font-size:0.72rem; color:var(--muted); display:block; margin-top:4px;" data-i18n="fxHint">
       Tus valores base están cargados en ARS. Ingresá la cotización para convertir automáticamente todos los importes.
     </span>
@@ -384,6 +429,7 @@
 
   <div class="tabs">
     <button type="button" class="tab-btn active" data-tab="liquidaciones" data-i18n="tabLiquidaciones">📊 Liquidaciones por Mes</button>
+    <button type="button" class="tab-btn" data-tab="comisiones" data-i18n="tabComisiones">💼 Comisiones (2027+)</button>
     <button type="button" class="tab-btn" data-tab="cargar" data-i18n="tabCargar">➕ Cargar Salida</button>
     <button type="button" class="tab-btn" data-tab="simulador" data-i18n="tabSimulador">🧮 Simulador Paritaria</button>
     <button type="button" class="tab-btn" data-tab="ajustes" data-i18n="tabAjustes">⚙️ Ajustes &amp; Datos</button>
@@ -392,7 +438,101 @@
   <!-- TAB 1: LIQUIDACIONES -->
   <div id="tab-liquidaciones" class="panel active"></div>
 
-  <!-- TAB 2: CARGAR SALIDA -->
+  <!-- TAB 2: COMISIONES POR TRABAJO (2027+) -->
+  <div id="tab-comisiones" class="panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <span class="card-title" data-i18n="commFormTitle">Registrar Comisión por Trabajo (2027+)</span>
+          <span style="font-size:0.75rem; color:var(--muted); display:block;" data-i18n="commFormSub">
+            Calculá automáticamente tu comisión sobre el monto facturado o certificado de cada servicio.
+          </span>
+        </div>
+      </div>
+      <form id="comisionForm" class="form-grid">
+        <div>
+          <label data-i18n="lblYear">Año de Liquidación</label>
+          <select id="cYear" required>
+            <option value="2026">2026</option>
+            <option value="2027" selected>2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+            <option value="2030">2030</option>
+            <option value="2031">2031</option>
+            <option value="2032">2032</option>
+            <option value="2033">2033</option>
+            <option value="2034">2034</option>
+            <option value="2035">2035</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="lblPayMonth">Mes de Cobro</label>
+          <select id="cMesCobro" required>
+            <option value="Enero" selected>Enero</option>
+            <option value="Febrero">Febrero</option>
+            <option value="Marzo">Marzo</option>
+            <option value="Abril">Abril</option>
+            <option value="Mayo">Mayo</option>
+            <option value="Junio">Junio</option>
+            <option value="Julio">Julio</option>
+            <option value="Agosto">Agosto</option>
+            <option value="Septiembre">Septiembre</option>
+            <option value="Octubre">Octubre</option>
+            <option value="Noviembre">Noviembre</option>
+            <option value="Diciembre">Diciembre</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="lblClient">Cliente / Operadora</label>
+          <input type="text" id="cCliente" placeholder="Ej: Pampa Energía, Tecpetrol, Techint..." required />
+        </div>
+        <div>
+          <label data-i18n="lblWorkDesc">Trabajo / Servicio / N.I.</label>
+          <input type="text" id="cTrabajo" placeholder="Ej: Corrida MFL 18&quot; · NI 5210" required />
+        </div>
+        <div>
+          <label data-i18n="lblWorkDate">Fecha del Trabajo / Certificación</label>
+          <input type="date" id="cFecha" required />
+        </div>
+        <div>
+          <label data-i18n="lblBaseAmount">Monto Base del Trabajo (en ARS)</label>
+          <input type="number" step="0.01" min="0" id="cMontoBase" placeholder="Ej: 15000000" required />
+        </div>
+        <div>
+          <label data-i18n="lblCommPct">Porcentaje de Comisión (%)</label>
+          <input type="number" step="0.1" min="0" max="100" id="cPorcentaje" value="3" required />
+        </div>
+        <div>
+          <label data-i18n="lblCommMode">Modalidad de Liquidación</label>
+          <select id="cModalidad">
+            <option value="BRUTO" data-i18n="optCommGross">En Recibo (Bruto -17% descuentos)</option>
+            <option value="NETO" data-i18n="optCommNet">Directo / Neto en mano (sin descuento)</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="lblStatus">Estado</label>
+          <select id="cEstado">
+            <option value="PENDIENTE" data-i18n="statusPending">Pendiente de cobro</option>
+            <option value="COBRADO" data-i18n="statusPaid">Cobrado</option>
+          </select>
+        </div>
+        <div>
+          <label data-i18n="lblNotes">Observaciones (opcional)</label>
+          <input type="text" id="cNotas" placeholder="Ej: Certificado aprobado #1" />
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <div class="live-preview-box" id="commLivePreview"></div>
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <button type="submit" class="btn" data-i18n="btnSaveComm">Guardar Comisión</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="comisionesListContainer"></div>
+  </div>
+
+  <!-- TAB 3: CARGAR SALIDA -->
   <div id="tab-cargar" class="panel">
     <div class="card">
       <div class="card-header"><span class="card-title" data-i18n="newTripTitle">Nueva Salida de Campo</span></div>
@@ -448,7 +588,7 @@
           <input type="date" id="fHasta" required />
         </div>
         <div>
-          <label data-i18n="lblBaseSalary">Sueldo Base Mensual</label>
+          <label data-i18n="lblBaseSalary">Sueldo Base Mensual (en ARS)</label>
           <input type="number" step="0.01" id="fSueldo" value="2256062.86" required />
         </div>
         <div>
@@ -459,7 +599,7 @@
           </select>
         </div>
         <div>
-          <label data-i18n="lblBonusRate">Tarifa Bono BDA por día</label>
+          <label data-i18n="lblBonusRate">Tarifa Bono BDA por día (en ARS)</label>
           <input type="number" step="1" id="fTarifaBono" value="130000" />
         </div>
         <div>
@@ -467,7 +607,7 @@
           <input type="number" step="1" id="fDiasExcluidos" value="1" />
         </div>
         <div>
-          <label data-i18n="lblCorrection">Corrección / Ajuste neto</label>
+          <label data-i18n="lblCorrection">Corrección / Ajuste neto (en ARS)</label>
           <input type="number" step="0.01" id="fCorreccion" value="0" />
         </div>
         <div>
@@ -484,13 +624,13 @@
     </div>
   </div>
 
-  <!-- TAB 3: SIMULADOR -->
+  <!-- TAB 4: SIMULADOR -->
   <div id="tab-simulador" class="panel">
     <div class="card">
       <div class="card-header"><span class="card-title" data-i18n="simTitle">Simulador de Salida y Paritaria</span></div>
       <div class="form-grid">
         <div>
-          <label data-i18n="simCurrentSalary">Sueldo Base Actual</label>
+          <label data-i18n="simCurrentSalary">Sueldo Base Actual (ARS)</label>
           <input type="number" id="simSueldo" value="2256062.86" />
         </div>
         <div>
@@ -502,7 +642,7 @@
           <input type="number" id="simDias" value="15" />
         </div>
         <div>
-          <label data-i18n="simBonusRate">Tarifa Bono BDA (/día)</label>
+          <label data-i18n="simBonusRate">Tarifa Bono BDA (/día en ARS)</label>
           <input type="number" id="simBonoTarifa" value="130000" />
         </div>
         <div>
@@ -518,7 +658,7 @@
     </div>
   </div>
 
-  <!-- TAB 4: AJUSTES & DATOS -->
+  <!-- TAB 5: AJUSTES & DATOS -->
   <div id="tab-ajustes" class="panel">
     <div class="card">
       <div class="card-header"><span class="card-title" data-i18n="settingsTitle">Preferencias de la Aplicación</span></div>
@@ -542,7 +682,7 @@
         </div>
         <div id="fxRateBox" style="display:none; grid-column: 1 / -1;">
           <label data-i18n="lblFxRate">Tipo de Cambio (1 unidad de moneda elegida = X ARS)</label>
-          <input type="number" id="cfgFxRate" step="0.01" value="1200" oninput="updateSettings()" />
+          <input type="number" id="cfgFxRate" step="0.01" min="0.01" value="1200" oninput="updateSettings()" />
           <span style="font-size:0.72rem; color:var(--muted); display:block; margin-top:4px;" data-i18n="fxHint">
             Tus valores base están cargados en ARS. Ingresá la cotización para convertir automáticamente todos los importes.
           </span>
@@ -590,6 +730,8 @@
   </div>
 </main>
 
+<div id="toastMsg" class="toast-msg" role="status" aria-live="polite"></div>
+
 <script>
 window.addEventListener("error", function(ev) {
   var box = document.getElementById("bootErrorBox");
@@ -599,10 +741,15 @@ window.addEventListener("error", function(ev) {
   }
 });
 
+var MONTH_ORDER = {
+  "Enero": 1, "Febrero": 2, "Marzo": 3, "Abril": 4, "Mayo": 5, "Junio": 6,
+  "Julio": 7, "Agosto": 8, "Septiembre": 9, "Octubre": 10, "Noviembre": 11, "Diciembre": 12
+};
+
 var I18N = {
   es: {
     appTitle: "DÍAS DE CAMPO",
-    appSubtitle: "Control de Liquidación & Bonos · by Fran SaLou",
+    appSubtitle: "Control de Liquidación, Bonos & Comisiones · by Fran SaLou",
     allYears: "Todos",
     menuConfigBtn: "Configuración",
     drawerTitle: "⚙️ Menú de Configuración",
@@ -612,6 +759,7 @@ var I18N = {
     installText: "📲 <strong>Instalar App:</strong> Agregá Días de Campo a tu pantalla de inicio para usarla sin conexión.",
     installBtn: "Instalar",
     tabLiquidaciones: "📊 Liquidaciones por Mes",
+    tabComisiones: "💼 Comisiones (2027+)",
     tabCargar: "➕ Cargar Salida",
     tabSimulador: "🧮 Simulador Paritaria",
     tabAjustes: "⚙️ Ajustes & Datos",
@@ -633,6 +781,33 @@ var I18N = {
     statusPending: "Pendiente de cobro",
     statusPaid: "Cobrado",
     btnSaveTrip: "Guardar Salida de Campo",
+    commFormTitle: "Registrar Comisión por Trabajo (2027+)",
+    commFormSub: "Calculá automáticamente tu comisión sobre el monto facturado o certificado de cada servicio.",
+    lblWorkDesc: "Trabajo / Servicio / N.I.",
+    lblWorkDate: "Fecha del Trabajo / Certificación",
+    lblBaseAmount: "Monto Base del Trabajo (en ARS)",
+    lblCommPct: "Porcentaje de Comisión (%)",
+    lblCommMode: "Modalidad de Liquidación",
+    optCommGross: "En Recibo (Bruto -17% descuentos)",
+    optCommNet: "Directo / Neto en mano (sin descuento)",
+    lblNotes: "Observaciones (opcional)",
+    btnSaveComm: "Guardar Comisión",
+    commPreviewGross: "Comisión Bruta",
+    commPreviewNet: "A Bolsillo Est.",
+    commGroupTitle: "Comisiones",
+    commNoRecords: "No hay comisiones registradas para",
+    commThWork: "Trabajo / Fecha",
+    commThBase: "Monto Base",
+    commThPct: "%",
+    commThGross: "Comisión Bruta",
+    commThNet: "Neto Est.",
+    commSumCount: "Trabajos Comisionados",
+    commSumBase: "Total Facturado Base",
+    commSumGross: "Comisión Bruta Total",
+    commSumNet: "Neto Comisiones",
+    commSavedToast: "✓ Comisión guardada correctamente",
+    tripSavedToast: "✓ Salida de campo guardada",
+    errInvalidDates: "⚠️ La fecha 'Hasta' no puede ser anterior a 'Desde'.",
     simTitle: "Simulador de Salida y Paritaria",
     simCurrentSalary: "Sueldo Base Actual (ARS)",
     simIncrease: "Aumento Paritario (%)",
@@ -662,10 +837,10 @@ var I18N = {
     kpiOps: "operaciones",
     kpiDdcBruto: "Acumulado DDC Bruto",
     kpiDdcSub: "Adicional por días",
-    kpiBdaBruto: "Acumulado Bonos BDA",
-    kpiBdaSub: "Plus especial",
+    kpiBdaAndComm: "Bonos BDA + Comisiones",
+    kpiBdaSub: "Plus + comisiones brutos",
     kpiPocket: "Total A Bolsillo Est.",
-    kpiPocketSub: "Neto post-descuentos",
+    kpiPocketSub: "Neto + comisiones",
     payLabel: "Cobro",
     baseSalaryShort: "Sueldo Base",
     dailyRateShort: "Jornal",
@@ -688,13 +863,15 @@ var I18N = {
     simResNormal: "A Bolsillo Normal",
     simResBda: "A Bolsillo c/ BDA",
     noRecords: "No hay salidas cargadas para",
-    confirmDelete: "¿Eliminar este registro de campo?",
+    confirmDelete: "¿Eliminar este registro?",
     confirmReset: "¿Restaurar los datos originales del Excel? Se borrarán los cambios manuales.",
-    waCopied: "Resumen copiado al portapapeles listo para pegar en WhatsApp."
+    waCopied: "✓ Resumen copiado al portapapeles para WhatsApp",
+    jsonOk: "✓ Respaldo importado correctamente",
+    jsonErr: "⚠️ Archivo JSON inválido"
   },
   en: {
     appTitle: "FIELD DAYS",
-    appSubtitle: "Payroll & Field Bonus Tracker · by Fran SaLou",
+    appSubtitle: "Payroll, Bonuses & Commissions Tracker · by Fran SaLou",
     allYears: "All",
     menuConfigBtn: "Settings",
     drawerTitle: "⚙️ Settings Menu",
@@ -704,6 +881,7 @@ var I18N = {
     installText: "📲 <strong>Install App:</strong> Add Field Days to your home screen for offline access.",
     installBtn: "Install",
     tabLiquidaciones: "📊 Monthly Settlements",
+    tabComisiones: "💼 Commissions (2027+)",
     tabCargar: "➕ Log Field Trip",
     tabSimulador: "🧮 Salary Simulator",
     tabAjustes: "⚙️ Settings & Data",
@@ -725,6 +903,33 @@ var I18N = {
     statusPending: "Pending Payment",
     statusPaid: "Paid",
     btnSaveTrip: "Save Field Operation",
+    commFormTitle: "Log Job Commission (2027+)",
+    commFormSub: "Automatically calculate your commission based on billed or certified job amounts.",
+    lblWorkDesc: "Job / Service / W.O.",
+    lblWorkDate: "Job / Certification Date",
+    lblBaseAmount: "Job Base Amount (in ARS)",
+    lblCommPct: "Commission Rate (%)",
+    lblCommMode: "Settlement Mode",
+    optCommGross: "On Payroll (Gross -17% deductions)",
+    optCommNet: "Direct / Net in hand (no deduction)",
+    lblNotes: "Notes (optional)",
+    btnSaveComm: "Save Commission",
+    commPreviewGross: "Gross Commission",
+    commPreviewNet: "Est. Net Payout",
+    commGroupTitle: "Commissions",
+    commNoRecords: "No commissions logged for",
+    commThWork: "Job / Date",
+    commThBase: "Base Amount",
+    commThPct: "%",
+    commThGross: "Gross Comm.",
+    commThNet: "Est. Net",
+    commSumCount: "Commissioned Jobs",
+    commSumBase: "Total Base Volume",
+    commSumGross: "Total Gross Comm.",
+    commSumNet: "Net Commissions",
+    commSavedToast: "✓ Commission saved",
+    tripSavedToast: "✓ Field trip saved",
+    errInvalidDates: "⚠️ End date cannot be earlier than start date.",
     simTitle: "Trip & Salary Increase Simulator",
     simCurrentSalary: "Current Base Salary (ARS)",
     simIncrease: "Salary Increase (%)",
@@ -754,10 +959,10 @@ var I18N = {
     kpiOps: "operations",
     kpiDdcBruto: "Gross Field Allowance",
     kpiDdcSub: "Daily field extra",
-    kpiBdaBruto: "Gross BDA Bonuses",
-    kpiBdaSub: "Special bonus",
+    kpiBdaAndComm: "BDA Bonuses + Comm.",
+    kpiBdaSub: "Gross bonuses & comm.",
     kpiPocket: "Est. Net Take-Home",
-    kpiPocketSub: "Net after deductions",
+    kpiPocketSub: "Net + commissions",
     payLabel: "Payout",
     baseSalaryShort: "Base Salary",
     dailyRateShort: "Daily Rate",
@@ -780,13 +985,15 @@ var I18N = {
     simResNormal: "Net Take-Home (Std)",
     simResBda: "Net Take-Home (w/ BDA)",
     noRecords: "No field trips recorded for",
-    confirmDelete: "Delete this field record?",
+    confirmDelete: "Delete this record?",
     confirmReset: "Restore original spreadsheet data? Manual edits will be lost.",
-    waCopied: "Summary copied to clipboard, ready to paste in WhatsApp."
+    waCopied: "✓ Summary copied to clipboard for WhatsApp",
+    jsonOk: "✓ Backup imported successfully",
+    jsonErr: "⚠️ Invalid JSON file"
   },
   pt: {
     appTitle: "DIAS DE CAMPO",
-    appSubtitle: "Controle de Liquidação & Bônus · by Fran SaLou",
+    appSubtitle: "Controle de Liquidação, Bônus & Comissões · by Fran SaLou",
     allYears: "Todos",
     menuConfigBtn: "Configuração",
     drawerTitle: "⚙️ Menu de Configuração",
@@ -796,6 +1003,7 @@ var I18N = {
     installText: "📲 <strong>Instalar App:</strong> Adicione Dias de Campo à tela inicial para usar offline.",
     installBtn: "Instalar",
     tabLiquidaciones: "📊 Liquidações por Mês",
+    tabComisiones: "💼 Comissões (2027+)",
     tabCargar: "➕ Lançar Saída",
     tabSimulador: "🧮 Simulador Reajuste",
     tabAjustes: "⚙️ Ajustes & Dados",
@@ -817,6 +1025,33 @@ var I18N = {
     statusPending: "Pendente",
     statusPaid: "Pago",
     btnSaveTrip: "Salvar Saída de Campo",
+    commFormTitle: "Registrar Comissão por Trabalho (2027+)",
+    commFormSub: "Calcule automaticamente sua comissão sobre o valor faturado ou certificado de cada serviço.",
+    lblWorkDesc: "Trabalho / Serviço / O.S.",
+    lblWorkDate: "Data do Trabalho / Certificação",
+    lblBaseAmount: "Valor Base do Trabalho (em ARS)",
+    lblCommPct: "Percentual de Comissão (%)",
+    lblCommMode: "Modalidade de Liquidação",
+    optCommGross: "Em Folha (Bruto -17% descontos)",
+    optCommNet: "Direto / Líquido em mãos (sem desconto)",
+    lblNotes: "Observações (opcional)",
+    btnSaveComm: "Salvar Comissão",
+    commPreviewGross: "Comissão Bruta",
+    commPreviewNet: "Líquido Est.",
+    commGroupTitle: "Comissões",
+    commNoRecords: "Nenhuma comissão registrada para",
+    commThWork: "Trabalho / Data",
+    commThBase: "Valor Base",
+    commThPct: "%",
+    commThGross: "Comissão Bruta",
+    commThNet: "Líquido Est.",
+    commSumCount: "Trabalhos Comissionados",
+    commSumBase: "Total Faturado Base",
+    commSumGross: "Comissão Bruta Total",
+    commSumNet: "Líquido Comissões",
+    commSavedToast: "✓ Comissão salva com sucesso",
+    tripSavedToast: "✓ Saída de campo salva",
+    errInvalidDates: "⚠️ A data final não pode ser anterior à data inicial.",
     simTitle: "Simulador de Saída e Reajuste",
     simCurrentSalary: "Salário Base Atual (ARS)",
     simIncrease: "Reajuste Salarial (%)",
@@ -846,10 +1081,10 @@ var I18N = {
     kpiOps: "operações",
     kpiDdcBruto: "Acumulado DDC Bruto",
     kpiDdcSub: "Adicional por dias",
-    kpiBdaBruto: "Acumulado Bônus BDA",
-    kpiBdaSub: "Adicional especial",
+    kpiBdaAndComm: "Bônus BDA + Comissões",
+    kpiBdaSub: "Adicionais + comissões",
     kpiPocket: "Total Líquido Est.",
-    kpiPocketSub: "Líquido pós-descontos",
+    kpiPocketSub: "Líquido + comissões",
     payLabel: "Pagamento",
     baseSalaryShort: "Salário Base",
     dailyRateShort: "Diária",
@@ -872,9 +1107,11 @@ var I18N = {
     simResNormal: "Líquido Normal",
     simResBda: "Líquido c/ BDA",
     noRecords: "Nenhuma saída registrada para",
-    confirmDelete: "Excluir este registro de campo?",
+    confirmDelete: "Excluir este registro?",
     confirmReset: "Restaurar os dados originais da planilha? As alterações manuais serão perdidas.",
-    waCopied: "Resumo copiado para a área de transferência."
+    waCopied: "✓ Resumo copiado para WhatsApp",
+    jsonOk: "✓ Backup importado com sucesso",
+    jsonErr: "⚠️ Arquivo JSON inválido"
   }
 };
 
@@ -913,6 +1150,7 @@ var INITIAL_DATA = [
 ];
 
 var STORAGE_KEY = "ddc_fransalou_v1";
+var COMMISSIONS_KEY = "ddc_fransalou_commissions_v1";
 var SETTINGS_KEY = "ddc_fransalou_settings_v1";
 
 function safeReadJSON(key, fallback) {
@@ -920,7 +1158,7 @@ function safeReadJSON(key, fallback) {
     var raw = localStorage.getItem(key);
     if (!raw) return fallback;
     var parsed = JSON.parse(raw);
-    return parsed || fallback;
+    return parsed !== null ? parsed : fallback;
   } catch (e) {
     return fallback;
   }
@@ -928,6 +1166,9 @@ function safeReadJSON(key, fallback) {
 
 var loadedRecords = safeReadJSON(STORAGE_KEY, INITIAL_DATA);
 var records = Array.isArray(loadedRecords) ? loadedRecords : INITIAL_DATA.slice();
+
+var loadedCommissions = safeReadJSON(COMMISSIONS_KEY, []);
+var commissions = Array.isArray(loadedCommissions) ? loadedCommissions : [];
 
 var loadedSettings = safeReadJSON(SETTINGS_KEY, {});
 var settings = {
@@ -939,13 +1180,39 @@ var settings = {
 
 var selectedYear = "2026";
 var savedBadgeTimer = null;
+var toastTimer = null;
 
 function t(key) {
   return (I18N[settings.lang] && I18N[settings.lang][key]) || I18N.es[key] || key;
 }
 
+function escapeHTML(str) {
+  if (str === null || str === undefined) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function showToast(msg) {
+  var el = document.getElementById("toastMsg");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function() {
+    el.classList.remove("show");
+  }, 2600);
+}
+
 function saveRecords() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (e) {}
+}
+
+function saveCommissions() {
+  try { localStorage.setItem(COMMISSIONS_KEY, JSON.stringify(commissions)); } catch (e) {}
 }
 
 function saveSettings() {
@@ -992,7 +1259,7 @@ function applyTheme() {
   }
 }
 
-function syncAllInputsFromSettings() {
+function syncAllInputsFromSettings(skipFxInput) {
   var cfgLang = document.getElementById("cfgLang");
   var cfgCurrency = document.getElementById("cfgCurrency");
   var cfgFxRate = document.getElementById("cfgFxRate");
@@ -1005,50 +1272,60 @@ function syncAllInputsFromSettings() {
 
   if (cfgLang) cfgLang.value = settings.lang;
   if (cfgCurrency) cfgCurrency.value = settings.currency;
-  if (cfgFxRate) cfgFxRate.value = settings.fxRate;
+  if (cfgFxRate && !skipFxInput) cfgFxRate.value = settings.fxRate;
   if (fxRateBox) fxRateBox.style.display = settings.currency === "ARS" ? "none" : "block";
 
   if (drawerLang) drawerLang.value = settings.lang;
   if (drawerCurrency) drawerCurrency.value = settings.currency;
-  if (drawerFxRate) drawerFxRate.value = settings.fxRate;
+  if (drawerFxRate && !skipFxInput) drawerFxRate.value = settings.fxRate;
   if (drawerFxBox) drawerFxBox.style.display = settings.currency === "ARS" ? "none" : "block";
 }
 
-function applyAndRefreshAll(notify) {
+function applyAndRefreshAll(notify, skipFxInput) {
   saveSettings();
-  syncAllInputsFromSettings();
+  syncAllInputsFromSettings(skipFxInput);
   applyTheme();
   applyTranslations();
   renderAll();
+  renderCommissions();
+  updateCommPreview();
   updateSimulador();
   if (notify) showSavedIndicator();
 }
 
 function setTheme(themeVal) {
   settings.theme = themeVal;
-  applyAndRefreshAll(true);
+  applyAndRefreshAll(true, false);
 }
 
 function updateSettings() {
   settings.lang = document.getElementById("cfgLang").value;
   settings.currency = document.getElementById("cfgCurrency").value;
-  settings.fxRate = Math.max(0.0001, Number(document.getElementById("cfgFxRate").value || 1));
-  applyAndRefreshAll(true);
+  var rawFx = Number(document.getElementById("cfgFxRate").value);
+  if (rawFx > 0) {
+    settings.fxRate = rawFx;
+  }
+  applyAndRefreshAll(true, true);
 }
 
 function syncFromDrawer(field) {
   if (field === "lang") {
     settings.lang = document.getElementById("drawerLang").value;
+    applyAndRefreshAll(true, false);
   } else if (field === "currency") {
     settings.currency = document.getElementById("drawerCurrency").value;
+    applyAndRefreshAll(true, false);
   } else if (field === "fxRate") {
-    settings.fxRate = Math.max(0.0001, Number(document.getElementById("drawerFxRate").value || 1));
+    var rawFx = Number(document.getElementById("drawerFxRate").value);
+    if (rawFx > 0) {
+      settings.fxRate = rawFx;
+      applyAndRefreshAll(true, true);
+    }
   }
-  applyAndRefreshAll(true);
 }
 
 function openConfigDrawer() {
-  syncAllInputsFromSettings();
+  syncAllInputsFromSettings(false);
   applyTheme();
   var backdrop = document.getElementById("drawerBackdrop");
   var drawer = document.getElementById("configDrawer");
@@ -1086,12 +1363,12 @@ function toggleConfigMenu(ev) {
 }
 
 function applyAndCloseDrawer() {
-  applyAndRefreshAll(true);
+  applyAndRefreshAll(true, false);
   closeConfigDrawer();
 }
 
 function initSettingsUI() {
-  syncAllInputsFromSettings();
+  syncAllInputsFromSettings(false);
   applyTheme();
   applyTranslations();
 }
@@ -1102,6 +1379,14 @@ function calcDDC(desde, hasta) {
   if (isNaN(d1.getTime()) || isNaN(d2.getTime())) return 0;
   var diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
   return diff > 0 ? diff : 0;
+}
+
+function calcCommissionAmounts(c) {
+  var base = Number(c.montoBase || 0);
+  var pct = Number(c.porcentaje || 0);
+  var bruta = base * (pct / 100);
+  var neta = c.modalidad === "NETO" ? bruta : bruta * 0.83;
+  return { bruta: bruta, neta: neta };
 }
 
 function fmtMoney(arsAmount) {
@@ -1125,10 +1410,25 @@ function fmtDate(iso) {
   return parts[2] + "/" + parts[1] + "/" + parts[0].slice(2);
 }
 
+function compareByMonthAndDate(a, b, dateField) {
+  if (Number(a.year) !== Number(b.year)) return Number(a.year) - Number(b.year);
+  var mA = MONTH_ORDER[a.mesCobro] || 99;
+  var mB = MONTH_ORDER[b.mesCobro] || 99;
+  if (mA !== mB) return mA - mB;
+  var dA = a[dateField] || "";
+  var dB = b[dateField] || "";
+  return dA.localeCompare(dB);
+}
+
 function renderAll() {
-  var filtered = selectedYear === "ALL"
-    ? records
-    : records.filter(function(r) { return String(r.year) === selectedYear; });
+  var filtered = (selectedYear === "ALL"
+    ? records.slice()
+    : records.filter(function(r) { return String(r.year) === selectedYear; })
+  ).sort(function(a, b) { return compareByMonthAndDate(a, b, "desde"); });
+
+  var filteredComm = selectedYear === "ALL"
+    ? commissions
+    : commissions.filter(function(c) { return String(c.year) === selectedYear; });
 
   var groups = {};
   var groupOrder = [];
@@ -1170,12 +1470,12 @@ function renderAll() {
       mesCorreccion += Number(item.correccion || 0);
 
       rowsHTML += "<tr>" +
-        "<td><strong>" + (item.cliente || "") + "</strong><br><span style=\"color:var(--muted);font-size:0.7rem;\">NI: " + (item.ni || "-") + "</span></td>" +
+        "<td><strong>" + escapeHTML(item.cliente || "") + "</strong><br><span style="color:var(--muted);font-size:0.7rem;">NI: " + escapeHTML(item.ni || "-") + "</span></td>" +
         "<td>" + fmtDate(item.desde) + " → " + fmtDate(item.hasta) + "</td>" +
-        "<td class=\"num\"><strong>" + ddc + "</strong></td>" +
-        "<td class=\"num\">" + fmtMoney(totalDiaCampo) + "</td>" +
-        "<td class=\"num\">" + (bonoItem > 0 ? fmtMoney(bonoItem) : "-") + "</td>" +
-        "<td class=\"num\"><button type=\"button\" class=\"btn-danger\" onclick=\"deleteRecord(" + item.id + ")\" title=\"Eliminar\">✕</button></td>" +
+        "<td class="num"><strong>" + ddc + "</strong></td>" +
+        "<td class="num">" + fmtMoney(totalDiaCampo) + "</td>" +
+        "<td class="num">" + (bonoItem > 0 ? fmtMoney(bonoItem) : "-") + "</td>" +
+        "<td class="num"><button type="button" class="btn-danger" onclick="deleteRecord(" + Number(item.id) + ")" title="Eliminar">✕</button></td>" +
         "</tr>";
     });
 
@@ -1193,84 +1493,253 @@ function renderAll() {
     var card = document.createElement("div");
     card.className = "card";
     card.innerHTML =
-      "<div class=\"card-header\">" +
+      "<div class="card-header">" +
         "<div>" +
-          "<span class=\"card-title\">" + t("payLabel") + ": " + g.mesCobro + " " + g.year + "</span>" +
-          "<span style=\"font-size:0.75rem; color:var(--muted); display:block;\">" +
-            t("baseSalaryShort") + ": " + fmtMoney(sueldoBase) + " · " + t("dailyRateShort") + ": " + fmtMoney(jornalDia) + "/" + t("dayUnit") +
+          "<span class="card-title">" + escapeHTML(t("payLabel")) + ": " + escapeHTML(g.mesCobro) + " " + Number(g.year) + "</span>" +
+          "<span style="font-size:0.75rem; color:var(--muted); display:block;">" +
+            escapeHTML(t("baseSalaryShort")) + ": " + fmtMoney(sueldoBase) + " · " + escapeHTML(t("dailyRateShort")) + ": " + fmtMoney(jornalDia) + "/" + escapeHTML(t("dayUnit")) +
           "</span>" +
         "</div>" +
-        "<div style=\"display:flex; align-items:center; gap:8px;\">" +
-          "<span class=\"badge " + (todoCobrado ? "badge-cobrado" : "badge-pendiente") + "\">" +
-            (todoCobrado ? t("paidBadge") : t("pendingBadge")) +
+        "<div style="display:flex; align-items:center; gap:8px;">" +
+          "<span class="badge " + (todoCobrado ? "badge-cobrado" : "badge-pendiente") + "">" +
+            escapeHTML(todoCobrado ? t("paidBadge") : t("pendingBadge")) +
           "</span>" +
-          "<button type=\"button\" class=\"btn btn-secondary\" style=\"padding:4px 8px; font-size:0.72rem;\" onclick=\"toggleGroupStatus(" + g.year + ", '" + g.mesCobro + "')\">" +
-            t("toggleStatusBtn") +
+          "<button type="button" class="btn btn-secondary btn-sm" onclick="toggleGroupStatus(" + Number(g.year) + ", '" + escapeHTML(g.mesCobro) + "')">" +
+            escapeHTML(t("toggleStatusBtn")) +
           "</button>" +
         "</div>" +
       "</div>" +
-      "<div style=\"overflow-x:auto;\">" +
+      "<div style="overflow-x:auto;">" +
         "<table>" +
           "<thead>" +
             "<tr>" +
-              "<th>" + t("thClient") + "</th>" +
-              "<th>" + t("thPeriod") + "</th>" +
-              "<th class=\"num\">" + t("thDdc") + "</th>" +
-              "<th class=\"num\">" + t("thTotalDdc") + "</th>" +
-              "<th class=\"num\">" + t("thBda") + "</th>" +
+              "<th>" + escapeHTML(t("thClient")) + "</th>" +
+              "<th>" + escapeHTML(t("thPeriod")) + "</th>" +
+              "<th class="num">" + escapeHTML(t("thDdc")) + "</th>" +
+              "<th class="num">" + escapeHTML(t("thTotalDdc")) + "</th>" +
+              "<th class="num">" + escapeHTML(t("thBda")) + "</th>" +
               "<th></th>" +
             "</tr>" +
           "</thead>" +
           "<tbody>" + rowsHTML + "</tbody>" +
         "</table>" +
       "</div>" +
-      "<div class=\"liq-summary\">" +
-        "<div class=\"liq-item\"><span>" + t("sumTotalDays") + "</span><strong>" + mesDDC + " " + t("daysUnit") + "</strong></div>" +
-        "<div class=\"liq-item\"><span>" + t("sumTotalBruto") + "</span><strong>" + fmtMoney(mesTotalCampo) + "</strong></div>" +
-        "<div class=\"liq-item\"><span>" + t("sumPocketNormal") + " (-17%)</span><strong style=\"color:var(--info);\">" + fmtMoney(netoNormal) + "</strong></div>" +
-        "<div class=\"liq-item\"><span>" + t("sumPocketBda") + " (-17%)</span><strong style=\"color:var(--success);\">" + (mesBonoBruto > 0 ? fmtMoney(netoConBda) : "N/A") + "</strong></div>" +
+      "<div class="liq-summary">" +
+        "<div class="liq-item"><span>" + escapeHTML(t("sumTotalDays")) + "</span><strong>" + mesDDC + " " + escapeHTML(t("daysUnit")) + "</strong></div>" +
+        "<div class="liq-item"><span>" + escapeHTML(t("sumTotalBruto")) + "</span><strong>" + fmtMoney(mesTotalCampo) + "</strong></div>" +
+        "<div class="liq-item"><span>" + escapeHTML(t("sumPocketNormal")) + " (-17%)</span><strong style="color:var(--info);">" + fmtMoney(netoNormal) + "</strong></div>" +
+        "<div class="liq-item"><span>" + escapeHTML(t("sumPocketBda")) + " (-17%)</span><strong style="color:var(--success);">" + (mesBonoBruto > 0 ? fmtMoney(netoConBda) : "N/A") + "</strong></div>" +
       "</div>";
     container.appendChild(card);
   });
 
   if (filtered.length === 0) {
-    container.innerHTML = "<div class=\"card\"><p style=\"color:var(--muted);\">" + t("noRecords") + " " + selectedYear + ".</p></div>";
+    container.innerHTML = "<div class="card"><p style="color:var(--muted);">" + escapeHTML(t("noRecords")) + " " + escapeHTML(selectedYear) + ".</p></div>";
   }
+
+  var totalCommBruto = 0;
+  var totalCommNeto = 0;
+  filteredComm.forEach(function(c) {
+    var calc = calcCommissionAmounts(c);
+    totalCommBruto += calc.bruta;
+    totalCommNeto += calc.neta;
+  });
 
   var yearLabel = selectedYear === "ALL" ? t("allYears") : selectedYear;
   document.getElementById("kpiGrid").innerHTML =
-    "<div class=\"kpi-card\">" +
-      "<div class=\"label\">" + t("kpiDays") + " (" + yearLabel + ")</div>" +
-      "<div class=\"value\">" + totalDDC + " " + t("daysUnit") + "</div>" +
-      "<div class=\"sub\">" + filtered.length + " " + t("kpiOps") + "</div>" +
+    "<div class="kpi-card">" +
+      "<div class="label">" + escapeHTML(t("kpiDays")) + " (" + escapeHTML(yearLabel) + ")</div>" +
+      "<div class="value">" + totalDDC + " " + escapeHTML(t("daysUnit")) + "</div>" +
+      "<div class="sub">" + filtered.length + " " + escapeHTML(t("kpiOps")) + "</div>" +
     "</div>" +
-    "<div class=\"kpi-card\">" +
-      "<div class=\"label\">" + t("kpiDdcBruto") + "</div>" +
-      "<div class=\"value\">" + fmtMoney(totalJornalesBruto) + "</div>" +
-      "<div class=\"sub\">" + t("kpiDdcSub") + "</div>" +
+    "<div class="kpi-card">" +
+      "<div class="label">" + escapeHTML(t("kpiDdcBruto")) + "</div>" +
+      "<div class="value">" + fmtMoney(totalJornalesBruto) + "</div>" +
+      "<div class="sub">" + escapeHTML(t("kpiDdcSub")) + "</div>" +
     "</div>" +
-    "<div class=\"kpi-card\">" +
-      "<div class=\"label\">" + t("kpiBdaBruto") + "</div>" +
-      "<div class=\"value\">" + fmtMoney(totalBonosBruto) + "</div>" +
-      "<div class=\"sub\">" + t("kpiBdaSub") + "</div>" +
+    "<div class="kpi-card">" +
+      "<div class="label">" + escapeHTML(t("kpiBdaAndComm")) + "</div>" +
+      "<div class="value">" + fmtMoney(totalBonosBruto + totalCommBruto) + "</div>" +
+      "<div class="sub">" + escapeHTML(t("kpiBdaSub")) + "</div>" +
     "</div>" +
-    "<div class=\"kpi-card\">" +
-      "<div class=\"label\">" + t("kpiPocket") + "</div>" +
-      "<div class=\"value\" style=\"color:var(--success);\">" + fmtMoney(totalBolsillo) + "</div>" +
-      "<div class=\"sub\">" + t("kpiPocketSub") + "</div>" +
+    "<div class="kpi-card">" +
+      "<div class="label">" + escapeHTML(t("kpiPocket")) + "</div>" +
+      "<div class="value" style="color:var(--success);">" + fmtMoney(totalBolsillo + totalCommNeto) + "</div>" +
+      "<div class="sub">" + escapeHTML(t("kpiPocketSub")) + "</div>" +
     "</div>";
+}
+
+function renderCommissions() {
+  var container = document.getElementById("comisionesListContainer");
+  if (!container) return;
+
+  var filtered = (selectedYear === "ALL"
+    ? commissions.slice()
+    : commissions.filter(function(c) { return String(c.year) === selectedYear; })
+  ).sort(function(a, b) { return compareByMonthAndDate(a, b, "fecha"); });
+
+  container.innerHTML = "";
+
+  if (filtered.length === 0) {
+    container.innerHTML = "<div class="card"><p style="color:var(--muted);">" + escapeHTML(t("commNoRecords")) + " " + escapeHTML(selectedYear) + ".</p></div>";
+    return;
+  }
+
+  var groups = {};
+  var groupOrder = [];
+  filtered.forEach(function(c) {
+    var key = c.year + "-" + c.mesCobro;
+    if (!groups[key]) {
+      groups[key] = { year: c.year, mesCobro: c.mesCobro, items: [] };
+      groupOrder.push(key);
+    }
+    groups[key].items.push(c);
+  });
+
+  groupOrder.forEach(function(key) {
+    var g = groups[key];
+    var todoCobrado = g.items.every(function(i) { return i.estado === "COBRADO"; });
+    var sumBase = 0;
+    var sumBruta = 0;
+    var sumNeta = 0;
+    var rowsHTML = "";
+
+    g.items.forEach(function(item) {
+      var calc = calcCommissionAmounts(item);
+      sumBase += Number(item.montoBase || 0);
+      sumBruta += calc.bruta;
+      sumNeta += calc.neta;
+
+      rowsHTML += "<tr>" +
+        "<td><strong>" + escapeHTML(item.cliente || "") + "</strong><br><span style="color:var(--muted);font-size:0.72rem;">" + escapeHTML(item.trabajo || "") + " · " + fmtDate(item.fecha) + (item.notas ? " (" + escapeHTML(item.notas) + ")" : "") + "</span></td>" +
+        "<td class="num">" + fmtMoney(item.montoBase) + "</td>" +
+        "<td class="num"><strong>" + Number(item.porcentaje || 0) + "%</strong></td>" +
+        "<td class="num">" + fmtMoney(calc.bruta) + "</td>" +
+        "<td class="num"><strong style="color:var(--success);">" + fmtMoney(calc.neta) + "</strong><br><span style="color:var(--muted);font-size:0.68rem;">" + (item.modalidad === "NETO" ? "Neto" : "-17%") + "</span></td>" +
+        "<td class="num"><button type="button" class="btn-danger" onclick="deleteCommission(" + Number(item.id) + ")" title="Eliminar">✕</button></td>" +
+        "</tr>";
+    });
+
+    var card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML =
+      "<div class="card-header">" +
+        "<div>" +
+          "<span class="card-title">💼 " + escapeHTML(t("commGroupTitle")) + ": " + escapeHTML(g.mesCobro) + " " + Number(g.year) + "</span>" +
+        "</div>" +
+        "<div style="display:flex; align-items:center; gap:8px;">" +
+          "<span class="badge " + (todoCobrado ? "badge-cobrado" : "badge-pendiente") + "">" +
+            escapeHTML(todoCobrado ? t("paidBadge") : t("pendingBadge")) +
+          "</span>" +
+          "<button type="button" class="btn btn-secondary btn-sm" onclick="toggleCommissionGroupStatus(" + Number(g.year) + ", '" + escapeHTML(g.mesCobro) + "')">" +
+            escapeHTML(t("toggleStatusBtn")) +
+          "</button>" +
+        "</div>" +
+      "</div>" +
+      "<div style="overflow-x:auto;">" +
+        "<table>" +
+          "<thead>" +
+            "<tr>" +
+              "<th>" + escapeHTML(t("commThWork")) + "</th>" +
+              "<th class="num">" + escapeHTML(t("commThBase")) + "</th>" +
+              "<th class="num">" + escapeHTML(t("commThPct")) + "</th>" +
+              "<th class="num">" + escapeHTML(t("commThGross")) + "</th>" +
+              "<th class="num">" + escapeHTML(t("commThNet")) + "</th>" +
+              "<th></th>" +
+            "</tr>" +
+          "</thead>" +
+          "<tbody>" + rowsHTML + "</tbody>" +
+        "</table>" +
+      "</div>" +
+      "<div class="liq-summary">" +
+        "<div class="liq-item"><span>" + escapeHTML(t("commSumCount")) + "</span><strong>" + g.items.length + "</strong></div>" +
+        "<div class="liq-item"><span>" + escapeHTML(t("commSumBase")) + "</span><strong>" + fmtMoney(sumBase) + "</strong></div>" +
+        "<div class="liq-item"><span>" + escapeHTML(t("commSumGross")) + "</span><strong style="color:var(--info);">" + fmtMoney(sumBruta) + "</strong></div>" +
+        "<div class="liq-item"><span>" + escapeHTML(t("commSumNet")) + "</span><strong style="color:var(--success);">" + fmtMoney(sumNeta) + "</strong></div>" +
+      "</div>";
+    container.appendChild(card);
+  });
+}
+
+function updateCommPreview() {
+  var box = document.getElementById("commLivePreview");
+  if (!box) return;
+  var base = Number(document.getElementById("cMontoBase").value || 0);
+  var pct = Number(document.getElementById("cPorcentaje").value || 0);
+  var mod = document.getElementById("cModalidad").value;
+  var calc = calcCommissionAmounts({ montoBase: base, porcentaje: pct, modalidad: mod });
+  box.innerHTML =
+    "<span>" + escapeHTML(t("commPreviewGross")) + ": <strong>" + fmtMoney(calc.bruta) + "</strong></span>" +
+    "<span>" + escapeHTML(t("commPreviewNet")) + ": <strong style="color:var(--success);">" + fmtMoney(calc.neta) + "</strong></span>";
+}
+
+["cMontoBase", "cPorcentaje", "cModalidad"].forEach(function(id) {
+  var el = document.getElementById(id);
+  if (el) el.addEventListener("input", updateCommPreview);
+  if (el) el.addEventListener("change", updateCommPreview);
+});
+
+document.getElementById("comisionForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  var nueva = {
+    id: Date.now(),
+    year: Number(document.getElementById("cYear").value),
+    mesCobro: document.getElementById("cMesCobro").value,
+    cliente: document.getElementById("cCliente").value.trim(),
+    trabajo: document.getElementById("cTrabajo").value.trim(),
+    fecha: document.getElementById("cFecha").value,
+    montoBase: Number(document.getElementById("cMontoBase").value || 0),
+    porcentaje: Number(document.getElementById("cPorcentaje").value || 0),
+    modalidad: document.getElementById("cModalidad").value,
+    estado: document.getElementById("cEstado").value,
+    notas: document.getElementById("cNotas").value.trim()
+  };
+  commissions.push(nueva);
+  saveCommissions();
+  selectedYear = String(nueva.year);
+  updateYearButtons();
+  renderAll();
+  renderCommissions();
+  e.target.reset();
+  document.getElementById("cYear").value = selectedYear !== "ALL" ? selectedYear : "2027";
+  document.getElementById("cPorcentaje").value = "3";
+  updateCommPreview();
+  showToast(t("commSavedToast"));
+});
+
+function deleteCommission(id) {
+  if (!confirm(t("confirmDelete"))) return;
+  commissions = commissions.filter(function(c) { return c.id !== id; });
+  saveCommissions();
+  renderAll();
+  renderCommissions();
+}
+
+function toggleCommissionGroupStatus(year, mesCobro) {
+  var target = commissions.filter(function(c) { return c.year === year && c.mesCobro === mesCobro; });
+  var nextState = target.every(function(c) { return c.estado === "COBRADO"; }) ? "PENDIENTE" : "COBRADO";
+  target.forEach(function(c) { c.estado = nextState; });
+  saveCommissions();
+  renderAll();
+  renderCommissions();
 }
 
 document.getElementById("salidaForm").addEventListener("submit", function(e) {
   e.preventDefault();
+  var desdeVal = document.getElementById("fDesde").value;
+  var hastaVal = document.getElementById("fHasta").value;
+  if (calcDDC(desdeVal, hastaVal) <= 0) {
+    showToast(t("errInvalidDates"));
+    return;
+  }
   var nuevo = {
     id: Date.now(),
     year: Number(document.getElementById("fYear").value),
     mesCobro: document.getElementById("fMesCobro").value,
     cliente: document.getElementById("fCliente").value.trim(),
     ni: document.getElementById("fNI").value.trim(),
-    desde: document.getElementById("fDesde").value,
-    hasta: document.getElementById("fHasta").value,
+    desde: desdeVal,
+    hasta: hastaVal,
     sueldo: Number(document.getElementById("fSueldo").value),
     aplicaBono: document.getElementById("fAplicaBono").value === "SI",
     tarifaBono: Number(document.getElementById("fTarifaBono").value || 0),
@@ -1286,6 +1755,7 @@ document.getElementById("salidaForm").addEventListener("submit", function(e) {
   switchTab("liquidaciones");
   e.target.reset();
   updateYearButtons();
+  showToast(t("tripSavedToast"));
 });
 
 function deleteRecord(id) {
@@ -1320,10 +1790,10 @@ function updateSimulador() {
   var netoBda = (sueldoAjustado + totalDDC + totalBono) * (1 - desc);
 
   document.getElementById("simResult").innerHTML =
-    "<div class=\"liq-item\"><span>" + t("simResSalary") + "</span><strong>" + fmtMoney(sueldoAjustado) + "</strong></div>" +
-    "<div class=\"liq-item\"><span>" + t("simResDaily") + "</span><strong>" + fmtMoney(jornal) + "</strong></div>" +
-    "<div class=\"liq-item\"><span>" + t("simResNormal") + "</span><strong style=\"color:var(--info);\">" + fmtMoney(netoNormal) + "</strong></div>" +
-    "<div class=\"liq-item\"><span>" + t("simResBda") + "</span><strong style=\"color:var(--success);\">" + fmtMoney(netoBda) + "</strong></div>";
+    "<div class="liq-item"><span>" + escapeHTML(t("simResSalary")) + "</span><strong>" + fmtMoney(sueldoAjustado) + "</strong></div>" +
+    "<div class="liq-item"><span>" + escapeHTML(t("simResDaily")) + "</span><strong>" + fmtMoney(jornal) + "</strong></div>" +
+    "<div class="liq-item"><span>" + escapeHTML(t("simResNormal")) + "</span><strong style="color:var(--info);">" + fmtMoney(netoNormal) + "</strong></div>" +
+    "<div class="liq-item"><span>" + escapeHTML(t("simResBda")) + "</span><strong style="color:var(--success);">" + fmtMoney(netoBda) + "</strong></div>";
 }
 
 ["simSueldo", "simAumento", "simDias", "simBonoTarifa", "simBonoExcl", "simDesc"].forEach(function(id) {
@@ -1331,19 +1801,25 @@ function updateSimulador() {
 });
 
 function exportCSV() {
-  var headers = ["Año", "MesCobro", "Cliente", "NI", "Desde", "Hasta", "DDC", "SueldoBase_ARS", "Jornal_ARS", "TotalDDC_ARS", "BonoBDA_ARS", "Estado"];
+  var headers = ["Tipo", "Año", "MesCobro", "Cliente", "Detalle_NI", "Desde_Fecha", "Hasta", "DDC_o_Porcentaje", "Base_ARS", "Jornal_ARS", "Bruto_ARS", "Neto_Est_ARS", "Estado"];
   var rows = records.map(function(r) {
     var ddc = calcDDC(r.desde, r.hasta);
-    var jornal = (Number(r.sueldo || 0) / 30).toFixed(2);
-    var totalDDC = (ddc * (Number(r.sueldo || 0) / 30)).toFixed(2);
+    var jornal = Number(r.sueldo || 0) / 30;
+    var totalDDC = ddc * jornal;
     var bono = r.aplicaBono ? Math.max(0, ddc - Number(r.diasExcluidos || 0)) * Number(r.tarifaBono || 0) : 0;
-    return [r.year, r.mesCobro, r.cliente, r.ni, r.desde, r.hasta, ddc, r.sueldo, jornal, totalDDC, bono, r.estado].join(";");
+    var neto = ((totalDDC + bono) * 0.83) + Number(r.correccion || 0);
+    return ["SALIDA_CAMPO", r.year, r.mesCobro, r.cliente, r.ni, r.desde, r.hasta, ddc + " d", r.sueldo, jornal.toFixed(2), (totalDDC + bono).toFixed(2), neto.toFixed(2), r.estado].join(";");
   });
-  var csvContent = "\uFEFF" + [headers.join(";")].concat(rows).join("\n");
+  var commRows = commissions.map(function(c) {
+    var calc = calcCommissionAmounts(c);
+    return ["COMISION", c.year, c.mesCobro, c.cliente, c.trabajo, c.fecha, "-", c.porcentaje + "%", c.montoBase, "-", calc.bruta.toFixed(2), calc.neta.toFixed(2), c.estado].join(";");
+  });
+  var csvContent = "﻿" + [headers.join(";")].concat(rows).concat(commRows).join("
+");
   var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "DIAS_DE_CAMPO_" + selectedYear + ".csv";
+  a.download = "DIAS_DE_CAMPO_Y_COMISIONES_" + selectedYear + ".csv";
   a.click();
 }
 
@@ -1351,6 +1827,10 @@ function copyWhatsApp() {
   var filtered = selectedYear === "ALL"
     ? records
     : records.filter(function(r) { return String(r.year) === selectedYear; });
+  var filteredComm = selectedYear === "ALL"
+    ? commissions
+    : commissions.filter(function(c) { return String(c.year) === selectedYear; });
+
   var totalDias = 0;
   var lines = ["*" + t("appTitle") + " (" + selectedYear + ")*"];
   filtered.forEach(function(r) {
@@ -1358,17 +1838,38 @@ function copyWhatsApp() {
     totalDias += ddc;
     lines.push("• " + r.mesCobro + ": " + r.cliente + " (" + fmtDate(r.desde) + "-" + fmtDate(r.hasta) + ") -> *" + ddc + " DDC* [" + r.estado + "]");
   });
-  lines.push("\n*TOTAL: " + totalDias + " " + t("daysUnit") + "*");
-  var text = lines.join("\n");
+  lines.push("
+*TOTAL DDC: " + totalDias + " " + t("daysUnit") + "*");
+
+  if (filteredComm.length > 0) {
+    var sumNetoComm = 0;
+    lines.push("
+*" + t("commGroupTitle").toUpperCase() + ":*");
+    filteredComm.forEach(function(c) {
+      var calc = calcCommissionAmounts(c);
+      sumNetoComm += calc.neta;
+      lines.push("• " + c.mesCobro + ": " + c.cliente + " - " + c.trabajo + " (" + c.porcentaje + "%) -> *" + fmtMoney(calc.neta) + "* [" + c.estado + "]");
+    });
+    lines.push("*TOTAL COMISIONES (NETO EST.): " + fmtMoney(sumNetoComm) + "*");
+  }
+
+  var text = lines.join("
+");
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(function() { alert(t("waCopied")); }).catch(function() { prompt("Copiar:", text); });
+    navigator.clipboard.writeText(text).then(function() { showToast(t("waCopied")); }).catch(function() { prompt("Copiar:", text); });
   } else {
     prompt("Copiar:", text);
   }
 }
 
 function exportJSON() {
-  var blob = new Blob([JSON.stringify({ records: records, settings: settings }, null, 2)], { type: "application/json" });
+  var payload = {
+    version: "5.0",
+    records: records,
+    commissions: commissions,
+    settings: settings
+  };
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "backup_dias_de_campo.json";
@@ -1386,6 +1887,10 @@ function importJSON(event) {
         records = parsed;
       } else if (parsed && Array.isArray(parsed.records)) {
         records = parsed.records;
+        if (Array.isArray(parsed.commissions)) {
+          commissions = parsed.commissions;
+          saveCommissions();
+        }
         if (parsed.settings) {
           settings.lang = parsed.settings.lang || settings.lang;
           settings.theme = parsed.settings.theme || settings.theme;
@@ -1397,9 +1902,10 @@ function importJSON(event) {
       }
       saveRecords();
       renderAll();
-      alert("OK");
+      renderCommissions();
+      showToast(t("jsonOk"));
     } catch (err) {
-      alert("JSON inválido");
+      showToast(t("jsonErr"));
     }
   };
   reader.readAsText(file);
@@ -1429,6 +1935,7 @@ function ensureYearOption(sel, yr) {
 function updateYearButtons() {
   var sel = document.getElementById("yearSelect");
   var fYearSel = document.getElementById("fYear");
+  var cYearSel = document.getElementById("cYear");
   var btns = document.querySelectorAll(".year-btn");
 
   if (selectedYear === "ALL") {
@@ -1436,12 +1943,16 @@ function updateYearButtons() {
   } else {
     ensureYearOption(sel, selectedYear);
     ensureYearOption(fYearSel, selectedYear);
+    ensureYearOption(cYearSel, selectedYear);
     if (sel) {
       sel.classList.remove("inactive");
       sel.value = selectedYear;
     }
     if (fYearSel) {
       fYearSel.value = selectedYear;
+    }
+    if (cYearSel && Number(selectedYear) >= 2026) {
+      cYearSel.value = selectedYear;
     }
   }
 
@@ -1456,6 +1967,7 @@ if (yearSelectEl) {
     selectedYear = this.value;
     updateYearButtons();
     renderAll();
+    renderCommissions();
   });
 }
 
@@ -1465,6 +1977,7 @@ for (var y = 0; y < yearBtns.length; y++) {
     selectedYear = this.getAttribute("data-year");
     updateYearButtons();
     renderAll();
+    renderCommissions();
   });
 }
 
@@ -1528,6 +2041,8 @@ window.addEventListener("beforeinstallprompt", function(e) {
 
 initSettingsUI();
 renderAll();
+renderCommissions();
+updateCommPreview();
 updateSimulador();
 </script>
 </body>

@@ -1,7 +1,7 @@
 {
-  "name": "Días de Campo · by Fran SaLou",
+  "name": "Días de Campo & Comisiones · by Fran SaLou",
   "short_name": "Días de Campo",
-  "description": "Control de liquidaciones, jornales y bonos de campo offline",
+  "description": "Control de liquidaciones, jornales, bonos y comisiones de campo offline",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

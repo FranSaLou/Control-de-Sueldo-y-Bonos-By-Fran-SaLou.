@@ -1,13 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#0f172a"/>
-  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#f59e0b" stroke-width="10" opacity="0.35"/>
-  <g transform="translate(0,-10)">
-    <path d="M128 286h256v18H128z" fill="#334155"/>
-    <circle cx="152" cy="295" r="22" fill="#1e293b" stroke="#f59e0b" stroke-width="6"/>
-    <circle cx="360" cy="295" r="22" fill="#1e293b" stroke="#f59e0b" stroke-width="6"/>
-    <path d="M170 250l34-68h104l34 68z" fill="#f59e0b"/>
-    <rect x="218" y="158" width="76" height="24" rx="8" fill="#fbbf24"/>
-  </g>
-  <text x="256" y="382" text-anchor="middle" fill="#f8fafc" font-family="Arial, sans-serif" font-weight="800" font-size="44" letter-spacing="2">DÍAS CAMPO</text>
-  <text x="256" y="424" text-anchor="middle" fill="#f59e0b" font-family="Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="3">FRAN SALOU</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bgGrad)" stroke="#334155" stroke-width="8"/>
+  <rect x="34" y="34" width="444" height="444" rx="92" fill="none" stroke="#f59e0b" stroke-width="4" stroke-opacity="0.35"/>
+
+  <rect x="92" y="108" width="276" height="284" rx="32" fill="#0b1120" stroke="#475569" stroke-width="8"/>
+  <path d="M92 140 C92 122 106 108 124 108 L336 108 C354 108 368 122 368 140 L368 176 L92 176 Z" fill="url(#amberGrad)"/>
+  <rect x="152" y="84" width="22" height="46" rx="11" fill="#f8fafc" stroke="#0f172a" stroke-width="4"/>
+  <rect x="286" y="84" width="22" height="46" rx="11" fill="#f8fafc" stroke="#0f172a" stroke-width="4"/>
+
+  <rect x="124" y="204" width="56" height="44" rx="10" fill="#1e293b"/>
+  <rect x="202" y="204" width="56" height="44" rx="10" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-width="3"/>
+  <rect x="280" y="204" width="56" height="44" rx="10" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-width="3"/>
+
+  <rect x="124" y="266" width="56" height="44" rx="10" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-width="3"/>
+  <rect x="202" y="266" width="56" height="44" rx="10" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-width="3"/>
+  <rect x="280" y="266" width="56" height="44" rx="10" fill="#1e293b"/>
+
+  <rect x="124" y="328" width="56" height="36" rx="9" fill="#1e293b"/>
+  <rect x="202" y="328" width="56" height="36" rx="9" fill="#1e293b"/>
+
+  <circle cx="356" cy="348" r="84" fill="#0b1120"/>
+  <circle cx="356" cy="348" r="74" fill="url(#emeraldGrad)" stroke="#ecfdf5" stroke-width="5"/>
+
+  <line x1="356" y1="296" x2="356" y2="400" stroke="#041511" stroke-width="11" stroke-linecap="round"/>
+  <path d="M380 322 C380 309 369 304 355 304 C339 304 331 312 331 323 C331 335 341 340 356 344 C372 348 382 354 382 368 C382 381 371 390 354 390 C338 390 329 382 329 370" fill="none" stroke="#041511" stroke-width="12" stroke-linecap="round"/>
 </svg>
