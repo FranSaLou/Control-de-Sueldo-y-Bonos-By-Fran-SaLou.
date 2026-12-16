@@ -224,6 +224,56 @@
       display: inline-block; margin-top: 8px; font-size: 0.78rem; color: var(--success); font-weight: 600;
     }
 
+        .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .chart-controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 640px) {
+      .chart-controls {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .chart-canvas-wrap {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      overflow-x: auto;
+    }
+    .chart-svg {
+      width: 100%;
+      min-width: 520px;
+      height: 270px;
+      display: block;
+    }
+    .chart-legend-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .chart-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
     .live-preview-box {
       background: var(--surface-2);
       border: 1px dashed var(--accent);
@@ -755,6 +805,17 @@ var I18N = {
     installText: "📲 <strong>Instalar App:</strong> Agregá Días de Campo a tu pantalla de inicio para usarla sin conexión.",
     installBtn: "Instalar",
     tabLiquidaciones: "📊 Liquidaciones por Mes",
+    chartTitle: "Gráfico Variable de Comparación",
+    chartSub: "Evaluá meses de mayor ingreso, días en campo o rendimiento por cliente según el año seleccionado.",
+    lblChartMetric: "Variable a Evaluar",
+    lblChartGroup: "Agrupar Por",
+    optChartIncome: "💰 Ingreso Estimado Total (Bolsillo + Comisiones)",
+    optChartDays: "📅 Días de Campo (DDC)",
+    optChartComm: "💼 Comisiones Netas (ARS)",
+    optGroupMonth: "Mes de Cobro",
+    optGroupClient: "Cliente / Operadora",
+    chartNoData: "No hay datos suficientes para graficar en el filtro actual.",
+    chartPeakLabel: "Pico máximo",
     tabComisiones: "💼 Comisiones (2027+)",
     tabCargar: "➕ Cargar Salida",
     tabSimulador: "🧮 Simulador Paritaria",
@@ -880,6 +941,17 @@ var I18N = {
     installText: "📲 <strong>Install App:</strong> Add Field Days to your home screen for offline access.",
     installBtn: "Install",
     tabLiquidaciones: "📊 Monthly Settlements",
+    chartTitle: "Variable Comparison Chart",
+    chartSub: "Compare top-earning months, field days, or client performance for the selected year.",
+    lblChartMetric: "Metric to Compare",
+    lblChartGroup: "Group By",
+    optChartIncome: "💰 Estimated Total Income (Take-Home + Comm.)",
+    optChartDays: "📅 Field Days (DDC)",
+    optChartComm: "💼 Net Commissions (ARS)",
+    optGroupMonth: "Payout Month",
+    optGroupClient: "Client / Operator",
+    chartNoData: "Not enough data to plot for the current filter.",
+    chartPeakLabel: "Peak",
     tabComisiones: "💼 Commissions (2027+)",
     tabCargar: "➕ Log Field Trip",
     tabSimulador: "🧮 Salary Simulator",
@@ -1005,6 +1077,17 @@ var I18N = {
     installText: "📲 <strong>Instalar App:</strong> Adicione Dias de Campo à tela inicial para usar offline.",
     installBtn: "Instalar",
     tabLiquidaciones: "📊 Liquidações por Mês",
+    chartTitle: "Gráfico Variável de Comparação",
+    chartSub: "Avalie meses de maior faturamento, dias de campo ou desempenho por cliente no ano selecionado.",
+    lblChartMetric: "Variável de Análise",
+    lblChartGroup: "Agrupar Por",
+    optChartIncome: "💰 Receita Líquida Est. (Líquido + Comissões)",
+    optChartDays: "📅 Dias de Campo (DDC)",
+    optChartComm: "💼 Comissões Líquidas (ARS)",
+    optGroupMonth: "Mês de Pagamento",
+    optGroupClient: "Cliente / Operadora",
+    chartNoData: "Sem dados suficientes para exibir no filtro atual.",
+    chartPeakLabel: "Pico",
     tabComisiones: "💼 Comissões (2027+)",
     tabCargar: "➕ Lançar Saída",
     tabSimulador: "🧮 Simulador Reajuste",
@@ -1472,6 +1555,260 @@ function compareByMonthAndDate(a, b, dateField) {
   return dA.localeCompare(dB);
 }
 
+var chartState = {
+  metric: "income",
+  groupBy: "month"
+};
+
+function setChartConfig() {
+  var mSel = document.getElementById("chartMetricSelect");
+  var gSel = document.getElementById("chartGroupSelect");
+  if (mSel) chartState.metric = mSel.value;
+  if (gSel) chartState.groupBy = gSel.value;
+  renderComparisonChart();
+}
+
+function formatChartMetricValue(val, metric) {
+  if (metric === "days") {
+    return Number(val || 0) + " " + t("daysUnit");
+  }
+  return fmtMoney(val || 0);
+}
+
+function formatAxisCompact(val, metric) {
+  var n = Number(val || 0);
+  if (metric === "days") return String(Math.round(n));
+  var converted = settings.currency === "ARS" ? n : n / settings.fxRate;
+  if (Math.abs(converted) >= 1000000) {
+    return (converted / 1000000).toFixed(1) + "M";
+  }
+  if (Math.abs(converted) >= 1000) {
+    return Math.round(converted / 1000) + "k";
+  }
+  return String(Math.round(converted));
+}
+
+function buildComparisonSeries(filteredRecords, filteredComm) {
+  var buckets = {};
+
+  function ensureBucket(key, label, sortKey) {
+    if (!buckets[key]) {
+      buckets[key] = {
+        key: key,
+        label: label,
+        sortKey: sortKey,
+        days: 0,
+        incomeArs: 0,
+        commArs: 0
+      };
+    }
+    return buckets[key];
+  }
+
+  // Agrupar salidas por mes para calcular bolsillo mensual de forma consistente
+  var monthGroups = {};
+  filteredRecords.forEach(function(r) {
+    var mKey = r.year + "-" + r.mesCobro;
+    if (!monthGroups[mKey]) {
+      monthGroups[mKey] = {
+        year: Number(r.year),
+        mesCobro: r.mesCobro,
+        sueldo: Number(r.sueldo || 0),
+        ddc: 0,
+        bono: 0,
+        corr: 0,
+        items: []
+      };
+    }
+    var ddc = calcDDC(r.desde, r.hasta);
+    var bonoItem = r.aplicaBono ? Math.max(0, ddc - Number(r.diasExcluidos || 0)) * Number(r.tarifaBono || 0) : 0;
+    monthGroups[mKey].ddc += ddc;
+    monthGroups[mKey].bono += bonoItem;
+    monthGroups[mKey].corr += Number(r.correccion || 0);
+    monthGroups[mKey].items.push({ r: r, ddc: ddc, bonoItem: bonoItem });
+  });
+
+  if (chartState.groupBy === "month") {
+    Object.keys(monthGroups).forEach(function(mKey) {
+      var mg = monthGroups[mKey];
+      var jornal = mg.sueldo / 30;
+      var bruto = mg.sueldo + (mg.ddc * jornal) + mg.bono;
+      var bolsillo = (bruto * 0.83) + mg.corr;
+      var mOrder = MONTH_ORDER[mg.mesCobro] || 99;
+      var label = selectedYear === "ALL" ? (mg.mesCobro.slice(0, 3) + " " + String(mg.year).slice(2)) : mg.mesCobro.slice(0, 3);
+      var b = ensureBucket(mKey, label, mg.year * 100 + mOrder);
+      b.days += mg.ddc;
+      b.incomeArs += bolsillo;
+    });
+
+    filteredComm.forEach(function(c) {
+      var mKey = c.year + "-" + c.mesCobro;
+      var mOrder = MONTH_ORDER[c.mesCobro] || 99;
+      var label = selectedYear === "ALL" ? (c.mesCobro.slice(0, 3) + " " + String(c.year).slice(2)) : c.mesCobro.slice(0, 3);
+      var b = ensureBucket(mKey, label, Number(c.year) * 100 + mOrder);
+      var calc = calcCommissionAmounts(c);
+      b.commArs += calc.netaArs;
+      b.incomeArs += calc.netaArs;
+    });
+  } else {
+    // Agrupar por Cliente / Operadora
+    Object.keys(monthGroups).forEach(function(mKey) {
+      var mg = monthGroups[mKey];
+      var jornal = mg.sueldo / 30;
+      var totalMesBono = mg.bono || 1;
+      mg.items.forEach(function(it) {
+        var cli = (it.r.cliente || "Sin Cliente").trim();
+        var b = ensureBucket("CLI:" + cli.toUpperCase(), cli, 0);
+        b.days += it.ddc;
+        var ddcNeto = (it.ddc * jornal) * 0.83;
+        var bonoNeto = mg.bono > 0 ? ((it.bonoItem / totalMesBono) * mg.bono) * 0.83 : 0;
+        b.incomeArs += ddcNeto + bonoNeto;
+      });
+    });
+
+    filteredComm.forEach(function(c) {
+      var cli = (c.cliente || "Sin Cliente").trim();
+      var b = ensureBucket("CLI:" + cli.toUpperCase(), cli, 0);
+      var calc = calcCommissionAmounts(c);
+      b.commArs += calc.netaArs;
+      b.incomeArs += calc.netaArs;
+    });
+  }
+
+  var list = Object.keys(buckets).map(function(k) {
+    var item = buckets[k];
+    var value = 0;
+    if (chartState.metric === "days") value = item.days;
+    else if (chartState.metric === "comm") value = item.commArs;
+    else value = item.incomeArs;
+    return {
+      key: item.key,
+      label: item.label,
+      sortKey: item.sortKey,
+      value: value
+    };
+  });
+
+  if (chartState.groupBy === "month") {
+    list.sort(function(a, b) { return a.sortKey - b.sortKey; });
+  } else {
+    list.sort(function(a, b) { return b.value - a.value; });
+    list = list.slice(0, 8);
+  }
+
+  return list;
+}
+
+function renderComparisonChart() {
+  var wrap = document.getElementById("comparisonChartContainer");
+  if (!wrap) return;
+
+  var filteredRecords = selectedYear === "ALL"
+    ? records.slice()
+    : records.filter(function(r) { return String(r.year) === selectedYear; });
+
+  var filteredComm = selectedYear === "ALL"
+    ? commissions.slice()
+    : commissions.filter(function(c) { return String(c.year) === selectedYear; });
+
+  var series = buildComparisonSeries(filteredRecords, filteredComm);
+  var nonZero = series.filter(function(d) { return d.value > 0; });
+
+  var cardHTML =
+    "<div class=\"chart-card\">" +
+      "<div class=\"card-header\">" +
+        "<div>" +
+          "<span class=\"card-title\">📈 " + escapeHTML(t("chartTitle")) + "</span>" +
+          "<span style=\"font-size:0.75rem; color:var(--muted); display:block;\">" + escapeHTML(t("chartSub")) + "</span>" +
+        "</div>" +
+      "</div>" +
+      "<div class=\"chart-controls\">" +
+        "<div>" +
+          "<label>" + escapeHTML(t("lblChartMetric")) + "</label>" +
+          "<select id=\"chartMetricSelect\" onchange=\"setChartConfig()\">" +
+            "<option value=\"income\"" + (chartState.metric === "income" ? " selected" : "") + ">" + escapeHTML(t("optChartIncome")) + "</option>" +
+            "<option value=\"days\"" + (chartState.metric === "days" ? " selected" : "") + ">" + escapeHTML(t("optChartDays")) + "</option>" +
+            "<option value=\"comm\"" + (chartState.metric === "comm" ? " selected" : "") + ">" + escapeHTML(t("optChartComm")) + "</option>" +
+          "</select>" +
+        "</div>" +
+        "<div>" +
+          "<label>" + escapeHTML(t("lblChartGroup")) + "</label>" +
+          "<select id=\"chartGroupSelect\" onchange=\"setChartConfig()\">" +
+            "<option value=\"month\"" + (chartState.groupBy === "month" ? " selected" : "") + ">" + escapeHTML(t("optGroupMonth")) + "</option>" +
+            "<option value=\"client\"" + (chartState.groupBy === "client" ? " selected" : "") + ">" + escapeHTML(t("optGroupClient")) + "</option>" +
+          "</select>" +
+        "</div>" +
+      "</div>";
+
+  if (!series.length || !nonZero.length) {
+    cardHTML += "<div class=\"chart-canvas-wrap\"><p style=\"color:var(--muted); font-size:0.84rem;\">" + escapeHTML(t("chartNoData")) + "</p></div></div>";
+    wrap.innerHTML = cardHTML;
+    return;
+  }
+
+  var maxVal = Math.max.apply(null, series.map(function(d) { return d.value; }));
+  if (maxVal <= 0) maxVal = 1;
+
+  var peakItem = series.reduce(function(best, cur) {
+    return cur.value > best.value ? cur : best;
+  }, series[0]);
+
+  var svgW = Math.max(540, series.length * 76 + 70);
+  var svgH = 260;
+  var padLeft = 52;
+  var padRight = 20;
+  var padTop = 28;
+  var padBottom = 42;
+  var plotW = svgW - padLeft - padRight;
+  var plotH = svgH - padTop - padBottom;
+
+  var gridLines = "";
+  for (var g = 0; g <= 4; g++) {
+    var ratio = g / 4;
+    var yPos = padTop + plotH - (ratio * plotH);
+    var axisVal = maxVal * ratio;
+    gridLines +=
+      "<line x1=\"" + padLeft + "\" y1=\"" + yPos.toFixed(1) + "\" x2=\"" + (svgW - padRight) + "\" y2=\"" + yPos.toFixed(1) + "\" stroke=\"rgba(148,163,184,0.2)\" stroke-dasharray=\"4,4\" />" +
+      "<text x=\"" + (padLeft - 8) + "\" y=\"" + (yPos + 4).toFixed(1) + "\" text-anchor=\"end\" fill=\"#94a3b8\" font-size=\"10.5\">" + escapeHTML(formatAxisCompact(axisVal, chartState.metric)) + "</text>";
+  }
+
+  var step = plotW / series.length;
+  var barW = Math.min(44, Math.max(22, step * 0.56));
+  var barsSvg = "";
+
+  series.forEach(function(item, idx) {
+    var hRatio = Math.max(0, item.value / maxVal);
+    var barH = Math.round(hRatio * plotH);
+    var xCenter = padLeft + idx * step + step / 2;
+    var xBar = xCenter - barW / 2;
+    var yBar = padTop + plotH - barH;
+    var isPeak = item.key === peakItem.key && item.value > 0;
+    var fillColor = isPeak ? "#10b981" : (chartState.metric === "days" ? "#38bdf8" : "#f59e0b");
+    var shortVal = chartState.metric === "days" ? String(item.value) : formatAxisCompact(item.value, chartState.metric);
+
+    barsSvg +=
+      "<rect x=\"" + xBar.toFixed(1) + "\" y=\"" + yBar.toFixed(1) + "\" width=\"" + barW.toFixed(1) + "\" height=\"" + barH + "\" rx=\"6\" fill=\"" + fillColor + "\" />" +
+      "<text x=\"" + xCenter.toFixed(1) + "\" y=\"" + Math.max(14, yBar - 6).toFixed(1) + "\" text-anchor=\"middle\" fill=\"#f8fafc\" font-size=\"10.5\" font-weight=\"700\">" + escapeHTML(shortVal) + "</text>" +
+      "<text x=\"" + xCenter.toFixed(1) + "\" y=\"" + (padTop + plotH + 16).toFixed(1) + "\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"10.5\">" + escapeHTML(item.label.slice(0, 12)) + "</text>";
+  });
+
+  var svgHTML =
+    "<div class=\"chart-canvas-wrap\">" +
+      "<svg class=\"chart-svg\" viewBox=\"0 0 " + svgW + " " + svgH + "\" role=\"img\" aria-label=\"" + escapeHTML(t("chartTitle")) + "\">" +
+        gridLines +
+        "<line x1=\"" + padLeft + "\" y1=\"" + (padTop + plotH) + "\" x2=\"" + (svgW - padRight) + "\" y2=\"" + (padTop + plotH) + "\" stroke=\"#475569\" stroke-width=\"1.2\" />" +
+        barsSvg +
+      "</svg>" +
+    "</div>" +
+    "<div class=\"chart-legend-bar\">" +
+      "<span class=\"chart-pill\">🏆 " + escapeHTML(t("chartPeakLabel")) + ": <strong>" + escapeHTML(peakItem.label) + "</strong> (" + escapeHTML(formatChartMetricValue(peakItem.value, chartState.metric)) + ")</span>" +
+      "<span>" + escapeHTML(selectedYear === "ALL" ? t("allYears") : selectedYear) + " · " + series.length + "</span>" +
+    "</div>";
+
+  cardHTML += svgHTML + "</div>";
+  wrap.innerHTML = cardHTML;
+}
+
 function renderAll() {
   var filtered = (selectedYear === "ALL"
     ? records.slice()
@@ -1499,7 +1836,7 @@ function renderAll() {
   var totalBolsillo = 0;
 
   var container = document.getElementById("tab-liquidaciones");
-  container.innerHTML = "";
+  container.innerHTML = "<div id=\"comparisonChartContainer\"></div>";
 
   groupOrder.forEach(function(key) {
     var g = groups[key];
@@ -1598,6 +1935,7 @@ function renderAll() {
   });
 
   var yearLabel = selectedYear === "ALL" ? t("allYears") : selectedYear;
+  renderComparisonChart();
   document.getElementById("kpiGrid").innerHTML =
     "<div class=\"kpi-card\">" +
       "<div class=\"label\">" + escapeHTML(t("kpiDays")) + " (" + escapeHTML(yearLabel) + ")</div>" +
