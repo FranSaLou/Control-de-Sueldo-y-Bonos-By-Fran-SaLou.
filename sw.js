@@ -1,4 +1,4 @@
-const CACHE_NAME = "ddc-fransalou-v5-0";
+const CACHE_NAME = "ddc-fransalou-v5-1";
 const ASSETS = [
   "./",
   "./index.html",
@@ -8,7 +8,7 @@ const ASSETS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {})
   );
   self.skipWaiting();
 });
@@ -25,7 +25,6 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
-  // Network-first for navigation / HTML so updates apply immediately without freezing
   if (event.request.mode === "navigate" || event.request.url.endsWith("index.html")) {
     event.respondWith(
       fetch(event.request)

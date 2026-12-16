@@ -237,7 +237,6 @@
       font-size: 0.84rem;
     }
 
-    /* Toast discreto en pantalla */
     .toast-msg {
       position: fixed;
       bottom: 20px;
@@ -268,7 +267,6 @@
       border-radius: 12px; margin-bottom: 16px; align-items: center; justify-content: space-between; gap: 12px;
     }
 
-    /* Menú Desplegable de Configuración */
     .drawer-backdrop {
       display: none;
       position: fixed;
@@ -354,7 +352,6 @@
   </div>
 </header>
 
-<!-- MENÚ LATERAL / DRAWER DE CONFIGURACIÓN -->
 <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeConfigDrawer()"></div>
 <aside class="drawer-panel" id="configDrawer" aria-label="Menú Configuración">
   <div class="drawer-head">
@@ -435,10 +432,8 @@
     <button type="button" class="tab-btn" data-tab="ajustes" data-i18n="tabAjustes">⚙️ Ajustes &amp; Datos</button>
   </div>
 
-  <!-- TAB 1: LIQUIDACIONES -->
   <div id="tab-liquidaciones" class="panel active"></div>
 
-  <!-- TAB 2: COMISIONES POR TRABAJO (2027+) -->
   <div id="tab-comisiones" class="panel">
     <div class="card">
       <div class="card-header">
@@ -532,7 +527,6 @@
     <div id="comisionesListContainer"></div>
   </div>
 
-  <!-- TAB 3: CARGAR SALIDA -->
   <div id="tab-cargar" class="panel">
     <div class="card">
       <div class="card-header"><span class="card-title" data-i18n="newTripTitle">Nueva Salida de Campo</span></div>
@@ -624,7 +618,6 @@
     </div>
   </div>
 
-  <!-- TAB 4: SIMULADOR -->
   <div id="tab-simulador" class="panel">
     <div class="card">
       <div class="card-header"><span class="card-title" data-i18n="simTitle">Simulador de Salida y Paritaria</span></div>
@@ -658,7 +651,6 @@
     </div>
   </div>
 
-  <!-- TAB 5: AJUSTES & DATOS -->
   <div id="tab-ajustes" class="panel">
     <div class="card">
       <div class="card-header"><span class="card-title" data-i18n="settingsTitle">Preferencias de la Aplicación</span></div>
@@ -1075,7 +1067,7 @@ var I18N = {
     btnWa: "📲 Copiar Resumo WhatsApp",
     btnJsonExp: "💾 Backup JSON",
     btnJsonImp: "📂 Importar JSON",
-    btnReloadApp: "⚡ Atualizar App (Limpar Cache)",
+    btnReloadApp: "⚡ Atualizar App (Limpiar Cache)",
     btnReset: "🔄 Restaurar Dados Originais",
     kpiDays: "Dias de Campo",
     kpiOps: "operações",
@@ -1470,12 +1462,12 @@ function renderAll() {
       mesCorreccion += Number(item.correccion || 0);
 
       rowsHTML += "<tr>" +
-        "<td><strong>" + escapeHTML(item.cliente || "") + "</strong><br><span style="color:var(--muted);font-size:0.7rem;">NI: " + escapeHTML(item.ni || "-") + "</span></td>" +
+        "<td><strong>" + escapeHTML(item.cliente || "") + "</strong><br><span style=\"color:var(--muted);font-size:0.7rem;\">NI: " + escapeHTML(item.ni || "-") + "</span></td>" +
         "<td>" + fmtDate(item.desde) + " → " + fmtDate(item.hasta) + "</td>" +
-        "<td class="num"><strong>" + ddc + "</strong></td>" +
-        "<td class="num">" + fmtMoney(totalDiaCampo) + "</td>" +
-        "<td class="num">" + (bonoItem > 0 ? fmtMoney(bonoItem) : "-") + "</td>" +
-        "<td class="num"><button type="button" class="btn-danger" onclick="deleteRecord(" + Number(item.id) + ")" title="Eliminar">✕</button></td>" +
+        "<td class=\"num\"><strong>" + ddc + "</strong></td>" +
+        "<td class=\"num\">" + fmtMoney(totalDiaCampo) + "</td>" +
+        "<td class=\"num\">" + (bonoItem > 0 ? fmtMoney(bonoItem) : "-") + "</td>" +
+        "<td class=\"num\"><button type=\"button\" class=\"btn-danger\" onclick=\"deleteRecord(" + Number(item.id) + ")\" title=\"Eliminar\">✕</button></td>" +
         "</tr>";
     });
 
@@ -1493,48 +1485,48 @@ function renderAll() {
     var card = document.createElement("div");
     card.className = "card";
     card.innerHTML =
-      "<div class="card-header">" +
+      "<div class=\"card-header\">" +
         "<div>" +
-          "<span class="card-title">" + escapeHTML(t("payLabel")) + ": " + escapeHTML(g.mesCobro) + " " + Number(g.year) + "</span>" +
-          "<span style="font-size:0.75rem; color:var(--muted); display:block;">" +
+          "<span class=\"card-title\">" + escapeHTML(t("payLabel")) + ": " + escapeHTML(g.mesCobro) + " " + Number(g.year) + "</span>" +
+          "<span style=\"font-size:0.75rem; color:var(--muted); display:block;\">" +
             escapeHTML(t("baseSalaryShort")) + ": " + fmtMoney(sueldoBase) + " · " + escapeHTML(t("dailyRateShort")) + ": " + fmtMoney(jornalDia) + "/" + escapeHTML(t("dayUnit")) +
           "</span>" +
         "</div>" +
-        "<div style="display:flex; align-items:center; gap:8px;">" +
-          "<span class="badge " + (todoCobrado ? "badge-cobrado" : "badge-pendiente") + "">" +
+        "<div style=\"display:flex; align-items:center; gap:8px;\">" +
+          "<span class=\"badge " + (todoCobrado ? "badge-cobrado" : "badge-pendiente") + "\">" +
             escapeHTML(todoCobrado ? t("paidBadge") : t("pendingBadge")) +
           "</span>" +
-          "<button type="button" class="btn btn-secondary btn-sm" onclick="toggleGroupStatus(" + Number(g.year) + ", '" + escapeHTML(g.mesCobro) + "')">" +
+          "<button type=\"button\" class=\"btn btn-secondary btn-sm\" onclick=\"toggleGroupStatus(" + Number(g.year) + ", '" + escapeHTML(g.mesCobro) + "')\">" +
             escapeHTML(t("toggleStatusBtn")) +
           "</button>" +
         "</div>" +
       "</div>" +
-      "<div style="overflow-x:auto;">" +
+      "<div style=\"overflow-x:auto;\">" +
         "<table>" +
           "<thead>" +
             "<tr>" +
               "<th>" + escapeHTML(t("thClient")) + "</th>" +
               "<th>" + escapeHTML(t("thPeriod")) + "</th>" +
-              "<th class="num">" + escapeHTML(t("thDdc")) + "</th>" +
-              "<th class="num">" + escapeHTML(t("thTotalDdc")) + "</th>" +
-              "<th class="num">" + escapeHTML(t("thBda")) + "</th>" +
+              "<th class=\"num\">" + escapeHTML(t("thDdc")) + "</th>" +
+              "<th class=\"num\">" + escapeHTML(t("thTotalDdc")) + "</th>" +
+              "<th class=\"num\">" + escapeHTML(t("thBda")) + "</th>" +
               "<th></th>" +
             "</tr>" +
           "</thead>" +
           "<tbody>" + rowsHTML + "</tbody>" +
         "</table>" +
       "</div>" +
-      "<div class="liq-summary">" +
-        "<div class="liq-item"><span>" + escapeHTML(t("sumTotalDays")) + "</span><strong>" + mesDDC + " " + escapeHTML(t("daysUnit")) + "</strong></div>" +
-        "<div class="liq-item"><span>" + escapeHTML(t("sumTotalBruto")) + "</span><strong>" + fmtMoney(mesTotalCampo) + "</strong></div>" +
-        "<div class="liq-item"><span>" + escapeHTML(t("sumPocketNormal")) + " (-17%)</span><strong style="color:var(--info);">" + fmtMoney(netoNormal) + "</strong></div>" +
-        "<div class="liq-item"><span>" + escapeHTML(t("sumPocketBda")) + " (-17%)</span><strong style="color:var(--success);">" + (mesBonoBruto > 0 ? fmtMoney(netoConBda) : "N/A") + "</strong></div>" +
+      "<div class=\"liq-summary\">" +
+        "<div class=\"liq-item\"><span>" + escapeHTML(t("sumTotalDays")) + "</span><strong>" + mesDDC + " " + escapeHTML(t("daysUnit")) + "</strong></div>" +
+        "<div class=\"liq-item\"><span>" + escapeHTML(t("sumTotalBruto")) + "</span><strong>" + fmtMoney(mesTotalCampo) + "</strong></div>" +
+        "<div class=\"liq-item\"><span>" + escapeHTML(t("sumPocketNormal")) + " (-17%)</span><strong style=\"color:var(--info);\">" + fmtMoney(netoNormal) + "</strong></div>" +
+        "<div class=\"liq-item\"><span>" + escapeHTML(t("sumPocketBda")) + " (-17%)</span><strong style=\"color:var(--success);\">" + (mesBonoBruto > 0 ? fmtMoney(netoConBda) : "N/A") + "</strong></div>" +
       "</div>";
     container.appendChild(card);
   });
 
   if (filtered.length === 0) {
-    container.innerHTML = "<div class="card"><p style="color:var(--muted);">" + escapeHTML(t("noRecords")) + " " + escapeHTML(selectedYear) + ".</p></div>";
+    container.innerHTML = "<div class=\"card\"><p style=\"color:var(--muted);\">" + escapeHTML(t("noRecords")) + " " + escapeHTML(selectedYear) + ".</p></div>";
   }
 
   var totalCommBruto = 0;
@@ -1547,25 +1539,25 @@ function renderAll() {
 
   var yearLabel = selectedYear === "ALL" ? t("allYears") : selectedYear;
   document.getElementById("kpiGrid").innerHTML =
-    "<div class="kpi-card">" +
-      "<div class="label">" + escapeHTML(t("kpiDays")) + " (" + escapeHTML(yearLabel) + ")</div>" +
-      "<div class="value">" + totalDDC + " " + escapeHTML(t("daysUnit")) + "</div>" +
-      "<div class="sub">" + filtered.length + " " + escapeHTML(t("kpiOps")) + "</div>" +
+    "<div class=\"kpi-card\">" +
+      "<div class=\"label\">" + escapeHTML(t("kpiDays")) + " (" + escapeHTML(yearLabel) + ")</div>" +
+      "<div class=\"value\">" + totalDDC + " " + escapeHTML(t("daysUnit")) + "</div>" +
+      "<div class=\"sub\">" + filtered.length + " " + escapeHTML(t("kpiOps")) + "</div>" +
     "</div>" +
-    "<div class="kpi-card">" +
-      "<div class="label">" + escapeHTML(t("kpiDdcBruto")) + "</div>" +
-      "<div class="value">" + fmtMoney(totalJornalesBruto) + "</div>" +
-      "<div class="sub">" + escapeHTML(t("kpiDdcSub")) + "</div>" +
+    "<div class=\"kpi-card\">" +
+      "<div class=\"label\">" + escapeHTML(t("kpiDdcBruto")) + "</div>" +
+      "<div class=\"value\">" + fmtMoney(totalJornalesBruto) + "</div>" +
+      "<div class=\"sub\">" + escapeHTML(t("kpiDdcSub")) + "</div>" +
     "</div>" +
-    "<div class="kpi-card">" +
-      "<div class="label">" + escapeHTML(t("kpiBdaAndComm")) + "</div>" +
-      "<div class="value">" + fmtMoney(totalBonosBruto + totalCommBruto) + "</div>" +
-      "<div class="sub">" + escapeHTML(t("kpiBdaSub")) + "</div>" +
+    "<div class=\"kpi-card\">" +
+      "<div class=\"label\">" + escapeHTML(t("kpiBdaAndComm")) + "</div>" +
+      "<div class=\"value\">" + fmtMoney(totalBonosBruto + totalCommBruto) + "</div>" +
+      "<div class=\"sub\">" + escapeHTML(t("kpiBdaSub")) + "</div>" +
     "</div>" +
-    "<div class="kpi-card">" +
-      "<div class="label">" + escapeHTML(t("kpiPocket")) + "</div>" +
-      "<div class="value" style="color:var(--success);">" + fmtMoney(totalBolsillo + totalCommNeto) + "</div>" +
-      "<div class="sub">" + escapeHTML(t("kpiPocketSub")) + "</div>" +
+    "<div class=\"kpi-card\">" +
+      "<div class=\"label\">" + escapeHTML(t("kpiPocket")) + "</div>" +
+      "<div class=\"value\" style=\"color:var(--success);\">" + fmtMoney(totalBolsillo + totalCommNeto) + "</div>" +
+      "<div class=\"sub\">" + escapeHTML(t("kpiPocketSub")) + "</div>" +
     "</div>";
 }
 
@@ -1581,7 +1573,7 @@ function renderCommissions() {
   container.innerHTML = "";
 
   if (filtered.length === 0) {
-    container.innerHTML = "<div class="card"><p style="color:var(--muted);">" + escapeHTML(t("commNoRecords")) + " " + escapeHTML(selectedYear) + ".</p></div>";
+    container.innerHTML = "<div class=\"card\"><p style=\"color:var(--muted);\">" + escapeHTML(t("commNoRecords")) + " " + escapeHTML(selectedYear) + ".</p></div>";
     return;
   }
 
@@ -1611,51 +1603,51 @@ function renderCommissions() {
       sumNeta += calc.neta;
 
       rowsHTML += "<tr>" +
-        "<td><strong>" + escapeHTML(item.cliente || "") + "</strong><br><span style="color:var(--muted);font-size:0.72rem;">" + escapeHTML(item.trabajo || "") + " · " + fmtDate(item.fecha) + (item.notas ? " (" + escapeHTML(item.notas) + ")" : "") + "</span></td>" +
-        "<td class="num">" + fmtMoney(item.montoBase) + "</td>" +
-        "<td class="num"><strong>" + Number(item.porcentaje || 0) + "%</strong></td>" +
-        "<td class="num">" + fmtMoney(calc.bruta) + "</td>" +
-        "<td class="num"><strong style="color:var(--success);">" + fmtMoney(calc.neta) + "</strong><br><span style="color:var(--muted);font-size:0.68rem;">" + (item.modalidad === "NETO" ? "Neto" : "-17%") + "</span></td>" +
-        "<td class="num"><button type="button" class="btn-danger" onclick="deleteCommission(" + Number(item.id) + ")" title="Eliminar">✕</button></td>" +
+        "<td><strong>" + escapeHTML(item.cliente || "") + "</strong><br><span style=\"color:var(--muted);font-size:0.72rem;\">" + escapeHTML(item.trabajo || "") + " · " + fmtDate(item.fecha) + (item.notas ? " (" + escapeHTML(item.notas) + ")" : "") + "</span></td>" +
+        "<td class=\"num\">" + fmtMoney(item.montoBase) + "</td>" +
+        "<td class=\"num\"><strong>" + Number(item.porcentaje || 0) + "%</strong></td>" +
+        "<td class=\"num\">" + fmtMoney(calc.bruta) + "</td>" +
+        "<td class=\"num\"><strong style=\"color:var(--success);\">" + fmtMoney(calc.neta) + "</strong><br><span style=\"color:var(--muted);font-size:0.68rem;\">" + (item.modalidad === "NETO" ? "Neto" : "-17%") + "</span></td>" +
+        "<td class=\"num\"><button type=\"button\" class=\"btn-danger\" onclick=\"deleteCommission(" + Number(item.id) + ")\" title=\"Eliminar\">✕</button></td>" +
         "</tr>";
     });
 
     var card = document.createElement("div");
     card.className = "card";
     card.innerHTML =
-      "<div class="card-header">" +
+      "<div class=\"card-header\">" +
         "<div>" +
-          "<span class="card-title">💼 " + escapeHTML(t("commGroupTitle")) + ": " + escapeHTML(g.mesCobro) + " " + Number(g.year) + "</span>" +
+          "<span class=\"card-title\">💼 " + escapeHTML(t("commGroupTitle")) + ": " + escapeHTML(g.mesCobro) + " " + Number(g.year) + "</span>" +
         "</div>" +
-        "<div style="display:flex; align-items:center; gap:8px;">" +
-          "<span class="badge " + (todoCobrado ? "badge-cobrado" : "badge-pendiente") + "">" +
+        "<div style=\"display:flex; align-items:center; gap:8px;\">" +
+          "<span class=\"badge " + (todoCobrado ? "badge-cobrado" : "badge-pendiente") + "\">" +
             escapeHTML(todoCobrado ? t("paidBadge") : t("pendingBadge")) +
           "</span>" +
-          "<button type="button" class="btn btn-secondary btn-sm" onclick="toggleCommissionGroupStatus(" + Number(g.year) + ", '" + escapeHTML(g.mesCobro) + "')">" +
+          "<button type=\"button\" class=\"btn btn-secondary btn-sm\" onclick=\"toggleCommissionGroupStatus(" + Number(g.year) + ", '" + escapeHTML(g.mesCobro) + "')\">" +
             escapeHTML(t("toggleStatusBtn")) +
           "</button>" +
         "</div>" +
       "</div>" +
-      "<div style="overflow-x:auto;">" +
+      "<div style=\"overflow-x:auto;\">" +
         "<table>" +
           "<thead>" +
             "<tr>" +
               "<th>" + escapeHTML(t("commThWork")) + "</th>" +
-              "<th class="num">" + escapeHTML(t("commThBase")) + "</th>" +
-              "<th class="num">" + escapeHTML(t("commThPct")) + "</th>" +
-              "<th class="num">" + escapeHTML(t("commThGross")) + "</th>" +
-              "<th class="num">" + escapeHTML(t("commThNet")) + "</th>" +
+              "<th class=\"num\">" + escapeHTML(t("commThBase")) + "</th>" +
+              "<th class=\"num\">" + escapeHTML(t("commThPct")) + "</th>" +
+              "<th class=\"num\">" + escapeHTML(t("commThGross")) + "</th>" +
+              "<th class=\"num\">" + escapeHTML(t("commThNet")) + "</th>" +
               "<th></th>" +
             "</tr>" +
           "</thead>" +
           "<tbody>" + rowsHTML + "</tbody>" +
         "</table>" +
       "</div>" +
-      "<div class="liq-summary">" +
-        "<div class="liq-item"><span>" + escapeHTML(t("commSumCount")) + "</span><strong>" + g.items.length + "</strong></div>" +
-        "<div class="liq-item"><span>" + escapeHTML(t("commSumBase")) + "</span><strong>" + fmtMoney(sumBase) + "</strong></div>" +
-        "<div class="liq-item"><span>" + escapeHTML(t("commSumGross")) + "</span><strong style="color:var(--info);">" + fmtMoney(sumBruta) + "</strong></div>" +
-        "<div class="liq-item"><span>" + escapeHTML(t("commSumNet")) + "</span><strong style="color:var(--success);">" + fmtMoney(sumNeta) + "</strong></div>" +
+      "<div class=\"liq-summary\">" +
+        "<div class=\"liq-item\"><span>" + escapeHTML(t("commSumCount")) + "</span><strong>" + g.items.length + "</strong></div>" +
+        "<div class=\"liq-item\"><span>" + escapeHTML(t("commSumBase")) + "</span><strong>" + fmtMoney(sumBase) + "</strong></div>" +
+        "<div class=\"liq-item\"><span>" + escapeHTML(t("commSumGross")) + "</span><strong style=\"color:var(--info);\">" + fmtMoney(sumBruta) + "</strong></div>" +
+        "<div class=\"liq-item\"><span>" + escapeHTML(t("commSumNet")) + "</span><strong style=\"color:var(--success);\">" + fmtMoney(sumNeta) + "</strong></div>" +
       "</div>";
     container.appendChild(card);
   });
@@ -1670,13 +1662,15 @@ function updateCommPreview() {
   var calc = calcCommissionAmounts({ montoBase: base, porcentaje: pct, modalidad: mod });
   box.innerHTML =
     "<span>" + escapeHTML(t("commPreviewGross")) + ": <strong>" + fmtMoney(calc.bruta) + "</strong></span>" +
-    "<span>" + escapeHTML(t("commPreviewNet")) + ": <strong style="color:var(--success);">" + fmtMoney(calc.neta) + "</strong></span>";
+    "<span>" + escapeHTML(t("commPreviewNet")) + ": <strong style=\"color:var(--success);\">" + fmtMoney(calc.neta) + "</strong></span>";
 }
 
 ["cMontoBase", "cPorcentaje", "cModalidad"].forEach(function(id) {
   var el = document.getElementById(id);
-  if (el) el.addEventListener("input", updateCommPreview);
-  if (el) el.addEventListener("change", updateCommPreview);
+  if (el) {
+    el.addEventListener("input", updateCommPreview);
+    el.addEventListener("change", updateCommPreview);
+  }
 });
 
 document.getElementById("comisionForm").addEventListener("submit", function(e) {
@@ -1790,14 +1784,15 @@ function updateSimulador() {
   var netoBda = (sueldoAjustado + totalDDC + totalBono) * (1 - desc);
 
   document.getElementById("simResult").innerHTML =
-    "<div class="liq-item"><span>" + escapeHTML(t("simResSalary")) + "</span><strong>" + fmtMoney(sueldoAjustado) + "</strong></div>" +
-    "<div class="liq-item"><span>" + escapeHTML(t("simResDaily")) + "</span><strong>" + fmtMoney(jornal) + "</strong></div>" +
-    "<div class="liq-item"><span>" + escapeHTML(t("simResNormal")) + "</span><strong style="color:var(--info);">" + fmtMoney(netoNormal) + "</strong></div>" +
-    "<div class="liq-item"><span>" + escapeHTML(t("simResBda")) + "</span><strong style="color:var(--success);">" + fmtMoney(netoBda) + "</strong></div>";
+    "<div class=\"liq-item\"><span>" + escapeHTML(t("simResSalary")) + "</span><strong>" + fmtMoney(sueldoAjustado) + "</strong></div>" +
+    "<div class=\"liq-item\"><span>" + escapeHTML(t("simResDaily")) + "</span><strong>" + fmtMoney(jornal) + "</strong></div>" +
+    "<div class=\"liq-item\"><span>" + escapeHTML(t("simResNormal")) + "</span><strong style=\"color:var(--info);\">" + fmtMoney(netoNormal) + "</strong></div>" +
+    "<div class=\"liq-item\"><span>" + escapeHTML(t("simResBda")) + "</span><strong style=\"color:var(--success);\">" + fmtMoney(netoBda) + "</strong></div>";
 }
 
 ["simSueldo", "simAumento", "simDias", "simBonoTarifa", "simBonoExcl", "simDesc"].forEach(function(id) {
-  document.getElementById(id).addEventListener("input", updateSimulador);
+  var el = document.getElementById(id);
+  if (el) el.addEventListener("input", updateSimulador);
 });
 
 function exportCSV() {
@@ -1814,8 +1809,7 @@ function exportCSV() {
     var calc = calcCommissionAmounts(c);
     return ["COMISION", c.year, c.mesCobro, c.cliente, c.trabajo, c.fecha, "-", c.porcentaje + "%", c.montoBase, "-", calc.bruta.toFixed(2), calc.neta.toFixed(2), c.estado].join(";");
   });
-  var csvContent = "﻿" + [headers.join(";")].concat(rows).concat(commRows).join("
-");
+  var csvContent = "\uFEFF" + [headers.join(";")].concat(rows).concat(commRows).join("\n");
   var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -1838,13 +1832,11 @@ function copyWhatsApp() {
     totalDias += ddc;
     lines.push("• " + r.mesCobro + ": " + r.cliente + " (" + fmtDate(r.desde) + "-" + fmtDate(r.hasta) + ") -> *" + ddc + " DDC* [" + r.estado + "]");
   });
-  lines.push("
-*TOTAL DDC: " + totalDias + " " + t("daysUnit") + "*");
+  lines.push("\n*TOTAL DDC: " + totalDias + " " + t("daysUnit") + "*");
 
   if (filteredComm.length > 0) {
     var sumNetoComm = 0;
-    lines.push("
-*" + t("commGroupTitle").toUpperCase() + ":*");
+    lines.push("\n*" + t("commGroupTitle").toUpperCase() + ":*");
     filteredComm.forEach(function(c) {
       var calc = calcCommissionAmounts(c);
       sumNetoComm += calc.neta;
@@ -1853,8 +1845,7 @@ function copyWhatsApp() {
     lines.push("*TOTAL COMISIONES (NETO EST.): " + fmtMoney(sumNetoComm) + "*");
   }
 
-  var text = lines.join("
-");
+  var text = lines.join("\n");
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(function() { showToast(t("waCopied")); }).catch(function() { prompt("Copiar:", text); });
   } else {
@@ -1864,7 +1855,7 @@ function copyWhatsApp() {
 
 function exportJSON() {
   var payload = {
-    version: "5.0",
+    version: "5.1",
     records: records,
     commissions: commissions,
     settings: settings
