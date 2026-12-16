@@ -490,8 +490,12 @@
           <input type="date" id="cFecha" required />
         </div>
         <div>
-          <label data-i18n="lblBaseAmount">Monto Base del Trabajo (en ARS)</label>
-          <input type="number" step="0.01" min="0" id="cMontoBase" placeholder="Ej: 15000000" required />
+          <label data-i18n="lblBaseAmount">Monto Base del Trabajo (en USD)</label>
+          <input type="number" step="0.01" min="0" id="cMontoBaseUsd" placeholder="Ej: 15000" required />
+        </div>
+        <div>
+          <label data-i18n="lblCommFxUsdArs">Cotización Dólar (1 USD = X ARS)</label>
+          <input type="number" step="0.01" min="0.01" id="cUsdToArs" value="1200" required />
         </div>
         <div>
           <label data-i18n="lblCommPct">Porcentaje de Comisión (%)</label>
@@ -774,11 +778,14 @@ var I18N = {
     statusPaid: "Cobrado",
     btnSaveTrip: "Guardar Salida de Campo",
     commFormTitle: "Registrar Comisión por Trabajo (2027+)",
-    commFormSub: "Calculá automáticamente tu comisión sobre el monto facturado o certificado de cada servicio.",
+    commFormSub: "Cargá el monto base del trabajo en USD y la cotización (ARS/USD) para calcular automáticamente la comisión en USD y su equivalente en pesos (ARS).",
     lblWorkDesc: "Trabajo / Servicio / N.I.",
     lblWorkDate: "Fecha del Trabajo / Certificación",
-    lblBaseAmount: "Monto Base del Trabajo (en ARS)",
+    lblBaseAmount: "Monto Base del Trabajo (en USD)",
     lblCommPct: "Porcentaje de Comisión (%)",
+    lblCommFxUsdArs: "Cotización Dólar (1 USD = X ARS)",
+    commPreviewUsd: "Comisión en USD",
+    commPreviewArs: "Equivalente en ARS",
     lblCommMode: "Modalidad de Liquidación",
     optCommGross: "En Recibo (Bruto -17% descuentos)",
     optCommNet: "Directo / Neto en mano (sin descuento)",
@@ -794,9 +801,9 @@ var I18N = {
     commThGross: "Comisión Bruta",
     commThNet: "Neto Est.",
     commSumCount: "Trabajos Comisionados",
-    commSumBase: "Total Facturado Base",
-    commSumGross: "Comisión Bruta Total",
-    commSumNet: "Neto Comisiones",
+    commSumBase: "Total Base (USD)",
+    commSumGross: "Comisión Bruta (USD / ARS)",
+    commSumNet: "Neto Comisiones (USD / ARS)",
     commSavedToast: "✓ Comisión guardada correctamente",
     tripSavedToast: "✓ Salida de campo guardada",
     errInvalidDates: "⚠️ La fecha 'Hasta' no puede ser anterior a 'Desde'.",
@@ -896,11 +903,14 @@ var I18N = {
     statusPaid: "Paid",
     btnSaveTrip: "Save Field Operation",
     commFormTitle: "Log Job Commission (2027+)",
-    commFormSub: "Automatically calculate your commission based on billed or certified job amounts.",
+    commFormSub: "Enter the job base amount in USD and exchange rate (ARS/USD) to calculate commission in USD and its ARS equivalent automatically.",
     lblWorkDesc: "Job / Service / W.O.",
     lblWorkDate: "Job / Certification Date",
-    lblBaseAmount: "Job Base Amount (in ARS)",
+    lblBaseAmount: "Job Base Amount (in USD)",
     lblCommPct: "Commission Rate (%)",
+    lblCommFxUsdArs: "USD to ARS Rate (1 USD = X ARS)",
+    commPreviewUsd: "Commission (USD)",
+    commPreviewArs: "Equivalent (ARS)",
     lblCommMode: "Settlement Mode",
     optCommGross: "On Payroll (Gross -17% deductions)",
     optCommNet: "Direct / Net in hand (no deduction)",
@@ -1018,11 +1028,14 @@ var I18N = {
     statusPaid: "Pago",
     btnSaveTrip: "Salvar Saída de Campo",
     commFormTitle: "Registrar Comissão por Trabalho (2027+)",
-    commFormSub: "Calcule automaticamente sua comissão sobre o valor faturado ou certificado de cada serviço.",
+    commFormSub: "Informe o valor base do trabalho em USD e a cotação (ARS/USD) para calcular a comissão em USD e o equivalente em pesos (ARS).",
     lblWorkDesc: "Trabalho / Serviço / O.S.",
     lblWorkDate: "Data do Trabalho / Certificação",
-    lblBaseAmount: "Valor Base do Trabalho (em ARS)",
+    lblBaseAmount: "Valor Base do Trabalho (em USD)",
     lblCommPct: "Percentual de Comissão (%)",
+    lblCommFxUsdArs: "Cotação Dólar (1 USD = X ARS)",
+    commPreviewUsd: "Comissão em USD",
+    commPreviewArs: "Equivalente em ARS",
     lblCommMode: "Modalidade de Liquidação",
     optCommGross: "Em Folha (Bruto -17% descontos)",
     optCommNet: "Direto / Líquido em mãos (sem desconto)",
@@ -1373,12 +1386,59 @@ function calcDDC(desde, hasta) {
   return diff > 0 ? diff : 0;
 }
 
+function fmtUsd(usdAmount) {
+  var val = Number(usdAmount || 0);
+  try {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 2
+    }).format(val);
+  } catch (e) {
+    return "US$ " + val.toFixed(2);
+  }
+}
+
+function fmtArsExact(arsAmount) {
+  var val = Number(arsAmount || 0);
+  try {
+    return new Intl.NumberFormat("es-AR", {
+      style: "currency",
+      currency: "ARS",
+      maximumFractionDigits: 2
+    }).format(val);
+  } catch (e) {
+    return "$ " + val.toFixed(2);
+  }
+}
+
+function getCommUsdRate(c) {
+  var explicit = Number(c.usdToArs || 0);
+  if (explicit > 0) return explicit;
+  return Number(settings.fxRate || 1200);
+}
+
 function calcCommissionAmounts(c) {
-  var base = Number(c.montoBase || 0);
+  var baseUsd = Number(c.montoBaseUsd !== undefined ? c.montoBaseUsd : (c.montoBase || 0));
   var pct = Number(c.porcentaje || 0);
-  var bruta = base * (pct / 100);
-  var neta = c.modalidad === "NETO" ? bruta : bruta * 0.83;
-  return { bruta: bruta, neta: neta };
+  var rate = getCommUsdRate(c);
+
+  var brutaUsd = baseUsd * (pct / 100);
+  var netaUsd = c.modalidad === "NETO" ? brutaUsd : brutaUsd * 0.83;
+
+  var brutaArs = brutaUsd * rate;
+  var netaArs = netaUsd * rate;
+
+  return {
+    baseUsd: baseUsd,
+    rate: rate,
+    brutaUsd: brutaUsd,
+    netaUsd: netaUsd,
+    brutaArs: brutaArs,
+    netaArs: netaArs,
+    bruta: brutaArs,
+    neta: netaArs
+  };
 }
 
 function fmtMoney(arsAmount) {
@@ -1533,8 +1593,8 @@ function renderAll() {
   var totalCommNeto = 0;
   filteredComm.forEach(function(c) {
     var calc = calcCommissionAmounts(c);
-    totalCommBruto += calc.bruta;
-    totalCommNeto += calc.neta;
+    totalCommBruto += calc.brutaArs;
+    totalCommNeto += calc.netaArs;
   });
 
   var yearLabel = selectedYear === "ALL" ? t("allYears") : selectedYear;
@@ -1598,16 +1658,16 @@ function renderCommissions() {
 
     g.items.forEach(function(item) {
       var calc = calcCommissionAmounts(item);
-      sumBase += Number(item.montoBase || 0);
-      sumBruta += calc.bruta;
-      sumNeta += calc.neta;
+      sumBase += calc.baseUsd;
+      sumBruta += calc.brutaArs;
+      sumNeta += calc.netaArs;
 
       rowsHTML += "<tr>" +
-        "<td><strong>" + escapeHTML(item.cliente || "") + "</strong><br><span style=\"color:var(--muted);font-size:0.72rem;\">" + escapeHTML(item.trabajo || "") + " · " + fmtDate(item.fecha) + (item.notas ? " (" + escapeHTML(item.notas) + ")" : "") + "</span></td>" +
-        "<td class=\"num\">" + fmtMoney(item.montoBase) + "</td>" +
+        "<td><strong>" + escapeHTML(item.cliente || "") + "</strong><br><span style=\"color:var(--muted);font-size:0.72rem;\">" + escapeHTML(item.trabajo || "") + " · " + fmtDate(item.fecha) + " · TC " + Number(calc.rate).toLocaleString("es-AR") + (item.notas ? " (" + escapeHTML(item.notas) + ")" : "") + "</span></td>" +
+        "<td class=\"num\"><strong>" + fmtUsd(calc.baseUsd) + "</strong></td>" +
         "<td class=\"num\"><strong>" + Number(item.porcentaje || 0) + "%</strong></td>" +
-        "<td class=\"num\">" + fmtMoney(calc.bruta) + "</td>" +
-        "<td class=\"num\"><strong style=\"color:var(--success);\">" + fmtMoney(calc.neta) + "</strong><br><span style=\"color:var(--muted);font-size:0.68rem;\">" + (item.modalidad === "NETO" ? "Neto" : "-17%") + "</span></td>" +
+        "<td class=\"num\"><strong>" + fmtUsd(calc.brutaUsd) + "</strong><br><span style=\"color:var(--muted);font-size:0.7rem;\">" + fmtArsExact(calc.brutaArs) + "</span></td>" +
+        "<td class=\"num\"><strong style=\"color:var(--success);\">" + fmtUsd(calc.netaUsd) + "</strong><br><strong style=\"color:var(--info);font-size:0.74rem;\">" + fmtArsExact(calc.netaArs) + "</strong> <span style=\"color:var(--muted);font-size:0.68rem;\">(" + (item.modalidad === "NETO" ? "Neto" : "-17%") + ")</span></td>" +
         "<td class=\"num\"><button type=\"button\" class=\"btn-danger\" onclick=\"deleteCommission(" + Number(item.id) + ")\" title=\"Eliminar\">✕</button></td>" +
         "</tr>";
     });
@@ -1645,9 +1705,9 @@ function renderCommissions() {
       "</div>" +
       "<div class=\"liq-summary\">" +
         "<div class=\"liq-item\"><span>" + escapeHTML(t("commSumCount")) + "</span><strong>" + g.items.length + "</strong></div>" +
-        "<div class=\"liq-item\"><span>" + escapeHTML(t("commSumBase")) + "</span><strong>" + fmtMoney(sumBase) + "</strong></div>" +
-        "<div class=\"liq-item\"><span>" + escapeHTML(t("commSumGross")) + "</span><strong style=\"color:var(--info);\">" + fmtMoney(sumBruta) + "</strong></div>" +
-        "<div class=\"liq-item\"><span>" + escapeHTML(t("commSumNet")) + "</span><strong style=\"color:var(--success);\">" + fmtMoney(sumNeta) + "</strong></div>" +
+        "<div class=\"liq-item\"><span>" + escapeHTML(t("commSumBase")) + "</span><strong>" + fmtUsd(sumBase) + "</strong></div>" +
+        "<div class=\"liq-item\"><span>" + escapeHTML(t("commSumGross")) + "</span><strong style=\"color:var(--info);\">" + fmtArsExact(sumBruta) + "</strong></div>" +
+        "<div class=\"liq-item\"><span>" + escapeHTML(t("commSumNet")) + "</span><strong style=\"color:var(--success);\">" + fmtArsExact(sumNeta) + "</strong></div>" +
       "</div>";
     container.appendChild(card);
   });
@@ -1656,16 +1716,17 @@ function renderCommissions() {
 function updateCommPreview() {
   var box = document.getElementById("commLivePreview");
   if (!box) return;
-  var base = Number(document.getElementById("cMontoBase").value || 0);
+  var baseUsd = Number(document.getElementById("cMontoBaseUsd").value || 0);
+  var usdToArs = Number(document.getElementById("cUsdToArs").value || 0);
   var pct = Number(document.getElementById("cPorcentaje").value || 0);
   var mod = document.getElementById("cModalidad").value;
-  var calc = calcCommissionAmounts({ montoBase: base, porcentaje: pct, modalidad: mod });
+  var calc = calcCommissionAmounts({ montoBaseUsd: baseUsd, usdToArs: usdToArs, porcentaje: pct, modalidad: mod });
   box.innerHTML =
-    "<span>" + escapeHTML(t("commPreviewGross")) + ": <strong>" + fmtMoney(calc.bruta) + "</strong></span>" +
-    "<span>" + escapeHTML(t("commPreviewNet")) + ": <strong style=\"color:var(--success);\">" + fmtMoney(calc.neta) + "</strong></span>";
+    "<span>" + escapeHTML(t("commPreviewUsd")) + ": <strong>" + fmtUsd(calc.netaUsd) + "</strong> <span style=\"color:var(--muted);\">(" + escapeHTML(t("commPreviewGross")) + ": " + fmtUsd(calc.brutaUsd) + ")</span></span>" +
+    "<span>" + escapeHTML(t("commPreviewArs")) + ": <strong style=\"color:var(--success);\">" + fmtArsExact(calc.netaArs) + "</strong> <span style=\"color:var(--muted);\">(Bruto: " + fmtArsExact(calc.brutaArs) + ")</span></span>";
 }
 
-["cMontoBase", "cPorcentaje", "cModalidad"].forEach(function(id) {
+["cMontoBaseUsd", "cUsdToArs", "cPorcentaje", "cModalidad"].forEach(function(id) {
   var el = document.getElementById(id);
   if (el) {
     el.addEventListener("input", updateCommPreview);
@@ -1675,6 +1736,8 @@ function updateCommPreview() {
 
 document.getElementById("comisionForm").addEventListener("submit", function(e) {
   e.preventDefault();
+  var rateVal = Number(document.getElementById("cUsdToArs").value || 0);
+  var baseUsdVal = Number(document.getElementById("cMontoBaseUsd").value || 0);
   var nueva = {
     id: Date.now(),
     year: Number(document.getElementById("cYear").value),
@@ -1682,7 +1745,9 @@ document.getElementById("comisionForm").addEventListener("submit", function(e) {
     cliente: document.getElementById("cCliente").value.trim(),
     trabajo: document.getElementById("cTrabajo").value.trim(),
     fecha: document.getElementById("cFecha").value,
-    montoBase: Number(document.getElementById("cMontoBase").value || 0),
+    montoBaseUsd: baseUsdVal,
+    usdToArs: rateVal > 0 ? rateVal : Number(settings.fxRate || 1200),
+    montoBase: baseUsdVal * (rateVal > 0 ? rateVal : Number(settings.fxRate || 1200)),
     porcentaje: Number(document.getElementById("cPorcentaje").value || 0),
     modalidad: document.getElementById("cModalidad").value,
     estado: document.getElementById("cEstado").value,
@@ -1697,6 +1762,7 @@ document.getElementById("comisionForm").addEventListener("submit", function(e) {
   e.target.reset();
   document.getElementById("cYear").value = selectedYear !== "ALL" ? selectedYear : "2027";
   document.getElementById("cPorcentaje").value = "3";
+  document.getElementById("cUsdToArs").value = String(settings.fxRate || 1200);
   updateCommPreview();
   showToast(t("commSavedToast"));
 });
@@ -1807,7 +1873,7 @@ function exportCSV() {
   });
   var commRows = commissions.map(function(c) {
     var calc = calcCommissionAmounts(c);
-    return ["COMISION", c.year, c.mesCobro, c.cliente, c.trabajo, c.fecha, "-", c.porcentaje + "%", c.montoBase, "-", calc.bruta.toFixed(2), calc.neta.toFixed(2), c.estado].join(";");
+    return ["COMISION_USD_ARS", c.year, c.mesCobro, c.cliente, c.trabajo, c.fecha, "TC " + calc.rate, c.porcentaje + "%", calc.baseUsd.toFixed(2) + " USD", calc.netaUsd.toFixed(2) + " USD", calc.brutaArs.toFixed(2), calc.netaArs.toFixed(2), c.estado].join(";");
   });
   var csvContent = "\uFEFF" + [headers.join(";")].concat(rows).concat(commRows).join("\n");
   var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
@@ -1837,12 +1903,14 @@ function copyWhatsApp() {
   if (filteredComm.length > 0) {
     var sumNetoComm = 0;
     lines.push("\n*" + t("commGroupTitle").toUpperCase() + ":*");
+    var sumNetoCommUsd = 0;
     filteredComm.forEach(function(c) {
       var calc = calcCommissionAmounts(c);
-      sumNetoComm += calc.neta;
-      lines.push("• " + c.mesCobro + ": " + c.cliente + " - " + c.trabajo + " (" + c.porcentaje + "%) -> *" + fmtMoney(calc.neta) + "* [" + c.estado + "]");
+      sumNetoComm += calc.netaArs;
+      sumNetoCommUsd += calc.netaUsd;
+      lines.push("• " + c.mesCobro + ": " + c.cliente + " - " + c.trabajo + " (" + c.porcentaje + "%) -> *" + fmtUsd(calc.netaUsd) + "* / *" + fmtArsExact(calc.netaArs) + "* [" + c.estado + "]");
     });
-    lines.push("*TOTAL COMISIONES (NETO EST.): " + fmtMoney(sumNetoComm) + "*");
+    lines.push("*TOTAL COMISIONES (NETO EST.): " + fmtUsd(sumNetoCommUsd) + " / " + fmtArsExact(sumNetoComm) + "*");
   }
 
   var text = lines.join("\n");
